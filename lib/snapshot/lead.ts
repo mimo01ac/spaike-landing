@@ -107,7 +107,7 @@ export async function haandterSnapshotLead(
   if (!opts.test) {
     const r = await sendEmail({
       to: process.env.EMAIL_FROM_ADDRESS || "michael@spaike.dk",
-      subject: `Snapshot: ${firma} (${resultat.top.label}, niveau ${resultat.niveau})`,
+      subject: `Snapshot: ${firma} (${resultat.top.label}, trin ${resultat.niveau})`,
       html: renderNotifikation({ navn, email, firma, cvr, svar: v.svar, resultat, utm, gemt }),
       replyTo: { email, name: navn },
     });
@@ -144,7 +144,7 @@ ${esc(brancheLabel(d.svar))} · ${esc(d.svar.stoerrelse)} personer · ${esc(d.sv
 <p><b>Største tidsrøver:</b> ${esc(r.top.label)}: ${esc(formatInterval(r.top.timerMd, "timer om måneden"))}, ${esc(formatInterval(r.top.krAar, "kr. om året"))}<br>
 <span style="color:#6b6650">${esc(regnestykke(r.top, r.antagelser.timeloenKr))}${r.antagelser.timeloenErStandard ? "" : " (timeløn rettet af brugeren)"}</span></p>
 <table style="border-collapse:collapse;font-size:13px">${rows}</table>
-<p><b>Modenhed:</b> ${r.niveau} · ${esc(r.niveauNavn)}<br><b>Anbefalet modul:</b> ${esc(r.modul.navn)}</p>
+<p><b>Trin:</b> ${r.niveau} · ${esc(r.niveauNavn)}<br><b>Kvalitet:</b> ${r.kvalitet ? esc(r.kvalitet.status) : r.niveau === 0 ? "bruger ikke AI" : "ikke besvaret (gammelt svar)"}${r.kvalitet?.mangler ? ' <span style="color:#a14b2f">(svag kontrol: oplagt til et kvalitetstjek)</span>' : ""}<br><b>Anbefalet modul:</b> ${esc(r.modul.navn)}</p>
 ${utm ? `<p style="color:#6b6650;font-size:12px">Kilde: ${utm}</p>` : ""}
 <p style="color:#6b6650;font-size:12px">Sendt fra spaike.dk/tjek. Svar direkte til afsenderen. Timeløn ${formatTal(r.antagelser.timeloenKr)} kr.</p>
 </div>`;

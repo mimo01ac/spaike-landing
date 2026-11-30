@@ -1,0 +1,9 @@
+{
+  "branche": "Handel og e-handel",
+  "stoerrelse": "21-50",
+  "rolle": "Leder",
+  "processer": ["followup"],
+  "timer": { "followup": "6-10" },
+  "brug": "selvkoerende",
+  "kontrol": "laeser"
+}
