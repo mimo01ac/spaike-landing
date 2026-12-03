@@ -2,7 +2,11 @@
  * SpAIke Snapshot (/tjek): spørgsmål, validering og den deterministiske
  * beregning. Kilde: vault "01 SpAIke/tidsroever-tjek.html" (prototype) og
  * "Pakning og value proposition - SpAIke-metoden (sep 2026).md" §3.3
- * (modenhed 0-3 og de seks moduler).
+ * (de seks moduler). Trappen (trin 0-4: ikke i gang, chat, kontekst,
+ * arbejdsgange, selvkørende) og kvalitetssporet ved siden af er samme ramme
+ * som field noten "Fra chat til agenter" og vault-noten "AI-evals som næste
+ * frontier" (2026-11-30). Trinnet udledes af, hvordan de bruger AI i dag, og
+ * kvaliteten af, hvordan de tjekker det, AI'en laver.
  *
  * Rent modul uden imports: bruges af siden (klient), af /api/kontakt
  * (action "snapshot", serveren regner selv igen) og af scripts/snapshot-cli.mjs
@@ -23,7 +27,9 @@ export type ProcesId = "mail" | "data" | "followup" | "report" | "knowledge" | "
 export type TimerId = "0-2" | "3-5" | "6-10" | "11-20" | "20+";
 export type LoenId = "under-200" | "200-300" | "300-450" | "450+";
 export type StoerrelseId = "1-5" | "6-20" | "21-50" | "50+";
-export type ModenhedSvarId = "manuelt" | "spredt" | "gaaet-i-staa" | "en-koerer" | "flere-koerer";
+export type BrugSvarId = "intet" | "chat" | "gaaet-i-staa" | "kontekst" | "arbejdsgang" | "selvkoerende";
+export type KontrolSvarId = "som-det-er" | "laeser" | "stikproever" | "fast-saet";
+export type Trin = 0 | 1 | 2 | 3 | 4;
 
 export const BRANCHER = [
   "Klinik og sundhed",
@@ -151,7 +157,12 @@ export const TIMER: { id: TimerId; tekst: string; lav: number; hoej: number | nu
   { id: "20+", tekst: "Over 20 timer", lav: 20, hoej: null, mid: 25 },
 ];
 
-/** Standard-timeløn pr. svar (midten af intervallet). Kan rettes på resultatet. */
+/**
+ * Timeløn spørges ikke længere om (fra 2026-11-30): resultatet regner med
+ * STANDARD_TIMELOEN, og tallet kan rettes på resultatet. LOEN bruges kun til
+ * gamle svar, der stadig har feltet `timeloen`.
+ */
+export const STANDARD_TIMELOEN = 300;
 export const LOEN: { id: LoenId; tekst: string; kr: number }[] = [
   { id: "under-200", tekst: "Under 200 kr.", kr: 180 },
   { id: "200-300", tekst: "200-300 kr.", kr: 250 },
@@ -159,26 +170,59 @@ export const LOEN: { id: LoenId; tekst: string; kr: number }[] = [
   { id: "450+", tekst: "Over 450 kr.", kr: 525 },
 ];
 
+/** Trappen. Samme navne som field noten "Fra chat til agenter" (trin 1-4) plus trin 0. */
 export const MODENHED_NIVEAUER = [
-  { n: 0, navn: "Alt manuelt", tekst: "AI bruges ikke, eller kun privat." },
-  { n: 1, navn: "Spredt brug", tekst: "Nogle bruger ChatGPT eller Copilot, men intet kører af sig selv." },
-  { n: 2, navn: "Første modul i drift", tekst: "Én tidsrøver kører af sig selv, og en medarbejder godkender." },
-  { n: 3, navn: "Flere moduler", tekst: "Flere arbejdsgange kører, systemet kender virksomheden, og ledelsen styrer." },
+  { n: 0, navn: "Ikke i gang", tekst: "AI bruges ikke i arbejdet, eller kun privat." },
+  { n: 1, navn: "Chat", tekst: "Nogle spørger ChatGPT eller Copilot, men starter forfra hver gang." },
+  { n: 2, navn: "Kontekst", tekst: "AI'en kender jeres egne filer, skabeloner og tone, så svarene passer til jer." },
+  { n: 3, navn: "Arbejdsgange", tekst: "Faste opgaver kører gennem AI i jeres systemer, men nogen sætter dem i gang." },
+  { n: 4, navn: "Selvkørende", tekst: "Opgaver kører af sig selv, og en medarbejder godkender." },
 ] as const;
 
-export const MODENHED_SVAR: { id: ModenhedSvarId; tekst: string; niveau: 0 | 1 | 2 | 3 }[] = [
-  { id: "manuelt", tekst: "Nej, det meste foregår manuelt", niveau: 0 },
-  { id: "spredt", tekst: "Nogle bruger ChatGPT eller Copilot på egen hånd", niveau: 1 },
+export const BRUG_SVAR: { id: BrugSvarId; tekst: string; niveau: Trin }[] = [
+  { id: "intet", tekst: "Ikke i arbejdet, eller kun privat", niveau: 0 },
+  { id: "chat", tekst: "Nogle spørger ChatGPT eller Copilot på egen hånd", niveau: 1 },
   { id: "gaaet-i-staa", tekst: "Vi har prøvet at automatisere noget, men det gik i stå", niveau: 1 },
-  { id: "en-koerer", tekst: "Én opgave kører af sig selv", niveau: 2 },
-  { id: "flere-koerer", tekst: "Flere opgaver kører af sig selv", niveau: 3 },
+  { id: "kontekst", tekst: "AI'en har fået vores egne filer, skabeloner eller faste instruktioner", niveau: 2 },
+  { id: "arbejdsgang", tekst: "Faste opgaver kører gennem AI i vores systemer, men nogen sætter dem i gang", niveau: 3 },
+  { id: "selvkoerende", tekst: "Opgaver kører af sig selv, og en medarbejder godkender", niveau: 4 },
 ];
 
-const NAESTE_SKRIDT: Record<number, string> = {
-  0: "Næste skridt er at få én tidsrøver til at køre af sig selv, med en medarbejder, der godkender.",
-  1: "Næste skridt er at gå fra spredt brug til én arbejdsgang, der kører af sig selv.",
-  2: "Næste skridt er at tage den næste tidsrøver, så I får flere arbejdsgange i drift.",
-  3: "Næste skridt er at holde det kørende og finde den næste tidsrøver.",
+/** Kvalitetssporet: spørges kun, når de bruger AI (brug ≠ "intet"). */
+export const KONTROL_SVAR: { id: KontrolSvarId; tekst: string; status: string }[] = [
+  { id: "som-det-er", tekst: "Det bliver brugt, som det er", status: "Det, AI'en laver, bliver brugt uden tjek." },
+  {
+    id: "laeser",
+    tekst: "Den, der bruger det, læser det igennem",
+    status: "Den, der bruger det, læser det igennem. Det holder, så længe nogen ser hvert svar.",
+  },
+  { id: "stikproever", tekst: "Vi tjekker kilder eller tager stikprøver", status: "I tjekker kilder og tager stikprøver." },
+  {
+    id: "fast-saet",
+    tekst: "Vi har faste eksempler, vi tester mod, og én, der har ansvaret",
+    status: "I har faste eksempler at teste mod og én, der har ansvaret. Det er det, der gør det forsvarligt at slippe kontrollen.",
+  },
+];
+
+/** "Det mangler I til næste trin". */
+const NAESTE_SKRIDT: Record<Trin, string> = {
+  0: "Tag én opgave, I laver hver uge, og løs den med ChatGPT, Claude eller Copilot, så I mærker forskellen.",
+  1: "Giv AI'en jeres egne filer, skabeloner og en fast instruktion, så I ikke starter forfra hver gang.",
+  2: "Lad én fast opgave køre gennem AI i jeres egne systemer, fx efter hvert kundemøde.",
+  3: "Lad opgaven starte af sig selv på et tidspunkt eller ved en hændelse, med en medarbejder, der godkender.",
+  4: "Hold det kørende, mål kvaliteten løbende, og tag den næste tidsrøver.",
+};
+
+const KVALITETS_SKRIDT =
+  "Før mere skal køre af sig selv: lav et lille, fast sæt rigtige sager, som AI'en bliver prøvet af på, hver gang noget ændres, og giv én person ansvaret for kvaliteten.";
+
+/** Gamle svar (før 2026-11-30) havde ét modenhedsspørgsmål. */
+const GAMMEL_MODENHED: Record<string, BrugSvarId> = {
+  manuelt: "intet",
+  spredt: "chat",
+  "gaaet-i-staa": "gaaet-i-staa",
+  "en-koerer": "selvkoerende",
+  "flere-koerer": "selvkoerende",
 };
 
 export type Svar = {
@@ -189,8 +233,11 @@ export type Svar = {
   processer: ProcesId[];
   procesAndet?: string;
   timer: Partial<Record<ProcesId, TimerId>>;
-  timeloen: LoenId;
-  modenhed: ModenhedSvarId;
+  /** Kun i gamle svar; nye svar regner med STANDARD_TIMELOEN. */
+  timeloen?: LoenId;
+  brug: BrugSvarId;
+  /** Mangler, når brug = "intet". */
+  kontrol?: KontrolSvarId;
 };
 
 export type Interval = { lav: number; hoej: number | null };
@@ -209,10 +256,13 @@ export type Resultat = {
   top: ProcesResultat;
   processer: ProcesResultat[];
   samlet: { timerMd: Interval; krAar: Interval };
-  niveau: 0 | 1 | 2 | 3;
+  niveau: Trin;
   niveauNavn: string;
   niveauTekst: string;
+  /** Det mangler I til næste trin. */
   naesteSkridt: string;
+  /** Kvalitetssporet. null, når de ikke bruger AI. */
+  kvalitet: { kontrol: KontrolSvarId; status: string; mangler: string | null } | null;
   modul: { id: string; navn: string; goer: string; href: string };
   forslag: string[] | null;
   antagelser: {
@@ -280,8 +330,8 @@ export function formatInterval(iv: Interval, enhed: string): string {
   return `ca. ${formatTal(iv.lav)}-${formatTal(iv.hoej)} ${enhed}`;
 }
 
-export function standardTimeloen(id: LoenId): number {
-  return LOEN.find((l) => l.id === id)?.kr ?? 250;
+export function standardTimeloen(id?: LoenId): number {
+  return (id && LOEN.find((l) => l.id === id)?.kr) || STANDARD_TIMELOEN;
 }
 
 export function beregn(svar: Svar, timeloenKr?: number): Resultat {
@@ -310,8 +360,12 @@ export function beregn(svar: Svar, timeloenKr?: number): Resultat {
     ? null
     : svar.processer.reduce((s, id) => s + (TIMER.find((x) => x.id === svar.timer[id])?.hoej ?? 0), 0);
 
-  const m = MODENHED_SVAR.find((x) => x.id === svar.modenhed) ?? MODENHED_SVAR[0];
+  const m = BRUG_SVAR.find((x) => x.id === svar.brug) ?? BRUG_SVAR[0];
   const niv = MODENHED_NIVEAUER[m.niveau];
+  const k = m.niveau > 0 ? KONTROL_SVAR.find((x) => x.id === svar.kontrol) : undefined;
+  // Svagt tjek (ingen eller kun gennemlæsning) er hullet, når noget kører i systemerne.
+  const svagKontrol = !!k && (k.id === "som-det-er" || (k.id === "laeser" && m.niveau >= 3));
+  const kvalitet = k ? { kontrol: k.id, status: k.status, mangler: svagKontrol && m.niveau >= 2 ? KVALITETS_SKRIDT : null } : null;
 
   const modul =
     top.id === "andet"
@@ -331,6 +385,7 @@ export function beregn(svar: Svar, timeloenKr?: number): Resultat {
     niveauNavn: niv.navn,
     niveauTekst: niv.tekst,
     naesteSkridt: NAESTE_SKRIDT[m.niveau],
+    kvalitet,
     modul,
     forslag: top.id === "andet" ? null : PROCESSER[top.id].forslag,
     antagelser: {
@@ -378,10 +433,15 @@ export function validerSvar(input: unknown): { ok: true; svar: Svar } | { ok: fa
     if (!TIMER.some((x) => x.id === t)) return { ok: false, fejl: `Timer mangler for ${p}.` };
     timer[p] = t;
   }
-  const timeloen = str(s.timeloen) as LoenId;
-  if (!LOEN.some((x) => x.id === timeloen)) return { ok: false, fejl: "Ukendt timeløn." };
-  const modenhed = str(s.modenhed) as ModenhedSvarId;
-  if (!MODENHED_SVAR.some((x) => x.id === modenhed)) return { ok: false, fejl: "Ukendt modenhed." };
+  // Timeløn er valgfri (gamle svar). Ukendt værdi ignoreres, så standarden bruges.
+  const loenRaa = str(s.timeloen) as LoenId;
+  const timeloen = LOEN.some((x) => x.id === loenRaa) ? loenRaa : undefined;
+  // Gamle svar har `modenhed` i stedet for `brug` (cachet side under udrulning).
+  const brug = (str(s.brug) || GAMMEL_MODENHED[str(s.modenhed)] || "") as BrugSvarId;
+  if (!BRUG_SVAR.some((x) => x.id === brug)) return { ok: false, fejl: "Ukendt svar om AI-brug." };
+  const kontrolRaa = str(s.kontrol) as KontrolSvarId;
+  const kontrol = KONTROL_SVAR.some((x) => x.id === kontrolRaa) ? kontrolRaa : undefined;
+  if (brug !== "intet" && !kontrol && !s.modenhed) return { ok: false, fejl: "Ukendt svar om kontrol." };
 
   const brancheAndet = branche === "Andet" ? str(s.brancheAndet) : undefined;
   const procesAndet = unikke.includes("andet") ? str(s.procesAndet) : undefined;
@@ -390,6 +450,17 @@ export function validerSvar(input: unknown): { ok: true; svar: Svar } | { ok: fa
 
   return {
     ok: true,
-    svar: { branche, brancheAndet, stoerrelse, rolle, processer: unikke, procesAndet, timer, timeloen, modenhed },
+    svar: {
+      branche,
+      brancheAndet,
+      stoerrelse,
+      rolle,
+      processer: unikke,
+      procesAndet,
+      timer,
+      ...(timeloen ? { timeloen } : {}),
+      brug,
+      ...(brug !== "intet" && kontrol ? { kontrol } : {}),
+    },
   };
 }

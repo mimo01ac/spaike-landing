@@ -37,18 +37,20 @@ test("snapshot: 9 spørgsmål, resultat uden mail, detaljer efter mail-gate", as
   await expect(page.getByRole("button", { name: "3-5 timer" })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Videre →" }).click();
 
-  // 8-9
-  await page.getByRole("button", { name: "200-300 kr." }).click();
+  // 8: AI-brug (trin), 9: kontrol (kvalitetssporet)
+  await page.getByRole("button", { name: /Nogle spørger ChatGPT/ }).click();
   await expect(page.getByText("Spørgsmål 9 af 9")).toBeVisible();
-  await page.getByRole("button", { name: /Nogle bruger ChatGPT/ }).click();
+  await page.getByRole("button", { name: "Den, der bruger det, læser det igennem" }).click();
 
   // Resultat med det samme, uden mail
   const kort = page.getByTestId("snapshot-resultat");
   await expect(kort).toContainText("Besvare indgående mails og henvendelser");
   await expect(kort).toContainText("ca. 45-90 timer");
-  await expect(kort).toContainText("ca. 170.000-330.000 kr.");
+  await expect(kort).toContainText("ca. 210.000-390.000 kr.");
   await expect(kort).toContainText("jeres eget skøn");
-  await expect(page.getByTestId("snapshot-modenhed")).toContainText("Niveau 1: Spredt brug");
+  await expect(page.getByTestId("snapshot-modenhed")).toContainText("Trin 1: Chat");
+  await expect(page.getByTestId("snapshot-modenhed")).toContainText("Det mangler I til næste trin");
+  await expect(page.getByTestId("snapshot-kvalitet")).toContainText("læser det igennem");
   await expect(page.getByRole("link", { name: /Se modulet under ydelser/ })).toHaveAttribute("href", "/ydelser#henvendelser");
 
   // Timelønnen kan rettes og regner om
@@ -73,6 +75,29 @@ test("snapshot: 9 spørgsmål, resultat uden mail, detaljer efter mail-gate", as
   await expect(detaljer).toContainText("I alt");
   await expect(detaljer).toContainText("11-20 timer om ugen × 52 uger × 400 kr. × 1,25");
   await expect(detaljer.locator("ol li")).toHaveCount(3);
+});
+
+test("snapshot: 'ikke i arbejdet' springer kontrol over; agenter uden fast tjek får kvalitets-hullet", async ({ page }) => {
+  await page.goto("/tjek");
+  await page.getByRole("button", { name: "Start →" }).click();
+  await page.getByRole("button", { name: "Handel og e-handel" }).click();
+  await page.getByRole("button", { name: "21-50" }).click();
+  await page.getByRole("button", { name: "Leder" }).click();
+  await page.getByRole("button", { name: "Følge op på leads og kunder" }).click();
+  await page.getByRole("button", { name: "Videre →" }).click();
+  await page.getByRole("button", { name: "6-10 timer" }).click();
+
+  // "Ikke i arbejdet" = trin 0 og intet kontrolspørgsmål
+  await page.getByRole("button", { name: "Ikke i arbejdet, eller kun privat" }).click();
+  await expect(page.getByTestId("snapshot-modenhed")).toContainText("Trin 0: Ikke i gang");
+  await expect(page.getByTestId("snapshot-kvalitet")).toHaveCount(0);
+
+  // Ret svaret: selvkørende, men kun gennemlæsning -> kvalitets-hullet vises
+  await page.getByRole("button", { name: "← Ret dine svar" }).click();
+  await page.getByRole("button", { name: "Opgaver kører af sig selv, og en medarbejder godkender" }).click();
+  await page.getByRole("button", { name: "Den, der bruger det, læser det igennem" }).click();
+  await expect(page.getByTestId("snapshot-modenhed")).toContainText("Trin 4: Selvkørende");
+  await expect(page.getByTestId("snapshot-kvalitet")).toContainText("fast sæt rigtige sager");
 });
 
 test("snapshot: ugyldige kontaktdata afvises pænt af serveren", async ({ request }) => {

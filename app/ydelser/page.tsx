@@ -399,9 +399,9 @@ export default function YdelserPage() {
         <section id="modenhed">
           <DoubleRule />
           <div className="katalog-hoved max-w-editorial mx-auto w-full px-6 md:px-14 pt-14 pb-8">
-            <SectionLabel>Modenhed 0-3</SectionLabel>
+            <SectionLabel>Trin 0-4</SectionLabel>
             <h2 className="font-serif text-3xl md:text-5xl font-normal leading-[1.05] tracking-tight max-w-3xl">
-              Hvor meget af hverdagen kører af sig selv?
+              Fra AI man chatter med, til AI der løser opgaverne
             </h2>
             <p className="font-sans text-[14px] md:text-[15px] text-ink-soft mt-4 max-w-2xl leading-relaxed">
               SpAIke Snapshot placerer jer gratis på skalaen. Diagnosen viser, hvad der skal til for at
@@ -409,20 +409,20 @@ export default function YdelserPage() {
             </p>
           </div>
           <ol
-            className="max-w-editorial mx-auto w-full px-6 md:px-14 pb-14 grid grid-cols-1 md:grid-cols-4 gap-3 list-none m-0"
-            aria-label="Modenhedsskala fra 0 til 3"
+            className="max-w-editorial mx-auto w-full px-6 md:px-14 pb-14 grid grid-cols-1 md:grid-cols-5 gap-3 list-none m-0"
+            aria-label="Trappen fra trin 0 til 4"
           >
             {modenhed.map((m) => (
               <li key={m.n} className="flex flex-col">
                 <div className="flex gap-1 mb-3" aria-hidden="true">
-                  {[1, 2, 3].map((bar) => (
+                  {[1, 2, 3, 4].map((bar) => (
                     <span
                       key={bar}
                       className={`h-2 flex-1 rounded-sm ${bar <= m.n ? "bg-amber" : "bg-rule"}`}
                     />
                   ))}
                 </div>
-                <p className="font-mono text-[11px] tracking-wider text-amber-dark">Niveau {m.n}</p>
+                <p className="font-mono text-[11px] tracking-wider text-amber-dark">Trin {m.n}</p>
                 <p className="font-serif text-lg font-medium text-ink mt-1">{m.navn}</p>
                 <p className="font-sans text-[13.5px] leading-relaxed text-ink-soft mt-1">{m.tekst}</p>
               </li>

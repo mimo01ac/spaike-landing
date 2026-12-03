@@ -84,3 +84,10 @@ Format: hvad blev fravalgt · hvorfor · det rigtige · effort (S/M/L).
 - PDF'en laves af browserens print-dialog (`window.print()`), ikke som en færdig fil: brugeren skal selv vælge "Gem som PDF", og Safari/Firefox er ikke afprøvet (kun Chromium) · ticketens rammer (ingen ny route) · det rigtige: hvis det skal være ét klik til en fil, en statisk PDF bygget i CI med Playwright og lagt i `public/` · effort S
 - Sideantallet holdes af faste print-skriftstørrelser; side 1 har ca. 5 % luft, så længere tekster på trin eller moduler kan give en tredje side · fart · det rigtige: Playwright-testen fanger det (den fejler ved 3 sider), så bare kør den ved tekstændringer · effort S
 - Den globale print-regel for case-briefen (`body * { visibility: hidden }`) gælder stadig på alle andre sider, så de printer tomt · uden for ticket · det rigtige: scope reglen til siden med `.brief-print` (`body:has(.brief-print)`) · effort S
+
+## 2026-11-30 · Snapshot: trappe 0-4 + kvalitetsspor
+- Timeløn spørges ikke længere; fast standard 300 kr. (kan rettes i resultatet) · fart: holder testen på 9 spørgsmål · det rigtige: standard pr. branche ud fra DST-lønstatistik · S
+- Svag kontrol (trin 3-4 med kun gennemlæsning) giver en "det mangler I"-tekst, ikke et eget tilbud med side og pris · scope: Agent-sundhedstjekket er ikke besluttet som ydelse · det rigtige: produktside + link fra kvalitetsboksen, når ydelsen er besluttet · S
+- Samme konkrete eksempel pr. trin (opfølgning efter kundemøde), team-vinkel ("send til 2-3 ledere"), trappe-grafik og GEO-FAQ på /tjek-introen er ikke bygget (punkt 4-7 i teardown-noten) · scope: Michael godkendte punkt 1-3 · det rigtige: tages i næste runde, når kampagnen har kørt en uge · M
+- Gamle svar (cachet side med `modenhed`/`timeloen`) mappes i `validerSvar`; der er ingen udløbsdato på mappingen · fart · det rigtige: fjern mappingen efter 2026-12-31 · S
+

@@ -56,7 +56,8 @@ function print(r) {
   if (r.processer.length > 1) {
     console.log(`  I alt: ${formatInterval(r.samlet.timerMd, "t/md")}, ${formatInterval(r.samlet.krAar, "kr./år")}`);
   }
-  console.log(`Modenhed: niveau ${r.niveau} (${r.niveauNavn})`);
+  console.log(`Trin ${r.niveau}: ${r.niveauNavn}. Mangler til næste trin: ${r.naesteSkridt}`);
+  console.log(`Kvalitet: ${r.kvalitet ? r.kvalitet.status : r.niveau === 0 ? "bruger ikke AI" : "ikke besvaret (gammelt svar)"}${r.kvalitet?.mangler ? ` | MANGLER: ${r.kvalitet.mangler}` : ""}`);
   console.log(`Anbefalet modul: ${r.modul.navn} (${r.modul.href})`);
   console.log(`Antagelser: timeløn ${formatTal(a.timeloenKr)} kr.${a.timeloenErStandard ? " (standard)" : " (rettet)"}, × ${String(a.overhead).replace(".", ",")}, ${a.ugerPrAar} uger, ${a.stoerrelse} personer`);
 }

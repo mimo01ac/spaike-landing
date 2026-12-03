@@ -3,10 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   BRANCHER,
-  LOEN,
+  BRUG_SVAR,
+  KONTROL_SVAR,
   MAKS_PROCESSER,
   MODENHED_NIVEAUER,
-  MODENHED_SVAR,
   PROCESSER,
   PROCES_RAEKKEFOELGE,
   ROLLER,
@@ -18,6 +18,7 @@ import {
   procesLabel,
   regnestykke,
   standardTimeloen,
+  STANDARD_TIMELOEN,
   type ProcesId,
   type Svar,
 } from "@/lib/snapshot/beregn";
@@ -33,13 +34,14 @@ type Kladde = Partial<Omit<Svar, "timer" | "processer">> & {
 const TOM: Kladde = { processer: [], timer: {} };
 
 function skridtListe(k: Kladde): string[] {
-  return ["intro", "branche", "stoerrelse", "rolle", "processer", ...k.processer.map((p) => `timer:${p}`), "timeloen", "modenhed", "resultat"];
+  const kontrol = k.brug === "intet" ? [] : ["kontrol"];
+  return ["intro", "branche", "stoerrelse", "rolle", "processer", ...k.processer.map((p) => `timer:${p}`), "brug", ...kontrol, "resultat"];
 }
 
 /** Fast plads til Umami (se tragt.ts). */
 function plads(skridt: string, k: Kladde): number {
   if (skridt.startsWith("timer:")) return 5 + k.processer.indexOf(skridt.slice(6) as ProcesId);
-  return { branche: 1, stoerrelse: 2, rolle: 3, processer: 4, timeloen: 8, modenhed: 9 }[skridt] ?? 0;
+  return { branche: 1, stoerrelse: 2, rolle: 3, processer: 4, brug: 8, kontrol: 9 }[skridt] ?? 0;
 }
 
 function Valg({
@@ -80,7 +82,7 @@ function Valg({
 
 function Skala({ niveau }: { niveau: number }) {
   return (
-    <ol className="grid grid-cols-4 gap-2 list-none p-0 m-0" aria-label="Modenhedsskala fra 0 til 3">
+    <ol className="grid grid-cols-5 gap-2 list-none p-0 m-0" aria-label="Trappen fra trin 0 til 4">
       {MODENHED_NIVEAUER.map((m) => {
         const aktiv = m.n === niveau;
         return (
@@ -102,7 +104,7 @@ function Skala({ niveau }: { niveau: number }) {
 export default function SnapshotFlow() {
   const [k, setK] = useState<Kladde>(TOM);
   const [skridt, setSkridt] = useState("intro");
-  const [loenTekst, setLoenTekst] = useState("");
+  const [loenTekst, setLoenTekst] = useState(String(STANDARD_TIMELOEN));
   const [kontakt, setKontakt] = useState({ navn: "", email: "", firma: "", cvr: "", felde: "" });
   const [sender, setSender] = useState(false);
   const [fejl, setFejl] = useState("");
@@ -154,7 +156,8 @@ export default function SnapshotFlow() {
   }
 
   const svar = useMemo<Svar | null>(() => {
-    if (!k.branche || !k.stoerrelse || !k.rolle || !k.timeloen || !k.modenhed || k.processer.length === 0) return null;
+    if (!k.branche || !k.stoerrelse || !k.rolle || !k.brug || k.processer.length === 0) return null;
+    if (k.brug !== "intet" && !k.kontrol) return null;
     return k as Svar;
   }, [k]);
 
@@ -163,7 +166,7 @@ export default function SnapshotFlow() {
   const res = useMemo(() => (svar ? beregn(svar, loenGyldig ? loenTal : undefined) : null), [svar, loenGyldig, loenTal]);
 
   useEffect(() => {
-    if (skridt === "resultat" && res) tragt.resultat({ niveau: res.niveau, top: res.top.id });
+    if (skridt === "resultat" && res) tragt.resultat({ niveau: res.niveau, top: res.top.id, kontrol: res.kvalitet?.kontrol ?? "ingen" });
   }, [skridt, res]);
 
   async function sendLead(e: React.FormEvent) {
@@ -231,8 +234,8 @@ export default function SnapshotFlow() {
         <h1 className={h1}>Hvor går jeres tid, og hvad koster det?</h1>
         <p className="font-sans text-[15.5px] text-ink-soft mt-4 leading-relaxed">
           Højst 9 korte spørgsmål, ca. 2 minutter. Du ser med det samme jeres største tidsrøver i timer om måneden
-          og kroner om året, hvor langt I er med automatisering på en skala fra 0 til 3, og hvilket modul der passer. Du behøver ikke oplyse
-          din mail for at se resultatet.
+          og kroner om året, hvilket trin I står på med AI, hvad der mangler til det næste, og hvilket modul der passer. Du behøver ikke
+          oplyse din mail for at se resultatet.
         </p>
         <div className="mt-7">
           <button type="button" onClick={videre} className={knap}>
@@ -362,46 +365,39 @@ export default function SnapshotFlow() {
         {navRaekke(!!k.timer[p], !!k.timer[p])}
       </>
     );
-  } else if (skridt === "timeloen") {
+  } else if (skridt === "brug") {
     indhold = (
       <>
         {etiket(idx)}
-        <h1 ref={overskrift} tabIndex={-1} className={h1}>
-          Hvad er den omtrentlige timeløn for dem, der laver opgaverne?
-        </h1>
-        <p className="font-sans text-[13px] text-muted mt-2">
-          Bruges kun til at regne tiden om til kroner. Du kan rette tallet bagefter.
-        </p>
+        <h1 ref={overskrift} tabIndex={-1} className={h1}>Hvor langt er I med AI i arbejdet i dag?</h1>
+        <p className="font-sans text-[13px] text-muted mt-2">Vælg det, der passer på det sted, hvor I er længst.</p>
         <div className="flex flex-col gap-2 mt-5">
-          {LOEN.map((l) => (
+          {BRUG_SVAR.map((m) => (
             <Valg
-              key={l.id}
-              valgt={k.timeloen === l.id}
-              onClick={() => {
-                setLoenTekst(String(l.kr));
-                vaelgOgVidere({ timeloen: l.id });
-              }}
+              key={m.id}
+              valgt={k.brug === m.id}
+              onClick={() => vaelgOgVidere({ brug: m.id, ...(m.id === "intet" ? { kontrol: undefined } : {}) })}
             >
-              {l.tekst}
-            </Valg>
-          ))}
-        </div>
-        {navRaekke(!!k.timeloen, !!k.timeloen)}
-      </>
-    );
-  } else if (skridt === "modenhed") {
-    indhold = (
-      <>
-        {etiket(idx)}
-        <h1 ref={overskrift} tabIndex={-1} className={h1}>Kører noget af jeres arbejde af sig selv i dag?</h1>
-        <div className="flex flex-col gap-2 mt-6">
-          {MODENHED_SVAR.map((m) => (
-            <Valg key={m.id} valgt={k.modenhed === m.id} onClick={() => vaelgOgVidere({ modenhed: m.id })}>
               {m.tekst}
             </Valg>
           ))}
         </div>
-        {navRaekke(!!k.modenhed, !!k.modenhed)}
+        {navRaekke(!!k.brug, !!k.brug)}
+      </>
+    );
+  } else if (skridt === "kontrol") {
+    indhold = (
+      <>
+        {etiket(idx)}
+        <h1 ref={overskrift} tabIndex={-1} className={h1}>Hvordan tjekker I det, AI&apos;en laver?</h1>
+        <div className="flex flex-col gap-2 mt-6">
+          {KONTROL_SVAR.map((m) => (
+            <Valg key={m.id} valgt={k.kontrol === m.id} onClick={() => vaelgOgVidere({ kontrol: m.id })}>
+              {m.tekst}
+            </Valg>
+          ))}
+        </div>
+        {navRaekke(!!k.kontrol, !!k.kontrol)}
       </>
     );
   } else if (skridt === "resultat" && res && svar) {
@@ -441,7 +437,7 @@ export default function SnapshotFlow() {
               />
               <span>kr. i timen</span>
               <span className="text-muted text-[12.5px]">
-                {loenGyldig ? (a.timeloenErStandard ? "(ud fra jeres svar, du kan rette tallet)" : "(rettet af dig)") : `(skriv et tal mellem 50 og 3.000; jeg regner med ${formatTal(standardTimeloen(svar.timeloen))} kr.)`}
+                {loenGyldig ? (a.timeloenErStandard ? "(et skøn, ret tallet til jeres egen timeløn)" : "(rettet af dig)") : `(skriv et tal mellem 50 og 3.000; jeg regner med ${formatTal(standardTimeloen(svar.timeloen))} kr.)`}
               </span>
             </li>
             <li>
@@ -454,12 +450,25 @@ export default function SnapshotFlow() {
         </div>
 
         <div className="mt-5 border border-rule bg-white rounded-sm px-5 py-5" data-testid="snapshot-modenhed">
-          <p className="font-mono text-[11px] tracking-widest uppercase text-muted">Hvor meget kører af sig selv</p>
+          <p className="font-mono text-[11px] tracking-widest uppercase text-muted">Hvor langt I er med AI</p>
           <p className="font-serif text-[20px] text-ink mt-2">
-            Niveau {res.niveau}: {res.niveauNavn}
+            Trin {res.niveau}: {res.niveauNavn}
           </p>
-          <p className="font-sans text-[14px] text-ink-soft mt-1 mb-4">{res.niveauTekst} {res.naesteSkridt}</p>
+          <p className="font-sans text-[14px] text-ink-soft mt-1">{res.niveauTekst}</p>
+          <p className="font-sans text-[14px] text-ink-soft mt-2 mb-4">
+            <span className="text-ink font-semibold">Det mangler I til næste trin:</span> {res.naesteSkridt}
+          </p>
           <Skala niveau={res.niveau} />
+          {res.kvalitet && (
+            <div
+              className={`mt-5 px-4 py-3 rounded-sm font-sans text-[14px] text-ink-soft ${res.kvalitet.mangler ? "bg-[#fbf4e4] border-l-[3px] border-amber" : "bg-cream/40"}`}
+              data-testid="snapshot-kvalitet"
+            >
+              <p className="font-mono text-[11px] tracking-widest uppercase text-amber-dark mb-1">Kvaliteten, ved siden af alle trin</p>
+              <p>{res.kvalitet.status}</p>
+              {res.kvalitet.mangler && <p className="mt-2 text-ink">{res.kvalitet.mangler}</p>}
+            </div>
+          )}
         </div>
 
         <div className="mt-5 border border-amber bg-cream-deep rounded-sm px-5 py-5">
