@@ -9,7 +9,7 @@ import { test, expect } from "./fixtures";
 test("snapshot: 9 spørgsmål, resultat uden mail, detaljer efter mail-gate", async ({ page }) => {
   await page.setExtraHTTPHeaders({ "x-snapshot-test": "1" });
   await page.goto("/tjek");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Hvor går jeres tid/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Hvilket trin er I nået til med AI/);
   await page.getByRole("button", { name: "Start →" }).click();
 
   // 1-3: ét valg går videre af sig selv

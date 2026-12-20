@@ -91,3 +91,12 @@ Format: hvad blev fravalgt · hvorfor · det rigtige · effort (S/M/L).
 - Samme konkrete eksempel pr. trin (opfølgning efter kundemøde), team-vinkel ("send til 2-3 ledere"), trappe-grafik og GEO-FAQ på /tjek-introen er ikke bygget (punkt 4-7 i teardown-noten) · scope: Michael godkendte punkt 1-3 · det rigtige: tages i næste runde, når kampagnen har kørt en uge · M
 - Gamle svar (cachet side med `modenhed`/`timeloen`) mappes i `validerSvar`; der er ingen udløbsdato på mappingen · fart · det rigtige: fjern mappingen efter 2026-12-31 · S
 
+## 2026-12-20 · Forside med trappen + /trappen (prototype til gennemsyn)
+- De gamle forsidekomponenter (`Hero`, `WhatWeBuild`, `DiscoveryCTA`, `BuildItYourself`, `Manifest`) ligger ubrugte i `app/components/` · fart: prototypen skal ses, før noget slettes · det rigtige: slet dem, når forsiden er godkendt · S
+- Case-teksterne på forsiden og /trappen (JUC, Audiovox, WePlan) er skrevet ud fra modulbeskrivelserne på /ydelser, ikke bekræftet med kunderne · fart · det rigtige: Michael bekræfter ordlyd og navne før merge · S
+- Kun overskrifter, knapper og korte linjer har været gennem sprogreview · fart · det rigtige: fuldt sprogreview af forsiden og /trappen før merge · S
+- /ai-tjek hedder kun "AI-synlighed" i footeren; siden selv er uændret · scope · det rigtige: omdøb på siden sammen med merge af `feature/ai-tjek-kommerciel` · S
+- /trappen bruger standard-delebilledet · fart · det rigtige: eget OG-billede med trappen · S
+- De danske tal (DST 59 %, DI 42/24/11 %) står som tekst med kontroldato 20-12-2026 i `lib/trappen.ts` og komponenterne · fart · det rigtige: tjek kilderne igen, når DST og DI opdaterer · S
+- Krediteringen af Marketingpod nederst på /trappen kunne ikke findes online · scope · det rigtige: Michael bekræfter kilden, ellers fjernes linjen · S
+

@@ -8,17 +8,24 @@ import { test, expect } from "./fixtures";
 
 test.describe("forsiden", () => {
   test("header-nav springer til sektionerne", async ({ page, isMobile }) => {
-    test.skip(isMobile, "Nav-links er bevidst skjult på mobil (kun logo + Book møde-CTA)");
+    test.skip(isMobile, "Nav-links er bevidst skjult på mobil (kun logo + Find jeres trin)");
     await page.goto("/");
     for (const [label, id] of [
-      ["Discovery", "discovery"],
-      ["Manifest", "manifest"],
+      ["Om mig", "om-mig"],
       ["Kontakt", "kontakt"],
     ] as const) {
       await page.getByRole("navigation").getByRole("link", { name: label }).click();
       await expect(page).toHaveURL(new RegExp(`#${id}$`));
       await expect(page.locator(`[id="${id}"]`)).toBeInViewport();
     }
+  });
+
+  test("header-nav: Trappen peger på /trappen", async ({ page, isMobile }) => {
+    test.skip(isMobile, "Nav-links er bevidst skjult på mobil");
+    await page.goto("/");
+    await page.getByRole("navigation").getByRole("link", { name: "Trappen" }).click();
+    await expect(page).toHaveURL(/\/trappen$/);
+    await expect(page.locator("h1")).toBeVisible();
   });
 
   test("header-nav: Ydelser peger på ydelses-hub'en", async ({ page, isMobile }) => {
@@ -43,40 +50,30 @@ test.describe("forsiden", () => {
     });
   }
 
-  test("mobil: nav er skjult men Book møde-CTA og alle sektioner er der", async ({
-    page,
-    isMobile,
-  }) => {
+  test("mobil: nav er skjult, men testen og alle afsnit er der", async ({ page, isMobile }) => {
     test.skip(!isMobile, "kun relevant på mobil-viewport");
     await page.goto("/");
     await expect(page.locator("header nav")).toBeHidden();
-    await expect(page.getByRole("banner").getByRole("link", { name: /Book møde/ })).toBeVisible();
-    for (const id of ["hvad-vi-bygger", "discovery", "byg-selv", "manifest", "kontakt"]) {
+    await expect(page.getByRole("banner").getByRole("link", { name: /Find jeres trin/ })).toBeVisible();
+    for (const id of ["top", "trappen", "derfor", "metode", "bevis", "byg-selv", "om-mig", "kontakt"]) {
       await expect(page.locator(`[id="${id}"]`)).toBeAttached();
     }
   });
 
-  test("Discovery-sektionen og hero-CTA'en peger på assessment-appen i ny fane", async ({
-    page,
-  }) => {
+  test("toppen: testen er den primære handling, og mødet er et link til Calendly", async ({ page }) => {
     await page.goto("/");
-    const heroCta = page
-      .locator('#top a[href="https://assessment.spaike.dk"]')
-      .first();
-    await expect(heroCta).toHaveAttribute("target", "_blank");
-    const sektionCta = page
-      .locator('#discovery a[href="https://assessment.spaike.dk"]')
-      .first();
-    await expect(sektionCta).toHaveAttribute("target", "_blank");
-    await expect(sektionCta).toHaveAttribute("rel", /noopener/);
-    await expect(sektionCta).toContainText(/Kør Discovery/);
+    const test_ = page.locator('#top a[href="/tjek"]').first();
+    await expect(test_).toContainText(/Find jeres trin/);
+    const moede = page.locator('#top a[href*="calendly.com"]').first();
+    await expect(moede).toHaveAttribute("target", "_blank");
+    await expect(moede).toHaveAttribute("rel", /noopener/);
   });
 
-  test("Book møde-CTA peger på Calendly i ny fane", async ({ page }) => {
+  test("header: Find jeres trin fører til testen", async ({ page }) => {
     await page.goto("/");
-    const cta = page.getByRole("banner").getByRole("link", { name: /Book møde/ });
-    await expect(cta).toHaveAttribute("href", /calendly\.com/);
-    await expect(cta).toHaveAttribute("target", "_blank");
+    await page.getByRole("banner").getByRole("link", { name: /Find jeres trin/ }).click();
+    await expect(page).toHaveURL(/\/tjek$/);
+    await expect(page.locator("h1")).toBeVisible();
   });
 });
 
