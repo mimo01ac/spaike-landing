@@ -4,6 +4,7 @@ import Footer from "../components/Footer";
 import { DoubleRule, SectionLabel, SpaikeWordmark } from "../components/EditorialUI";
 import PdfKnap from "./PdfKnap";
 import { MODENHED_NIVEAUER } from "@/lib/snapshot/beregn";
+import { METODE_TRIN } from "@/lib/ydelser";
 
 /*
  * Katalog over SpAIke-metoden (SPA-1289, 2026-11-23).
@@ -33,39 +34,7 @@ export const metadata: Metadata = {
   },
 };
 
-const trin = [
-  {
-    n: "01",
-    navn: "Se",
-    spoergsmaal: "Hvor går vores tid, og hvad koster det?",
-    goer: "I får et hurtigt billede af jeres største tidsrøver i timer og kroner og af, hvor I står på skalaen nedenfor. Det gør I selv, uden forpligtelse.",
-    pris: "Gratis",
-  },
-  {
-    n: "02",
-    navn: "Forstå",
-    spoergsmaal: "Hvad skal vi gøre først, og hvad giver det?",
-    goer: "Jeg ser på arbejdsgangene sammen med dem, der laver arbejdet. I får hvert problem opgjort i kroner ud fra jeres egne tal, de tre første skridt og ét fast tilbud på det første. Prisen trækkes fra, hvis I går videre.",
-    pris: "Fra 22.500 kr.",
-    prisNote: "Fuld diagnose 34.500 kr.",
-  },
-  {
-    n: "03",
-    navn: "Fjern",
-    spoergsmaal: "Kan du ikke bare fjerne det?",
-    goer: "Ét modul ad gangen, med fast pris og leveringstid. Det bygges i jeres egne systemer. En medarbejder godkender, før noget går ud, og I overtager det bagefter.",
-    pris: "Lille modul 20.000-35.000 kr.",
-    prisNote: "Stort modul 50.000-115.000 kr.",
-  },
-  {
-    n: "04",
-    navn: "Hold",
-    spoergsmaal: "Hvem holder det kørende og gør det bedre?",
-    goer: "Overvågning, rettelser og opdateringer, en månedlig driftsrapport og et kvartalsmøde, hvor vi finder det næste, der er værd at tage fat på.",
-    pris: "Fra 36.000 kr. om året",
-    prisNote: "pr. modul",
-  },
-];
+const trin = METODE_TRIN;
 
 type Bevis = { kunde: string; tekst: string };
 
@@ -222,6 +191,10 @@ export default function YdelserPage() {
             <p className="font-sans text-[14px] md:text-[15px] text-ink-soft mt-4 max-w-2xl leading-relaxed">
               I kan stå af efter hvert trin. Hvert trin har sin egen pris, og I ved, hvad det
               koster, før I siger ja.
+            </p>
+            <p className="print-skjul font-sans text-[14px] md:text-[15px] text-ink-soft mt-3 max-w-2xl leading-relaxed">
+              Sådan hænger de sammen med trappen: Se finder jeres trin og jeres største tidsrøver, Forstå
+              vælger opgaven, Fjern flytter den til trin 3 eller 4, og Hold sørger for, at den bliver der.
             </p>
           </div>
           <ol className="max-w-editorial mx-auto w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-rule list-none p-0 m-0">
@@ -405,7 +378,14 @@ export default function YdelserPage() {
             </h2>
             <p className="font-sans text-[14px] md:text-[15px] text-ink-soft mt-4 max-w-2xl leading-relaxed">
               SpAIke Snapshot placerer jer gratis på skalaen. Diagnosen viser, hvad der skal til for at
-              nå næste trin.
+              nå næste trin.{" "}
+              <a
+                href="/trappen"
+                data-track-event="trappen_ydelser_click"
+                className="print-skjul text-ink underline decoration-amber decoration-2 underline-offset-4"
+              >
+                Læs om de fire trin
+              </a>
             </p>
           </div>
           <ol

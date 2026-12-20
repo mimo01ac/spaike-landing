@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SectionLabel, DoubleRule } from "./EditorialUI";
+import { DoubleRule } from "./EditorialUI";
 
 export default function Kontakt() {
   const [navn, setNavn] = useState("");
@@ -42,9 +42,8 @@ export default function Kontakt() {
       <DoubleRule />
       <div className="max-w-editorial mx-auto w-full grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-12 px-6 md:px-14 pt-16 pb-16">
         <div>
-          <SectionLabel>Kontakt</SectionLabel>
-          <h2 className="font-serif text-4xl md:text-5xl font-normal leading-none tracking-tight mt-2">
-            Skriv, hvad I går og <em className="italic text-amber-dark">bøvler med.</em>
+          <h2 className="font-serif text-3xl md:text-[2.5rem] font-semibold leading-[1.12] tracking-tight">
+            Skriv, hvad I går og bøvler med.
           </h2>
           <p className="font-serif text-base md:text-lg text-ink-soft mt-5 leading-relaxed max-w-md">
             Ikke klar til et møde endnu? Helt fint. Send et par linjer om jeres

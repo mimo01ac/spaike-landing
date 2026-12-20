@@ -3,6 +3,7 @@ import type { Page, Route } from "@playwright/test";
 /** Alle offentlige sider der skal svare 200 og have indhold. */
 export const PUBLIC_PAGES = [
   "/",
+  "/trappen",
   "/ydelser",
   "/ai-innovationsdag",
   "/ai-innovationsdag/guide",

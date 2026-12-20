@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Trappe from "@/app/components/forside/Trappe";
 import {
   BRANCHER,
   BRUG_SVAR,
@@ -231,7 +232,7 @@ export default function SnapshotFlow() {
     indhold = (
       <>
         <p className="font-mono text-[11px] tracking-widest uppercase text-muted mb-3">SpAIke Snapshot · gratis</p>
-        <h1 className={h1}>Hvor går jeres tid, og hvad koster det?</h1>
+        <h1 className={h1}>Hvilket trin er I nået til med AI, og hvad koster jeres største tidsrøver?</h1>
         <p className="font-sans text-[15.5px] text-ink-soft mt-4 leading-relaxed">
           Højst 9 korte spørgsmål, ca. 2 minutter. Du ser med det samme jeres største tidsrøver i timer om måneden
           og kroner om året, hvilket trin I står på med AI, hvad der mangler til det næste, og hvilket modul der passer. Du behøver ikke
@@ -241,6 +242,21 @@ export default function SnapshotFlow() {
           <button type="button" onClick={videre} className={knap}>
             Start →
           </button>
+        </div>
+        <div className="mt-12 pt-8 border-t border-rule">
+          <p className="font-sans text-[15px] text-ink-soft mb-4">
+            De fire trin, testen placerer jer på:
+          </p>
+          <Trappe lille />
+          <p className="font-sans text-[15px] mt-5">
+            <a
+              href="/trappen"
+              data-track-event="trappen_tjek_click"
+              className="text-ink underline decoration-amber decoration-2 underline-offset-4 hover:bg-cream-deep"
+            >
+              Læs om de fire trin
+            </a>
+          </p>
         </div>
       </>
     );
