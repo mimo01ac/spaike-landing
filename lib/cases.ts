@@ -2,7 +2,9 @@
  * Uddybede, anonyme cases (review 21-12-2026, Michaels beslutning 22-12: ingen
  * kundenavne på sitet). Indholdet er hentet fra case-siderne i vaulten
  * (01 SpAIke/Marketing/case-onepagers/) og må kun indeholde det, der står dér.
- * Tid før/efter er ikke målt, og det står der.
+ * Tid før/efter er ikke målt, og det står der. Mailtallet (22.783 mails,
+ * 1/4-2025 til 31/3-2026, 7 indbakker) er fra forundersøgelsen i
+ * ~/Dev/Email-analysis-service/output/juc-kundeservice/analysis-results.json.
  */
 export type Case = {
   slug: string;
@@ -27,7 +29,7 @@ export const CASES: Case[] = [
     lead: "Virksomheden sælger kurser og netværk i seks lande. Kundeservicen modtog mails på fem sprog i syv indbakker, og mængden voksede hurtigere end teamet.",
     tal: [
       { tal: "7", tekst: "landeindbakker på 5 sprog" },
-      { tal: "ca. 168.000", tekst: "mails analyseret" },
+      { tal: "ca. 22.800", tekst: "mails på et år, gennemgået før løsningen blev bygget" },
       { tal: "Døgnet rundt", tekst: "svarer en chatbot på hjemmesiden" },
     ],
     foer: [
