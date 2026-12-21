@@ -125,8 +125,10 @@ export default function TrappenPage() {
             ))}
           </ol>
           <p className={broed}>
-            De fleste er på trin 1 eller 2. Tidsbesparelsen kommer først fra trin 3, og forskellen er sjældent
-            modellen. Det er, om AI&apos;en kender jeres virksomhed og har adgang til jeres egne data.
+            De fleste er på trin 1 eller 2. Der sparer man også tid, men medarbejderen skal stadig selv starte,
+            flytte og gentage arbejdet. Fra trin 3 forsvinder mere af den del, fordi opgaven er koblet til jeres
+            systemer. Forskellen er sjældent modellen. Det er, om AI&apos;en kender jeres virksomhed og har adgang
+            til jeres egne data.
           </p>
 
           <h2 className={h2}>Trappen gælder for én opgave ad gangen</h2>

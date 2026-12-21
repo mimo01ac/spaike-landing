@@ -83,7 +83,7 @@ export const TRAPPE_TRIN = TRAPPE.filter((t) => t.n > 0);
 export const KVALITET = {
   sagt: "Vi ved, at det, den laver, er rigtigt",
   tekst:
-    "På trin 1 læser I hvert svar selv. På trin 4 gør ingen det, medmindre det er sat op. Et lille, fast sæt af rigtige eksempler, der bliver testet, hver gang noget ændres, gør det trygt at give slip.",
+    "På trin 1 læser I hvert svar selv. På trin 3 og 4 kører interne trin som at sortere en mail eller opdatere CRM af sig selv, mens alt, der går ud til kunder eller koster penge, bliver godkendt af en medarbejder først. Men en godkendelse fanger ikke alt, når man har set hundrede gode svar i træk. Derfor bliver løsningen testet mod et lille, fast sæt af rigtige eksempler, hver gang noget ændres.",
 };
 
 export const BOOKING_URL = "https://calendly.com/michael-spaike/new-meeting";

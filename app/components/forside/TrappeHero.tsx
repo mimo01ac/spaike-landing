@@ -10,7 +10,7 @@ import { TRAPPE_TRIN, BOOKING_URL, KVALITET } from "@/lib/trappen";
  * netop det trin. Det valgte trin er amber.
  */
 
-const HOEJDE = ["lg:h-[9rem]", "lg:h-[16rem]", "lg:h-[23rem]", "lg:h-[30rem]"];
+const HOEJDE = ["lg:h-[6.5rem]", "lg:h-[10rem]", "lg:h-[13.5rem]", "lg:h-[19rem]"];
 const BREDDE = ["w-[62%]", "w-[74%]", "w-[87%]", "w-full"];
 const FORSINKELSE = ["0ms", "70ms", "140ms", "210ms"];
 
@@ -20,7 +20,7 @@ export default function TrappeHero() {
 
   return (
     <section id="top">
-      <div className="relative lg:min-h-[max(49rem,calc(100svh-4.5rem))] overflow-hidden">
+      <div className="relative lg:min-h-[44rem] overflow-hidden">
         <div className="relative z-10 px-6 md:px-14 pt-12 md:pt-16 lg:pt-[4.5rem] pb-12 lg:pb-0 pointer-events-none">
           <h1 className="pointer-events-auto font-display font-semibold tracking-[-0.025em] text-ink text-[2.6rem] leading-[1.02] md:text-[3.6rem] lg:text-[clamp(3.4rem,4.7vw,4.6rem)] lg:leading-[1] lg:max-w-[min(60%,60rem)]">
             Få de opgaver, der tager mest af jeres tid, til at køre af sig selv.
@@ -47,7 +47,7 @@ export default function TrappeHero() {
               data-umami-event-location="hero"
               className="font-sans text-[17px] text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
             >
-              Eller book et møde på 20 minutter
+              Eller book et møde på 30 minutter
             </a>
           </div>
         </div>
@@ -85,8 +85,7 @@ export default function TrappeHero() {
       <div className="bg-ink text-white px-6 md:px-14 py-8 md:py-10" aria-live="polite">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,17rem)_minmax(0,1.5fr)_minmax(0,1fr)] gap-x-12 gap-y-5 items-start">
           <p className="font-sans text-[15px] leading-[1.5] text-white/65">
-            Fra AI, man chatter med, til AI, der løser opgaverne. Her er opfølgningen efter et kundemøde på hvert
-            trin.
+            Vælg et trin i trappen ovenfor, og se opfølgningen efter et kundemøde på netop det trin.
           </p>
           <p className="font-display font-medium text-[22px] md:text-[27px] leading-[1.25]">
             <span className="text-amber">Trin {trin.n}.</span> {trin.eksempel}

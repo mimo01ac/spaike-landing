@@ -35,7 +35,7 @@ export default function NaesteSkridt({
               data-umami-event-location={`naeste-${sted}`}
               className={`font-sans text-[17px] ${stil.linkMoerk}`}
             >
-              Eller book et møde på 20 minutter
+              Eller book et møde på 30 minutter
             </a>
           </div>
           <p className="font-sans text-[15px] text-white/65 mt-6">

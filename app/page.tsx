@@ -10,8 +10,9 @@ export const revalidate = 3600;
 
 /*
  * Forsiden fortæller én historie med trappen som rygrad (review 20-12-2026):
- * hvad og for hvem + trappen (TrappeHero), derfor går det i stå, vejen ét trin
- * op, opgaver der kører i dag, kom selv i gang, hvem står bag, kontakt.
+ * hvad og for hvem + trappen (TrappeHero), opgaver der kører i dag (bevis tidligt,
+ * review 21-12), samarbejdet med pris, hvem står bag, derfor går det i stå,
+ * kom selv i gang, kontakt.
  * Testen (/tjek) er den ene tydelige handling.
  */
 export default function Home() {
@@ -21,11 +22,11 @@ export default function Home() {
       <Header />
       <main>
         <TrappeHero />
-        <DerforGaarDetIStaa />
-        <VejenOp />
         <Bevis />
-        <KomSelvIGang />
+        <VejenOp />
         <OmMig />
+        <DerforGaarDetIStaa />
+        <KomSelvIGang />
         <Kontakt />
       </main>
       <Footer />

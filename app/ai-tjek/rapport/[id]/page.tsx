@@ -150,7 +150,7 @@ export default async function RapportPage({ params }: Params) {
                   data-umami-event-location="ai-tjek-rapport"
                   className={stil.link}
                 >
-                  book 20 minutter
+                  book 30 minutter
                 </a>
                 .
               </p>

@@ -14,47 +14,50 @@ const link = "underline decoration-ink/40 underline-offset-4 hover:decoration-in
 
 export function DerforGaarDetIStaa() {
   return (
-    <section id="derfor" className={`${kant} pt-20 md:pt-28 pb-20 md:pb-24`}>
-      <h2 className={`${h2} text-ink`}>Derfor går det i stå</h2>
-      <p className="font-display font-medium text-ink text-[1.6rem] md:text-[2.4rem] leading-[1.18] tracking-[-0.015em] mt-6 max-w-[21em]">
-        Licenserne er købt, og folk har været på kursus. Men arbejdet foregår på samme måde som før.
-      </p>
-
-      <div className="mt-14 md:mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.1fr)] gap-x-12 gap-y-10 lg:pl-[16%]">
+    <section id="derfor" className={`${kant} py-20 md:py-24`}>
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-x-16 gap-y-8">
         <div>
-          <p className="font-display font-semibold text-ink text-[4.5rem] md:text-[6rem] leading-[0.9] tracking-[-0.03em]">
-            59 %
+          <h2 className={`${h2} text-ink`}>Derfor går det i stå</h2>
+          <p className="font-sans text-[17px] leading-[1.6] text-ink-soft mt-5 max-w-[22rem]">
+            Licenserne er købt, og folk har været på kursus. Men arbejdet foregår på samme måde som før.
           </p>
-          <p className="font-sans text-[16.5px] leading-[1.55] text-ink mt-4 max-w-[19rem]">
-            af danske virksomheder med mindst 10 ansatte bruger AI. Danmark ligger øverst i EU.
-          </p>
-          <p className="font-sans text-[14.5px] text-muted mt-2">
-            <a href={KILDER.dst.url} target="_blank" rel="noopener noreferrer" className={link}>
-              {KILDER.dst.navn}, 2026
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-8">
+          <div>
+            <p className="font-display font-semibold text-ink text-[3.5rem] md:text-[4.5rem] leading-[0.9] tracking-[-0.03em]">
+              59 %
+            </p>
+            <p className="font-sans text-[16.5px] leading-[1.55] text-ink mt-3 max-w-[19rem]">
+              af danske virksomheder med mindst 10 ansatte bruger AI. Danmark ligger øverst i EU.
+            </p>
+            <p className="font-sans text-[14.5px] text-muted mt-2">
+              <a href={KILDER.dst.url} target="_blank" rel="noopener noreferrer" className={link}>
+                {KILDER.dst.navn}, 2026
+              </a>
+            </p>
+          </div>
+          <div>
+            <p className="font-display font-semibold text-ink text-[3.5rem] md:text-[4.5rem] leading-[0.9] tracking-[-0.03em]">
+              42 %
+            </p>
+            <p className="font-sans text-[16.5px] leading-[1.55] text-ink mt-3 max-w-[19rem]">
+              af virksomhederne i DI&apos;s undersøgelse bruger kun AI ad hoc. 24 % bruger den systematisk i udvalgte
+              afdelinger.
+            </p>
+            <p className="font-sans text-[14.5px] text-muted mt-2">
+              <a href={KILDER.di.url} target="_blank" rel="noopener noreferrer" className={link}>
+                {KILDER.di.navn}, 2026
+              </a>
+            </p>
+          </div>
+          <p className="sm:col-span-2 font-sans text-[16.5px] leading-[1.6] text-ink-soft max-w-[40rem]">
+            Det, der mangler, er sjældent en bedre model. Det er, at AI&apos;en kender virksomheden, har adgang til
+            systemerne og får en fast opgave.{" "}
+            <a href="/trappen" data-track-event="trappen_forside_click" className={`text-ink ${link}`}>
+              Læs om de fire AI-trin
             </a>
           </p>
         </div>
-        <div>
-          <p className="font-display font-semibold text-ink text-[4.5rem] md:text-[6rem] leading-[0.9] tracking-[-0.03em]">
-            42 %
-          </p>
-          <p className="font-sans text-[16.5px] leading-[1.55] text-ink mt-4 max-w-[19rem]">
-            af virksomhederne i DI&apos;s undersøgelse bruger kun AI ad hoc. 24 % bruger den systematisk i udvalgte
-            afdelinger.
-          </p>
-          <p className="font-sans text-[14.5px] text-muted mt-2">
-            <a href={KILDER.di.url} target="_blank" rel="noopener noreferrer" className={link}>
-              {KILDER.di.navn}, 2026
-            </a>
-          </p>
-        </div>
-        <p className="font-sans text-[17px] leading-[1.6] text-ink-soft md:col-span-2 lg:col-span-1 lg:pt-3 max-w-[26rem]">
-          Mange er altså i gang, men de fleste er blevet på de første trin. Det, der mangler, er sjældent en bedre
-          model. Det er, at AI&apos;en kender virksomheden, har adgang til systemerne og får en fast opgave.{" "}
-          <a href="/trappen" data-track-event="trappen_forside_click" className={`text-ink ${link}`}>
-            Læs om de fire trin
-          </a>
-        </p>
       </div>
     </section>
   );
@@ -65,9 +68,9 @@ export function VejenOp() {
     <section id="metode" className={`bg-papir ${kant} py-20 md:py-24`}>
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-x-16 gap-y-8">
         <div>
-          <h2 className={`${h2} text-ink`}>Sådan kommer en opgave ét trin op</h2>
+          <h2 className={`${h2} text-ink`}>Samarbejdet, fra første afklaring til drift</h2>
           <p className="font-sans text-[17px] leading-[1.6] text-ink-soft mt-5 max-w-[22rem]">
-            Fire trin med fast pris. I kan stå af efter hvert af dem.
+            Fire skridt med fast pris. I kan stå af efter hvert af dem.
           </p>
         </div>
         <div>
@@ -119,9 +122,18 @@ const bevis = [
 
 export function Bevis() {
   return (
-    <section id="bevis" className={`${kant} pt-20 md:pt-28 pb-16 md:pb-20`}>
-      <h2 className={`${h2} text-ink`}>Opgaver, der kører i dag</h2>
-      <ul className="list-none m-0 p-0 mt-10 md:mt-14">
+    <section id="bevis" className={`${kant} pt-16 md:pt-20 pb-16 md:pb-20 scroll-mt-20`}>
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-x-16 gap-y-4 items-end">
+        <h2 className={`${h2} text-ink`}>Opgaver, der kører i dag</h2>
+        <p className="font-sans text-[17px] leading-[1.6] text-ink-soft max-w-[40rem]">
+          Bygget af mig, i kundernes egne systemer. Jeg har arbejdet med salg og salgsudvikling i over 15 år, og jeg
+          bygger selv det, jeg anbefaler.{" "}
+          <a href="#om-mig" className={`text-ink ${link}`}>
+            Om mig
+          </a>
+        </p>
+      </div>
+      <ul className="list-none m-0 p-0 mt-10 md:mt-12">
         {bevis.map((b, i) => (
           <li
             key={b.kunde}
@@ -175,13 +187,14 @@ const selv = [
 
 export function KomSelvIGang() {
   return (
-    <section id="byg-selv" className={`${kant} pt-10 pb-20 md:pb-28`}>
-      <div className="lg:pl-[calc(10rem+2.5rem)]">
+    <section id="byg-selv" className={`bg-papir ${kant} py-20 md:py-24`}>
+      <div>
         <h2 className="font-display font-semibold tracking-[-0.015em] text-[1.6rem] md:text-[2rem] leading-[1.1] text-ink">
           Vil I selv komme i gang?
         </h2>
         <p className="font-sans text-[17px] leading-[1.6] text-ink-soft mt-3 max-w-[34rem]">
-          De første trin kan I nå langt med selv. Her er det, jeg har samlet til det.
+          De første AI-trin kan I nå langt med selv. Her er det, jeg har samlet til det. Det er en god måde at
+          prøve ting af. At få en arbejdsgang til at køre stabilt i drift er det, jeg bygger.
         </p>
         <ul className="list-none m-0 p-0 mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-7 max-w-[56rem]">
           {selv.map((e) => (
@@ -229,7 +242,7 @@ export function OmMig() {
               data-umami-event-location="om-mig"
               className="text-white underline decoration-amber decoration-2 underline-offset-4 hover:decoration-white"
             >
-              Book et møde på 20 minutter
+              Book et møde på 30 minutter
             </a>
           </p>
         </div>

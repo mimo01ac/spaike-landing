@@ -139,3 +139,15 @@ Teknisk:
 - `BOOKING_URL` er defineret tre steder (lib/trappen.ts, ydelser, SnapshotFlow) · det rigtige: én import · S
 - `.legal-prose` i `globals.css` og `METODE_TRIN[].n` bruges ikke længere · S
 
+## 2026-12-22 · Eksternt review 21/12 (vault: SpAIke hjemmesidereview), første runde
+Rettet: møde 30 min overalt (Calendly er 30 min), mobilmenu, feltnavne i kontaktformularen, trin 3-sætningen, godkendelse adskilt fra kvalitetstest, samarbejdsforløbet hedder ikke længere "fire trin", kundebevis lige efter toppen, kortere statistik, ressourcer længere nede, mindre trappe med "vælg et trin", Snapshot-beløbet forklaret som lønomkostning (ikke besparelse), AI-spørgsmålet gælder den største valgte opgave (tragt v=3).
+
+Åbent fra reviewet:
+- Calendly-typen hedder "SpAIke Call" og er på engelsk · det rigtige: Michael omdøber til fx "Afklaring af én arbejdsgang" og slår dansk til i Calendly · S
+- Ejerskab: ydelser siger "I ejer det bagefter", slutbrugervilkårene giver brugsret i aftaleperioden · beslutning hos Michael · S når besluttet
+- Pris: om Forstå er obligatorisk, hvor meget der krediteres, om Hold er valgfri og bindingen, licenser/forbrug oveni · beslutning hos Michael · M
+- Tilskud: beløb og puljestatus skal tjekkes hos SMV:Digital · S
+- Uddybede cases (før/efter, systemer, målegrundlag, godkendt skærmbillede) · kræver materiale og kundernes ok · M/L
+- Knapteksten "Find jeres trin" vs. "Få overblik over jeres tidsrøvere" · ikke besluttet · S
+- Michaels databeskrivelser (DPA, privatliv, ydelser) skal afstemmes med de faktiske leverancer · M
+

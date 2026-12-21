@@ -1268,8 +1268,8 @@ function ResultatMail({
           </p>
           <p className="font-sans text-[16px] leading-[1.6] text-ink-soft mt-2.5">
             {fuld
-              ? "Mailen indeholder hele vurderingen og projektbeskrivelsen, I kan bygge ansøgningen på. Jeg er godkendt rådgiver i SMV:Digital og sparrer gerne om at scope opgaven, så I får et bedre bud på, hvilket beløb I skal søge om til netop jeres opgave. Book 20 minutter, inden vinduet åbner."
-              : "Mailen indeholder kvalificeringen og næste skridt. Jeg er godkendt rådgiver i SMV:Digital og sparrer gerne om at scope opgaven, så I får et bedre bud på, hvilket beløb I skal søge om til netop jeres opgave. Book 20 minutter, eller kør forberedelsen her på siden, når I er klar."}
+              ? "Mailen indeholder hele vurderingen og projektbeskrivelsen, I kan bygge ansøgningen på. Jeg er godkendt rådgiver i SMV:Digital og sparrer gerne om at scope opgaven, så I får et bedre bud på, hvilket beløb I skal søge om til netop jeres opgave. Book 30 minutter, inden vinduet åbner."
+              : "Mailen indeholder kvalificeringen og næste skridt. Jeg er godkendt rådgiver i SMV:Digital og sparrer gerne om at scope opgaven, så I får et bedre bud på, hvilket beløb I skal søge om til netop jeres opgave. Book 30 minutter, eller kør forberedelsen her på siden, når I er klar."}
           </p>
           <a
             href={CALENDLY}
@@ -1279,7 +1279,7 @@ function ResultatMail({
             data-umami-event-location="tilskud_resultat"
             className={`${fuld ? btnPrimary : btnSekundaer} mt-5`}
           >
-            Book 20 minutter med Michael
+            Book 30 minutter med Michael
           </a>
         </>
       )}

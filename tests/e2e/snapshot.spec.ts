@@ -37,7 +37,8 @@ test("snapshot: 9 spørgsmål, resultat uden mail, detaljer efter mail-gate", as
   await expect(page.getByRole("button", { name: "3-5 timer" })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Videre" }).click();
 
-  // 8: AI-brug (trin), 9: kontrol (kvalitetssporet)
+  // 8: AI-brug (trin) i den største valgte opgave, 9: kontrol (kvalitetssporet)
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Besvare indgående mails og henvendelser");
   await page.getByRole("button", { name: /Nogle spørger ChatGPT/ }).click();
   await expect(page.getByText("Spørgsmål 9 af 9")).toBeVisible();
   await page.getByRole("button", { name: "Den, der bruger det, læser det igennem" }).click();
@@ -47,7 +48,7 @@ test("snapshot: 9 spørgsmål, resultat uden mail, detaljer efter mail-gate", as
   await expect(kort).toContainText("Besvare indgående mails og henvendelser");
   await expect(kort).toContainText("ca. 45-90 timer");
   await expect(kort).toContainText("ca. 210.000-390.000 kr.");
-  await expect(kort).toContainText("jeres eget skøn");
+  await expect(kort).toContainText("ikke det, I kan spare");
   await expect(page.getByTestId("snapshot-modenhed")).toContainText("Trin 1: Chat");
   await expect(page.getByTestId("snapshot-modenhed")).toContainText("Det mangler I til næste trin");
   await expect(page.getByTestId("snapshot-kvalitet")).toContainText("læser det igennem");

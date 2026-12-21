@@ -20,7 +20,7 @@ export const METODE_TRIN = [
     goer: "Jeg ser på arbejdsgangene sammen med dem, der laver arbejdet. I får hvert problem opgjort i kroner ud fra jeres egne tal, de tre første skridt og ét fast tilbud på det første. Prisen trækkes fra, hvis I går videre.",
     pris: "Fra 22.500 kr.",
     prisNote: "Fuld diagnose 34.500 kr.",
-    trappe: "Vælger den opgave, der skal et trin op først.",
+    trappe: "Afklarer arbejdsgangen og giver ét fast tilbud på første skridt.",
   },
   {
     n: "03",
@@ -29,7 +29,7 @@ export const METODE_TRIN = [
     goer: "Ét modul ad gangen, med fast pris og leveringstid. Det bygges i jeres egne systemer. En medarbejder godkender, før noget går ud, og I overtager det bagefter.",
     pris: "Lille modul 20.000-35.000 kr.",
     prisNote: "Stort modul 50.000-115.000 kr.",
-    trappe: "Flytter opgaven til trin 3 eller 4.",
+    trappe: "Bygger løsningen i jeres systemer, så opgaven kører i hverdagen.",
   },
   {
     n: "04",
@@ -38,6 +38,6 @@ export const METODE_TRIN = [
     goer: "Overvågning, rettelser og opdateringer, en månedlig driftsrapport og et kvartalsmøde, hvor vi finder det næste, der er værd at tage fat på.",
     pris: "Fra 36.000 kr. om året",
     prisNote: "pr. modul",
-    trappe: "Holder den der, og måler kvaliteten.",
+    trappe: "Holder løsningen kørende og måler kvaliteten.",
   },
 ];

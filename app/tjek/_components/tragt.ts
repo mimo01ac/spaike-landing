@@ -10,12 +10,14 @@
  * 7 over; svarer man "ikke i arbejdet" på 8, springes 9 over.
  *
  * v=2 fra 2026-11-30: plads 8 og 9 betød før timeløn og modenhed. Alle events
- * har derfor `v`, så de to versioner kan holdes adskilt i Umami.
+ * har derfor `v`, så versionerne kan holdes adskilt i Umami.
+ * v=3 fra 2026-12-22: plads 8 spørger til AI-brugen i den største af de valgte
+ * opgaver, ikke der, hvor virksomheden er længst (review 21-12).
  */
 
 import { trackEvent } from "../../components/track";
 
-const V = 2;
+const V = 3;
 
 let begyndt: number | null = null;
 let trin = "side";

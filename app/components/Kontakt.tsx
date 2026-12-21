@@ -66,7 +66,7 @@ export default function Kontakt() {
               data-umami-event-location="kontakt-sektion"
               className="text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
             >
-              book 20 minutter
+              book 30 minutter
             </a>
           </p>
         </div>
@@ -82,26 +82,44 @@ export default function Kontakt() {
           ) : (
             <form onSubmit={submit} className="flex flex-col gap-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <input
-                  type="text"
-                  required
-                  maxLength={120}
-                  value={navn}
-                  onChange={(e) => setNavn(e.target.value)}
-                  placeholder="Navn"
-                  className="bg-white border border-ink/25 px-3.5 py-3 text-ink text-[16px] focus:border-ink focus:outline focus:outline-2 focus:outline-amber"
-                />
-                <input
-                  type="email"
-                  required
-                  maxLength={200}
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="E-mail"
-                  className="bg-white border border-ink/25 px-3.5 py-3 text-ink text-[16px] focus:border-ink focus:outline focus:outline-2 focus:outline-amber"
-                />
+                <div>
+                  <label htmlFor="kontakt-navn" className="block font-sans text-[15px] font-semibold text-ink mb-1.5">
+                    Navn
+                  </label>
+                  <input
+                    id="kontakt-navn"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    maxLength={120}
+                    value={navn}
+                    onChange={(e) => setNavn(e.target.value)}
+                    placeholder="Navn"
+                    className="w-full bg-white border border-ink/25 px-3.5 py-3 text-ink text-[16px] focus:border-ink focus:outline focus:outline-2 focus:outline-amber"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="kontakt-email" className="block font-sans text-[15px] font-semibold text-ink mb-1.5">
+                    E-mail
+                  </label>
+                  <input
+                    id="kontakt-email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    maxLength={200}
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="E-mail"
+                    className="w-full bg-white border border-ink/25 px-3.5 py-3 text-ink text-[16px] focus:border-ink focus:outline focus:outline-2 focus:outline-amber"
+                  />
+                </div>
               </div>
+              <label htmlFor="kontakt-besked" className="block font-sans text-[15px] font-semibold text-ink -mb-2.5">
+                Hvad går I og bøvler med?
+              </label>
               <textarea
+                id="kontakt-besked"
                 required
                 maxLength={4000}
                 rows={5}
@@ -132,7 +150,11 @@ export default function Kontakt() {
                   Jeg accepterer, at SpAIke gemmer min besked og e-mail for at kunne svare mig.
                 </span>
               </label>
-              {error && <p className="text-[13px] text-red-700">{error}</p>}
+              {error && (
+                <p role="alert" className="text-[15px] text-red-700">
+                  {error}
+                </p>
+              )}
               <button
                 type="submit"
                 disabled={busy || !consent}

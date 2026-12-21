@@ -22,12 +22,12 @@ const BOOKING_URL = "https://calendly.com/michael-spaike/new-meeting";
 export const metadata: Metadata = {
   title: "Ydelser: SpAIke-metoden | SpAIke",
   description:
-    "Fire trin: Se, Forstå, Fjern og Hold. Én tidsrøver væk ad gangen, til fast pris, i jeres egne systemer. Se priserne og de seks moduler.",
+    "Samarbejdet i fire skridt: Se, Forstå, Fjern og Hold. Én tidsrøver væk ad gangen, til fast pris, i jeres egne systemer. Se priserne og de seks moduler.",
   alternates: { canonical: "/ydelser" },
   openGraph: {
     title: "Ydelser: SpAIke-metoden | SpAIke",
     description:
-      "Fire trin med fast pris: Se, Forstå, Fjern og Hold. Seks moduler, der hver fjerner en tidsrøver.",
+      "Fire skridt med fast pris: Se, Forstå, Fjern og Hold. Seks moduler, der hver fjerner en tidsrøver.",
     type: "website",
     locale: "da_DK",
     url: "https://www.spaike.dk/ydelser",
@@ -194,17 +194,18 @@ export default function YdelserPage() {
         <section id="trin" className={`${stil.baandHvid} ${stil.kant} py-16 md:py-24`}>
           <div className="katalog-hoved grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-x-16 gap-y-5">
             <div>
-              <p className={stil.etiket}>Fire trin</p>
+              <p className={stil.etiket}>Samarbejdsforløbet</p>
               <h2 className={`${stil.h2} mt-2`}>Se, Forstå, Fjern, Hold</h2>
             </div>
             <div className="lg:pt-8">
               <p className={`${stil.broed} max-w-[38rem]`}>
-                I kan stå af efter hvert trin. Hvert trin har sin egen pris, og I ved, hvad det
-                koster, før I siger ja.
+                Fra første afklaring til drift. I kan stå af efter hvert skridt. Hvert skridt har sin egen
+                pris, og I ved, hvad det koster, før I siger ja.
               </p>
               <p className={`print-skjul ${stil.broed} mt-3 max-w-[38rem]`}>
-                Sådan hænger de sammen med trappen: Se finder jeres trin og jeres største tidsrøver, Forstå
-                vælger opgaven, Fjern flytter den til trin 3 eller 4, og Hold sørger for, at den bliver der.
+                Sådan hænger forløbet sammen med de fire AI-trin: Se finder jeres trin og jeres største
+                tidsrøver, Forstå vælger opgaven, Fjern bygger løsningen, så opgaven kommer op på trin 3 eller 4,
+                og Hold sørger for, at den bliver der.
               </p>
             </div>
           </div>

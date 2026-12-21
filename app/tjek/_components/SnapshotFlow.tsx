@@ -40,6 +40,24 @@ function skridtListe(k: Kladde): string[] {
   return ["intro", "branche", "stoerrelse", "rolle", "processer", ...k.processer.map((p) => `timer:${p}`), "brug", ...kontrol, "resultat"];
 }
 
+/**
+ * Den største af de valgte opgaver ud fra svarene indtil nu (samme regel som
+ * i beregn: flest timer om ugen, ved lighed den først valgte). AI-spørgsmålet
+ * gælder denne opgave, så trin og anbefaling handler om samme opgave.
+ */
+function stoersteOpgave(k: Kladde): ProcesId | undefined {
+  let bedst: ProcesId | undefined;
+  let max = -1;
+  for (const p of k.processer) {
+    const mid = TIMER.find((t) => t.id === k.timer[p])?.mid ?? 0;
+    if (mid > max) {
+      max = mid;
+      bedst = p;
+    }
+  }
+  return bedst;
+}
+
 /** Fast plads til Umami (se tragt.ts). */
 function plads(skridt: string, k: Kladde): number {
   if (skridt.startsWith("timer:")) return 5 + k.processer.indexOf(skridt.slice(6) as ProcesId);
@@ -394,7 +412,7 @@ export default function SnapshotFlow() {
         {etiket(idx)}
         <h1 ref={overskrift} tabIndex={-1} className={h1}>
           Hvor mange timer om ugen bruger I tilsammen på opgaven{" "}
-          &bdquo;{procesLabel(p, k.procesAndet)}&ldquo;?
+          »{procesLabel(p, k.procesAndet)}«?
         </h1>
         <p className={hjaelp}>Alle, der laver opgaven, tilsammen. Et skøn er fint.</p>
         <div className="flex flex-col gap-2 mt-5">
@@ -411,8 +429,20 @@ export default function SnapshotFlow() {
     indhold = (
       <>
         {etiket(idx)}
-        <h1 ref={overskrift} tabIndex={-1} className={h1}>Hvor langt er I med AI i arbejdet i dag?</h1>
-        <p className={hjaelp}>Vælg det, der passer på det sted, hvor I er længst.</p>
+        <h1 ref={overskrift} tabIndex={-1} className={h1}>
+          {stoersteOpgave(k) ? (
+            <>
+              Hvor langt er I med AI i opgaven »{procesLabel(stoersteOpgave(k)!, k.procesAndet)}«?
+            </>
+          ) : (
+            "Hvor langt er I med AI i arbejdet i dag?"
+          )}
+        </h1>
+        <p className={hjaelp}>
+          {k.processer.length > 1
+            ? "Det er den af jeres opgaver, der tager flest timer. Tænk kun på den."
+            : "Tænk kun på den opgave."}
+        </p>
         <div className="flex flex-col gap-2 mt-5">
           {BRUG_SVAR.map((m) => (
             <Valg
@@ -448,7 +478,7 @@ export default function SnapshotFlow() {
       <>
         <p className={`${stil.etiket} mb-3`}>Jeres Snapshot</p>
         <div className="bg-ink text-white px-6 py-8 md:px-9 md:py-10" data-testid="snapshot-resultat">
-          <p className="font-sans text-[15px] font-medium text-white/65">Største tidsrøver</p>
+          <p className="font-sans text-[15px] font-medium text-white/65">Største tidsrøver af de opgaver, I valgte</p>
           <h1
             ref={overskrift}
             tabIndex={-1}
@@ -465,7 +495,8 @@ export default function SnapshotFlow() {
             <span className="block sm:inline mt-1 sm:mt-0 font-sans font-normal tracking-normal text-white/75 text-[17px] md:text-[19px]">om året i løn</span>
           </p>
           <p className="font-sans text-[15px] text-white/70 mt-6">
-            Det er jeres eget skøn, ikke en måling.
+            Det er et overslag over lønomkostningen til opgaven ud fra jeres egne svar. Det er ikke en måling og
+            ikke det, I kan spare. Hvilke dele der kan automatiseres, og hvad det koster, skal afklares først.
           </p>
         </div>
 
@@ -496,7 +527,7 @@ export default function SnapshotFlow() {
         </div>
 
         <div className="mt-12 bg-papir px-6 py-8 md:px-9 md:py-10" data-testid="snapshot-modenhed">
-          <h2 className={`${stil.etiket} m-0`}>Hvor langt I er med AI</h2>
+          <h2 className={`${stil.etiket} m-0`}>Hvor langt I er med AI i den opgave</h2>
           <p className="font-display font-semibold tracking-[-0.02em] text-ink text-[1.75rem] md:text-[2.25rem] leading-[1.1] mt-2">
             Trin {res.niveau}: {res.niveauNavn}
           </p>
@@ -538,7 +569,7 @@ export default function SnapshotFlow() {
               onClick={() => tragt.bookKlik("resultat")}
               className={`${stil.knap} ${fokus}`}
             >
-              Book 20 minutter om jeres største tidsrøver
+              Book 30 minutter om jeres største tidsrøver
             </a>
             <a
               href={res.modul.href}
@@ -665,7 +696,7 @@ export default function SnapshotFlow() {
               onClick={() => tragt.bookKlik("detaljer")}
               className={`${stil.knap} ${fokus} mt-8`}
             >
-              Book 20 minutter og se, hvordan opgaven kan køre af sig selv
+              Book 30 minutter og se, hvordan opgaven kan køre af sig selv
             </a>
           </section>
         )}
