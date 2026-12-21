@@ -12,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/`, changeFrequency: "monthly", priority: 1 },
     { url: `${BASE}/trappen`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/ydelser`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/cases/kundeservice-syv-indbakker`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/cases/bestilling-og-reklamation`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/ai-innovationsdag`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${BASE}/tjek`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/ai-tjek`, changeFrequency: "monthly", priority: 0.8 },

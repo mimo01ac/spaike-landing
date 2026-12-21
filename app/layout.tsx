@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "SpAIke | Få de opgaver, der tager mest tid, til at køre af sig selv",
     description:
-      "Fra AI, man chatter med, til AI, der løser opgaverne. Find jeres trin på 2 minutter.",
+      "Fra AI, man chatter med, til AI, der løser opgaverne. Få overblik over jeres tidsrøvere på 2 minutter.",
     type: "website",
     locale: "da_DK",
     url: "https://www.spaike.dk",

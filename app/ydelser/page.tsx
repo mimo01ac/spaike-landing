@@ -53,7 +53,7 @@ const moduler: {
     goer: "Sorterer mails, skriver svarkladder og fører reklamationer igennem. En medarbejder godkender svaret.",
     beviser: [
       { kunde: "Kursusudbyder i seks lande", tekst: "Kundeservice i 7 landeindbakker." },
-      { kunde: "Producent af høreværn", tekst: "Reklamation fra 8 trin til 2." },
+      { kunde: "Producent af høreværn", tekst: "Bestilling fra 8 trin til 2." },
     ],
   },
   {
@@ -91,6 +91,41 @@ const moduler: {
     goer: "En chatbot eller en stemmeagent, der svarer kunderne døgnet rundt ud fra jeres egen viden.",
     beviser: [{ kunde: "Kursusudbyder i seks lande", tekst: "Chatbot, der svarer døgnet rundt." }],
   },
+];
+
+/** Købsvejen (besluttet af Michael 22-12-2026). */
+const KOEB = [
+  {
+    sp: "Skal I starte med Forstå?",
+    svar: "Nej, ikke hvis opgaven er klar. Så kan I få et fast tilbud på et modul direkte efter mødet. Forstå er til jer, når I ikke ved, hvilken opgave der skal tages først, eller hvad den koster.",
+  },
+  {
+    sp: "Hvad trækkes fra?",
+    svar: "Bestiller I et modul inden for fire uger efter diagnosen, trækkes hele prisen for Forstå fra modulets pris, dog højst modulets pris.",
+  },
+  {
+    sp: "Er Hold et krav?",
+    svar: "Nej. Uden Hold driver I selv løsningen ud fra driftsdokumentationen. Med Hold holder jeg den kørende: overvågning, rettelser, opdateringer, når en AI-model eller et af jeres systemer ændrer sig, en månedlig driftsrapport og et kvartalsmøde.",
+  },
+  {
+    sp: "Hvad er bindingen på Hold?",
+    svar: "12 måneder. Derefter løber aftalen videre med tre måneders opsigelse.",
+  },
+  {
+    sp: "Hvad kommer oveni?",
+    svar: "Licenser og AI-forbrug betaler I direkte på jeres egen konto, fx hos Microsoft, Anthropic eller OpenAI. Tilbuddet indeholder et overslag over forbruget.",
+  },
+  {
+    sp: "Hvad ejer I?",
+    svar: "I ejer jeres data, jeres opsætning og det, der er udviklet til jer. Ved ophør får I det udleveret sammen med driftsdokumentationen. Den motor, jeg genbruger hos flere kunder, er min, og I har ret til at bruge den, så længe aftalen løber.",
+  },
+];
+
+const EKSEMPEL = [
+  { post: "Forstå, diagnose", beloeb: "22.500 kr." },
+  { post: "Lille modul", beloeb: "30.000 kr." },
+  { post: "Forstå trækkes fra", beloeb: "÷ 22.500 kr." },
+  { post: "Hold, første år", beloeb: "36.000 kr." },
 ];
 
 const indbygget = [
@@ -165,7 +200,7 @@ export default function YdelserPage() {
           <p className={`${stil.lead} mt-6 max-w-[40rem]`}>
             Jeg fjerner det, der fylder i hverdagen, fx indbakken, opfølgningen og data, der
             tastes ind to gange. Det sker til fast pris, er i drift på få uger og kører i jeres
-            egne systemer. I ejer det bagefter.
+            egne systemer. I ejer jeres data og det, der er bygget til jer.
           </p>
           <div className="print-skjul mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
             <a
@@ -174,7 +209,7 @@ export default function YdelserPage() {
               data-track-placering="hero"
               className={stil.knap}
             >
-              Find jeres trin
+              Få overblik over jeres tidsrøvere
             </a>
             <a
               href={BOOKING_URL}
@@ -347,6 +382,48 @@ export default function YdelserPage() {
         </section>
 
         {/* 5 · INDBYGGET I ALT: overskrift til venstre, rækker til højre */}
+        {/* KØB: købsvej, kreditering, Hold, omkostninger, ejerskab (review 21-12). Ikke i PDF'en. */}
+        <section id="koeb" className={`print-skjul ${stil.kant} py-16 md:py-24 scroll-mt-20`}>
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-x-16 gap-y-10">
+            <div>
+              <h2 className={stil.h2}>Sådan køber I</h2>
+              <p className={`${stil.broed} mt-5 max-w-[24rem]`}>
+                De ting, der afgør den samlede pris, og hvad I ejer bagefter.
+              </p>
+            </div>
+            <div>
+              <dl className={stil.raekker}>
+                {KOEB.map((k) => (
+                  <div key={k.sp} className={`${stil.raekke} grid grid-cols-1 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] gap-x-8 gap-y-1`}>
+                    <dt className="font-display font-semibold text-[1.15rem] leading-[1.3] text-ink">{k.sp}</dt>
+                    <dd className={`m-0 ${stil.broed}`}>{k.svar}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <h3 className={`${stil.h3} mt-14`}>Et eksempel: første år med ét lille modul</h3>
+              <table className="w-full mt-5 font-sans text-[16px] text-ink border-collapse">
+                <tbody>
+                  {EKSEMPEL.map((r) => (
+                    <tr key={r.post} className="border-b border-ink/15">
+                      <td className="py-3 pr-6">{r.post}</td>
+                      <td className="py-3 text-right whitespace-nowrap">{r.beloeb}</td>
+                    </tr>
+                  ))}
+                  <tr className="border-t-2 border-ink">
+                    <td className="py-3 pr-6 font-semibold">I alt første år, ekskl. moms</td>
+                    <td className="py-3 text-right whitespace-nowrap font-semibold">66.000 kr.</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p className={`${stil.lille} mt-4 max-w-[40rem]`}>
+                Plus jeres egne licenser og AI-forbrug. Eksemplet er beregnet ud fra katalogets priser. Jeres faste pris står
+                i tilbuddet, når opgaven er afgrænset.
+              </p>
+            </div>
+          </div>
+        </section>
+
         <section id="indbygget" className={`${stil.baandHvid} ${stil.kant} py-16 md:py-24`}>
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-x-16 gap-y-8">
             <div className="katalog-hoved">
@@ -398,7 +475,7 @@ export default function YdelserPage() {
                 data-track-placering="modenhed"
                 className={stil.link}
               >
-                Find jeres trin på 2 minutter
+                Få overblik over jeres tidsrøvere
               </a>
             </p>
           </div>

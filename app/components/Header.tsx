@@ -50,7 +50,7 @@ export default function Header() {
             data-track-event="snapshot_menu_click"
             className="bg-ink text-white px-4 py-2.5 font-sans text-[15px] font-semibold hover:bg-ink-soft active:scale-[0.97] transition-[background-color,transform] duration-150"
           >
-            Find jeres trin
+            Find jeres tidsrøvere
           </a>
         </div>
       </div>

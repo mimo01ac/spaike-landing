@@ -184,8 +184,9 @@ export default function TrappenPage() {
               svarer på de gentagne spørgsmål døgnet rundt.
             </li>
             <li className="py-4 border-b border-ink/15 font-sans text-[16px] leading-[1.65] text-ink-soft">
-              <span className="font-semibold text-ink">Reklamation på to trin i stedet for otte.</span> Hos en
-              dansk producent af høreværn er en manuel arbejdsgang blevet til scan og bekræft.
+              <span className="font-semibold text-ink">Bestilling på to trin i stedet for otte.</span> Hos en
+              dansk producent af høreværn går bestillinger fra forhandlere gennem 2 trin i stedet for 8, og
+              reklamationer lander som færdige sager i CRM.
             </li>
             <li className="py-4 border-b border-ink/15 font-sans text-[16px] leading-[1.65] text-ink-soft">
               <span className="font-semibold text-ink">Prioriteret ringeliste og mødeforberedelse.</span> For

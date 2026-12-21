@@ -11,12 +11,12 @@ import SnapshotFlow from "./_components/SnapshotFlow";
  */
 
 export const metadata: Metadata = {
-  title: "SpAIke Snapshot · Hvilket trin er I nået til med AI?",
+  title: "SpAIke Snapshot · Hvad koster jeres største tidsrøver?",
   description:
     "Højst 9 korte spørgsmål på ca. 2 minutter. Se jeres største tidsrøver i timer om måneden og kroner om året, hvilket trin I står på med AI, hvad der mangler til det næste, og hvilket modul der passer. Gratis, uden mail.",
   alternates: { canonical: "/tjek" },
   openGraph: {
-    title: "SpAIke Snapshot · Hvilket trin er I nået til med AI?",
+    title: "SpAIke Snapshot · Hvad koster jeres største tidsrøver?",
     description:
       "Jeres trin med AI og jeres største tidsrøver i timer og kroner på ca. 2 minutter. Gratis, uden mail.",
     type: "website",

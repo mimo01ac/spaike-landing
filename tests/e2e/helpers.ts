@@ -4,6 +4,8 @@ import type { Page, Route } from "@playwright/test";
 export const PUBLIC_PAGES = [
   "/",
   "/trappen",
+  "/cases/kundeservice-syv-indbakker",
+  "/cases/bestilling-og-reklamation",
   "/ydelser",
   "/ai-innovationsdag",
   "/ai-innovationsdag/guide",

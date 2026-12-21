@@ -8,8 +8,8 @@ import { BOOKING_URL } from "@/lib/trappen";
  */
 export default function NaesteSkridt({
   sted,
-  overskrift = "Find jeres trin",
-  tekst = "Højst 9 spørgsmål og ca. 2 minutter. I ser jeres trin, hvad der mangler til det næste, og hvad jeres største tidsrøver koster om året. I behøver ikke oplyse mail for at se resultatet.",
+  overskrift = "Få overblik over jeres tidsrøvere",
+  tekst = "Højst 9 spørgsmål og ca. 2 minutter. I ser, hvad jeres største tidsrøver koster om året, hvor langt I er med AI i den opgave, og hvad der skal til for at komme videre. I behøver ikke oplyse en mailadresse for at se resultatet.",
 }: {
   sted: string;
   overskrift?: string;
@@ -25,7 +25,7 @@ export default function NaesteSkridt({
           <p className="font-sans text-[17px] leading-[1.6] text-white/80 max-w-[36rem]">{tekst}</p>
           <div className="flex flex-wrap items-center gap-x-7 gap-y-4 mt-7">
             <a href="/tjek" data-track-event="snapshot_naeste_click" data-track-placering={sted} className={stil.knapMoerk}>
-              Find jeres trin på 2 minutter
+              Få overblik over jeres tidsrøvere
             </a>
             <a
               href={BOOKING_URL}

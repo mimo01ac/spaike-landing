@@ -8,13 +8,14 @@
  */
 
 import type { Kvalificering, Vurdering } from "./types";
+import { PULJER, formaterDato } from "./puljer";
 
 const str = (v: unknown, fallback = ""): string => (typeof v === "string" ? v : fallback);
 const num = (v: unknown, fallback = 0): number => (typeof v === "number" && Number.isFinite(v) ? v : fallback);
 const strArr = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
 const obj = (v: unknown): Record<string, unknown> => (v && typeof v === "object" ? (v as Record<string, unknown>) : {});
 
-/** Michaels prissætning (2026-11-02): 1.200 kr. i timen. Tilskuddet er mindst 50.000 kr. = mindst 100.000 kr. i alt. */
+/** Michaels prissætning (2026-11-02): 1.200 kr. i timen, forløb 100.000-300.000 kr. i alt. Tilskuddet følger puljens loft (lib/tilskud/puljer.ts). */
 export const TIMEPRIS_KR = 1200;
 const MIN_TOTAL_KR = 100_000;
 const MAX_TOTAL_KR = 300_000;
@@ -28,9 +29,10 @@ export function beregnOekonomi(modelPris: number, modelTilskud: number, puljeId:
   if (!modelPris) return { estimeret_timer: 0, estimeret_pris_kr: 0, tilskud_kr: 0, egenbetaling_kr: 0 };
   const pris = Math.min(MAX_TOTAL_KR, Math.max(MIN_TOTAL_KR, Math.round(modelPris / 5000) * 5000));
   const timer = Math.round(pris / TIMEPRIS_KR);
-  // Loft på 50.000 kr.: cyber-puljen, eller når modellen har sat loftet (digital markedsføring, enkle ERP).
-  const loft = puljeId.startsWith("cyber") || (modelTilskud === 50_000 && modelPris > MIN_TOTAL_KR);
-  const tilskud = Math.min(Math.round(pris / 2), loft ? 50_000 : 150_000);
+  // Loft: puljens maksimum; 50.000 kr. når modellen har sat det lave loft (cyber, digital markedsføring, enkle ERP).
+  const puljeMaks = PULJER.find((p) => p.id === puljeId)?.maksTilskudKr ?? 50_000;
+  const loft = modelTilskud === 50_000 && modelPris > MIN_TOTAL_KR;
+  const tilskud = Math.min(Math.round(pris / 2), loft ? Math.min(50_000, puljeMaks) : puljeMaks);
   return { estimeret_timer: timer, estimeret_pris_kr: pris, tilskud_kr: tilskud, egenbetaling_kr: pris - tilskud };
 }
 
@@ -135,7 +137,8 @@ export function manglendeFelter(v: Vurdering): string[] {
  */
 export function standardNaesteSkridt(v: Vurdering): string[] {
   const roed = v.egnethed.status === "roed";
-  const vindue = v.pulje.id === "digitalisering-2026-11" ? "9. november 2026 kl. 09.00 til 16. november kl. 23.55" : "når puljen åbner";
+  const pulje = PULJER.find((p) => p.id === v.pulje.id);
+  const vindue = pulje?.lukker ? `${formaterDato(pulje.aabner)} til ${formaterDato(pulje.lukker)}` : "når puljen åbner";
   if (roed) {
     return [
       "Som det ser ud nu, kan I ikke søge. Start med det, der står under 'det der skal afklares', og tjek igen før næste pulje.",

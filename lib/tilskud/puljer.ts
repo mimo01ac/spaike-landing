@@ -1,7 +1,8 @@
 /**
  * Puljekalender for SMV:Digital (datalaget til /tilskud).
  *
- * Kilde: smvdigital.dk "Puljer" + Virksomhedsguiden, verificeret 2026-11-01.
+ * Kilde: smvdigital.dk "Puljer" + Virksomhedsguiden, verificeret 2026-12-21 (puljesiderne
+ * for de tre kommende puljer læst direkte).
  * Datoer er dansk tid. Opdatér her når en ny pulje annonceres; alt andet
  * (nedtælling, "næste pulje", agentens faktagrundlag) læser herfra.
  */
@@ -29,6 +30,7 @@ export interface Pulje {
 
 export const PULJER: Pulje[] = [
   {
+    // Lukket. Beholdt i kalenderen, så det kan ses, at runden har været.
     id: "digitalisering-2026-11",
     navn: "Digitalisering (rådgivertilskud)",
     type: "raadgivning",
@@ -40,38 +42,59 @@ export const PULJER: Pulje[] = [
     medfinansiering: "1:1 kontant (egne timer tæller ikke)",
     maalgruppe:
       "Virksomheder der allerede har digitaliseret flere funktioner og vil i gang med et større projekt, fx systemintegration på tværs af forretningsområder, automatisering eller AI.",
-    forbehold: [
-      "Pointscoret: 0-5 for digitaliseringspotentiale/business case, 0-5 for kapacitet, minus op til 3 for tidligere tilskud. Tilsagn fra 7 point.",
-      "Cybersikkerhed, digital marketing og simple ERP-projekter er begrænset til 50.000 kr.",
-      "Ét forløb pr. CVR-nummer pr. spor ad gangen. Projektperiode 8 måneder.",
-      "Udbetales bagud som refusion efter afrapportering.",
-    ],
-    url: "https://virksomhedsguiden.dk/content/ydelser/digitalisering-raadgivertilskud/00f2ddc0-76bb-4cb8-b15c-989ed1228c3d/",
+    forbehold: ["Lukket. Næste digitaliseringspulje åbner 3. maj 2027 med et lavere loft."],
+    url: "https://virksomhedsguiden.dk/content/ydelser/faa-mere-ud-af-din-digitalisering/00f2ddc0-76bb-4cb8-b15c-989ed1228c3d/",
   },
   {
-    id: "cyber-digitalisering-2027-03",
-    navn: "Cybersecurity og digitalisering (rådgivertilskud)",
-    type: "raadgivning",
-    aabner: "2027-03-01T09:00:00+01:00",
-    maksTilskudKr: 50_000,
-    procent: 50,
-    medfinansiering: "1:1 kontant",
-    maalgruppe:
-      "Cybersikkerhed prioriteres (risikoanalyse og handlingsplan), men andre digitaliseringsprojekter kan også søge.",
-    forbehold: ["Mindre billet: maks. 50.000 kr. i tilskud.", "Lukkedato er ikke offentliggjort endnu."],
-    url: "https://virksomhedsguiden.dk/content/ydelser/cybersecurity-og-digitalisering-raadgivertilskud/d0dc757e-7ff0-4a7b-ab26-8d023a80656e/",
-  },
-  {
-    id: "robot-2026-10",
+    id: "robot-2027-01",
     navn: "Lån og afprøv en robot",
     type: "robot",
-    aabner: "2026-10-26T09:00:00+01:00",
+    aabner: "2027-01-25T09:00:00+01:00",
+    lukker: "2027-02-01T23:55:00+01:00",
     maksTilskudKr: 125_000,
     procent: 100,
     medfinansiering: "Ingen",
     maalgruppe: "Produktionsvirksomheder der vil afprøve en fysisk robot før investering. Kræver godkendt systemintegrator.",
-    forbehold: ["Ikke rådgivning om software/AI; kun fysiske robotter."],
+    forbehold: [
+      "Ikke rådgivning om software/AI; kun fysiske robotter.",
+      "Projekter med samlede omkostninger under 40.000 kr. støttes ikke.",
+    ],
     url: "https://virksomhedsguiden.dk/content/ydelser/tilskud-laan-og-afproev-en-robot/3bddc30c-1d44-4da0-a57f-f689ba972c7b/",
+  },
+  {
+    id: "cyber-digitalisering-2027-03",
+    navn: "Styrk din cybersecurity og digitalisering (rådgivertilskud)",
+    type: "raadgivning",
+    aabner: "2027-03-01T09:00:00+01:00",
+    lukker: "2027-03-08T23:55:00+01:00",
+    maksTilskudKr: 50_000,
+    procent: 50,
+    medfinansiering: "1:1 kontant (egne timer tæller ikke)",
+    maalgruppe:
+      "Cybersikkerhed prioriteres (risikoanalyse og handlingsplan), men andre digitaliseringsprojekter kan også søge.",
+    forbehold: [
+      "Op til 50.000 kr. i tilskud, svarende til en rådgiverudgift på 100.000 kr.",
+      "Kladden kan udfyldes online fra 15. februar 2027.",
+    ],
+    url: "https://virksomhedsguiden.dk/content/ydelser/styrk-din-cybersecurity-og-digitalisering/d0dc757e-7ff0-4a7b-ab26-8d023a80656e/",
+  },
+  {
+    id: "digitalisering-2027-05",
+    navn: "Få mere ud af din digitalisering (rådgivertilskud)",
+    type: "raadgivning",
+    aabner: "2027-05-03T09:00:00+02:00",
+    lukker: "2027-05-10T23:55:00+02:00",
+    maksTilskudKr: 75_000,
+    procent: 50,
+    medfinansiering: "1:1 kontant",
+    maalgruppe:
+      "Større digitaliseringsprojekter, fx systemintegration, automatisering, AI, BI eller digital strategi.",
+    forbehold: [
+      "Op til 75.000 kr. i tilskud, svarende til en rådgiverudgift på 150.000 kr.",
+      "Cybersikkerhed, digital markedsføring og enkle ERP-løsninger kan højst få 50.000 kr.",
+      "Projektperiode 8 måneder.",
+    ],
+    url: "https://virksomhedsguiden.dk/content/ydelser/faa-mere-ud-af-din-digitalisering/00f2ddc0-76bb-4cb8-b15c-989ed1228c3d/",
   },
 ];
 

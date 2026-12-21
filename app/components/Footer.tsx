@@ -12,7 +12,7 @@ const kolonner: { titel: string; links: { href: string; tekst: string; event?: s
     titel: "Start her",
     links: [
       { href: "/trappen", tekst: "De fire trin", event: "trappen_footer_click" },
-      { href: "/tjek", tekst: "Find jeres trin", event: "snapshot_footer_click" },
+      { href: "/tjek", tekst: "Find jeres tidsrøvere", event: "snapshot_footer_click" },
       { href: "/ydelser", tekst: "Ydelser og priser", event: "ydelser_footer_click" },
       { href: "/#om-mig", tekst: "Om mig" },
     ],

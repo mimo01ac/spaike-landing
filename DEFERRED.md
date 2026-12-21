@@ -152,3 +152,14 @@ Rettet: møde 30 min overalt (Calendly er 30 min), mobilmenu, feltnavne i kontak
 - Michaels databeskrivelser (DPA, privatliv, ydelser) skal afstemmes med de faktiske leverancer · M
 - 22/12: kundenavne fjernet fra alle offentlige sider efter Michaels besked (kun anonyme beskrivelser: udbyder af juridisk efteruddannelse i seks lande, dansk producent af høreværn, rådgiver i byggeriet; korte former på /ydelser af hensyn til PDF'en). Virksomhedsstørrelsen (10-250 ansatte, ejerledede) står ikke længere i synlig tekst eller metadata; målgruppen beskrives som en situation (ingen udviklingsafdeling). Bemærk: live-sitet viser stadig JUC, Audiovox og WePlan med navn, og WePlan var i maj besluttet ikke at være offentlig case · S
 
+## 2026-12-22 · Købsvej, ejerskab, tilskud, knaptekst, cases (Michaels ja)
+- Købsvej på /ydelser (#koeb): Forstå ikke krav, fuld kreditering inden 4 uger (højst modulets pris), Hold valgfri med 12 mdr. binding og derefter 3 mdr. opsigelse, licenser/forbrug på kundens egen konto, regneeksempel 66.000 kr. første år. Sektionen er skjult i PDF'en for at holde 2 sider · det rigtige: tag købsvejen med i PDF'en, hvis den skal være leave-behind · S
+- Slutbrugervilkår omskrevet (ejerskab vs. brugsret, udlevering ved ophør). Skrevet af mig, ikke juridisk gennemgået · det rigtige: lad en advokat læse afsnittet, før konsulentaftalen henviser til det · S
+- Tilskud: puljekalender, side og agentens faktagrundlag følger nu puljerne verificeret 21/12 (cyber 1.-8. marts 2027 op til 50.000 kr., digitalisering 3.-10. maj 2027 op til 75.000 kr., robot 25/1-1/2 2027). Åbent:
+  - Stemmeagenten hos ElevenLabs har stadig det gamle faktagrundlag, indtil `npm run tilskud:voice -- sync` køres efter merge (produktion, kræver Michaels go) · S
+  - Krav og pointmodel i FAKTAGRUNDLAG er verificeret for novemberpuljen (infowebinar 2/11), ikke for maj-puljen · det rigtige: tjek maj-puljens skabelon og vilkår, når de udkommer · S
+  - Michaels prissætning (forløb 100.000-300.000 kr.) blev sat, da tilskuddet var op til 150.000 kr. Med loft 75.000 kr. af 150.000 kr. stiger egenbetalingen over 150.000 kr. · beslutning hos Michael · S
+  - Tilskudsbjælken vises nu over forsiden (cyberpuljen har kendt lukkedato) · bevidst efter designet · S
+- Cases: /cases/kundeservice-syv-indbakker og /cases/bestilling-og-reklamation, anonyme, kun fakta fra case-siderne i vaulten. Audiovox-fejl rettet: det er bestillingsflowet, der gik fra 8 til 2 trin, ikke reklamationen (live /ydelser siger stadig "Reklamation fra 8 trin til 2") · S
+- Knaptekst "Få overblik over jeres tidsrøvere" (menu: "Find jeres tidsrøvere"); LinkedIn-karrusellen siger stadig "Find your level" · S
+

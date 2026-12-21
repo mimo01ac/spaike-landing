@@ -8,7 +8,7 @@ import { test, expect } from "./fixtures";
 
 test.describe("forsiden", () => {
   test("header-nav springer til sektionerne", async ({ page, isMobile }) => {
-    test.skip(isMobile, "Nav-links er bevidst skjult på mobil (kun logo + Find jeres trin)");
+    test.skip(isMobile, "Nav-links er bevidst skjult på mobil (kun logo, menu og testen)");
     await page.goto("/");
     for (const [label, id] of [
       ["Om mig", "om-mig"],
@@ -54,7 +54,7 @@ test.describe("forsiden", () => {
     test.skip(!isMobile, "kun relevant på mobil-viewport");
     await page.goto("/");
     await expect(page.locator("header nav")).toBeHidden();
-    await expect(page.getByRole("banner").getByRole("link", { name: /Find jeres trin/ })).toBeVisible();
+    await expect(page.getByRole("banner").getByRole("link", { name: /Find jeres tidsrøvere/ })).toBeVisible();
     for (const id of ["top", "derfor", "metode", "bevis", "byg-selv", "om-mig", "kontakt"]) {
       await expect(page.locator(`[id="${id}"]`)).toBeAttached();
     }
@@ -63,7 +63,7 @@ test.describe("forsiden", () => {
   test("toppen: testen er den primære handling, og mødet er et link til Calendly", async ({ page }) => {
     await page.goto("/");
     const test_ = page.locator('#top a[href="/tjek"]').first();
-    await expect(test_).toContainText(/Find jeres trin/);
+    await expect(test_).toContainText(/Få overblik over jeres tidsrøvere/);
     const moede = page.locator('#top a[href*="calendly.com"]').first();
     await expect(moede).toHaveAttribute("target", "_blank");
     await expect(moede).toHaveAttribute("rel", /noopener/);
@@ -78,9 +78,9 @@ test.describe("forsiden", () => {
     await expect(page.locator("#top")).toContainText("Næste uge forklarer man det hele igen");
   });
 
-  test("header: Find jeres trin fører til testen", async ({ page }) => {
+  test("header: knappen til testen fører til /tjek", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("banner").getByRole("link", { name: /Find jeres trin/ }).click();
+    await page.getByRole("banner").getByRole("link", { name: /Find jeres tidsrøvere/ }).click();
     await expect(page).toHaveURL(/\/tjek$/);
     await expect(page.locator("h1")).toBeVisible();
   });
@@ -100,7 +100,7 @@ test.describe("ai-innovationsdag-universet", () => {
   test("innovationsdag-siderne har fælles header og afslutning", async ({ page }) => {
     for (const sti of ["/ai-innovationsdag", "/ai-innovationsdag/ideer", "/ai-innovationsdag/guide"]) {
       await page.goto(sti);
-      await expect(page.getByRole("banner").getByRole("link", { name: /Find jeres trin/ })).toBeVisible();
+      await expect(page.getByRole("banner").getByRole("link", { name: /Find jeres tidsrøvere/ })).toBeVisible();
       await expect(page.locator('#naeste-skridt a[href="/tjek"]')).toBeVisible();
     }
   });
@@ -137,6 +137,8 @@ test.describe("sitet hænger sammen", () => {
     "/field-notes/hands-on-copilot-training",
     "/field-notes/anthropic-sales-playbook",
     "/brancher/landinspektorer",
+    "/cases/kundeservice-syv-indbakker",
+    "/cases/bestilling-og-reklamation",
   ];
   for (const sti of sider) {
     test(`${sti} slutter med vejen til testen`, async ({ page }) => {
@@ -183,4 +185,16 @@ test.describe("sitet hænger sammen", () => {
     }
     await expect(page.locator("#kvalitet")).toBeVisible();
   });
+});
+
+test("forsidens cases linker til de uddybede cases, og de har ingen kundenavne", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('#bevis a[href="/cases/kundeservice-syv-indbakker"]').click();
+  await expect(page).toHaveURL(/\/cases\/kundeservice-syv-indbakker$/);
+  await expect(page.locator("h1")).toBeVisible();
+  for (const sti of ["/", "/ydelser", "/trappen", "/cases/kundeservice-syv-indbakker", "/cases/bestilling-og-reklamation"]) {
+    await page.goto(sti);
+    const html = await page.content();
+    expect(html, `${sti} nævner en kunde ved navn`).not.toMatch(/JUC|Audiovox|WePlan/);
+  }
 });

@@ -37,7 +37,7 @@ export default function TrappeHero() {
               data-track-placering="top"
               className="bg-ink text-white px-6 py-4 font-sans text-[17px] font-semibold hover:bg-ink-soft active:scale-[0.97] transition-[background-color,transform] duration-150"
             >
-              Find jeres trin på 2 minutter
+              Få overblik over jeres tidsrøvere
             </a>
             <a
               href={BOOKING_URL}
@@ -50,6 +50,9 @@ export default function TrappeHero() {
               Eller book et møde på 30 minutter
             </a>
           </div>
+          <p className="pointer-events-auto font-sans text-[15px] text-muted mt-4">
+            Cirka 2 minutter. I ser resultatet med det samme, og I skal ikke oplyse en mailadresse.
+          </p>
         </div>
 
         <ol

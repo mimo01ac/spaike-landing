@@ -11,11 +11,11 @@ import { PULJER, formaterDato, puljeStatus } from "@/lib/tilskud/puljer";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Tilskudstjek · Kan staten betale halvdelen af jeres AI-automatisering?",
+  title: "Tilskudstjek · Kan staten betale halvdelen af rådgivningen om AI og automatisering?",
   description:
-    "Tal med en AI-agent eller svar i en chat, og få på fem til ti minutter en ærlig vurdering af, om I kan søge SMV:Digitals rådgivertilskud (50 %, op til 150.000 kr.) til AI og automatisering, hjælp til at vælge det rigtige område og en projektbeskrivelse, I kan skrive jeres egen ansøgning ud fra. Gratis, dansk, ingen konto.",
+    "Tal med en AI-agent eller svar i en chat, og få på fem til ti minutter en ærlig vurdering af, om I kan søge SMV:Digitals rådgivertilskud (50 % af rådgivningen, op til 75.000 kr. i næste digitaliseringspulje) til AI og automatisering, hjælp til at vælge det rigtige område og en projektbeskrivelse, I kan skrive jeres egen ansøgning ud fra. Gratis, dansk, ingen konto.",
   openGraph: {
-    title: "Tilskudstjek · AI-automatisering med 50 % tilskud",
+    title: "Tilskudstjek · 50 % tilskud til rådgivning om AI og automatisering",
     description:
       "Kan I søge, hvilket område skal analysen dække, og en projektbeskrivelse som grundlag for jeres egen ansøgning. Fem til ti minutter, tale eller chat. Bygget på SMV:Digitals egne regler.",
     url: "https://www.spaike.dk/tilskud",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
         url: "/og/tilskud.png",
         width: 1200,
         height: 630,
-        alt: "Tilskudstjek: kan staten betale halvdelen af jeres AI-automatisering?",
+        alt: "Tilskudstjek: kan staten betale halvdelen af rådgivningen om AI og automatisering?",
       },
     ],
   },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: "Hvad er SMV:Digitals rådgivertilskud?",
-    a: "En statslig ordning, hvor små og mellemstore virksomheder får dækket 50 % af honoraret til en godkendt rådgiver om digitalisering, automatisering eller AI. I den aktuelle pulje er tilskuddet 50.000 til 150.000 kr. Tilskuddet dækker rådgivning (kortlægning, business case, kravspecifikation, leverandørvalg), ikke selve bygningen af løsningen.",
+    a: "En statslig ordning, hvor små og mellemstore virksomheder får dækket 50 % af honoraret til en godkendt rådgiver om digitalisering, automatisering eller AI. Næste digitaliseringspulje åbner 3. maj 2027 og giver op til 75.000 kr. Cyberpuljen i marts 2027 giver op til 50.000 kr. Tilskuddet dækker rådgivning (kortlægning, business case, kravspecifikation, leverandørvalg), ikke selve bygningen af løsningen.",
   },
   {
     q: "Er det gratis penge?",
@@ -94,9 +94,11 @@ export default function TilskudPage() {
       <main>
         <section className={`${stil.kant} pt-12 md:pt-16 pb-16 md:pb-24`}>
           <p className={stil.etiket}>Gratis tilskudstjek (beta)</p>
-          <h1 className={`${stil.h1} mt-3 max-w-[16em]`}>Kan staten betale halvdelen af jeres AI-automatisering?</h1>
+          <h1 className={`${stil.h1} mt-3 max-w-[16em]`}>Kan staten betale halvdelen af rådgivningen om jeres AI og automatisering?</h1>
           <p className={`${stil.lead} ${stil.laes} mt-6`}>
-            SMV:Digital dækker 50 % af rådgivning om automatisering og AI, op til 150.000 kr.
+            SMV:Digital dækker halvdelen af en godkendt rådgivers honorar, men ikke selve bygningen. Næste
+            pulje til digitalisering åbner 3. maj 2027 og giver op til 75.000 kr. Cyberpuljen i marts giver op til
+            50.000 kr.
             Tal med en AI-agent eller svar i en chat, og få en ærlig vurdering af, om I kan søge, et konkret
             projektoplæg og en projektbeskrivelse som grundlag for jeres ansøgning. Fem til ti minutter, ingen konto.
           </p>
@@ -219,7 +221,7 @@ export default function TilskudPage() {
             })}
           </ul>
           <p className={`${stil.lille} ${stil.laes} mt-5`}>
-            Datoer fra smvdigital.dk og Virksomhedsguiden, senest kontrolleret 1. november 2026. Tjek altid
+            Datoer fra smvdigital.dk og Virksomhedsguiden, senest kontrolleret 21. december 2026. Tjek altid
             den officielle side, før I planlægger efter dem.
           </p>
         </section>

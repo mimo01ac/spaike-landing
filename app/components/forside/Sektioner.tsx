@@ -103,14 +103,16 @@ const bevis = [
   {
     kunde: "Udbyder af juridisk efteruddannelse i seks lande",
     modul: "/ydelser#henvendelser",
+    case: "/cases/kundeservice-syv-indbakker",
     overskrift: "Kundeservice i 7 landeindbakker",
     tekst: "Henvendelserne bliver sorteret, og svarene ligger klar som kladder. En medarbejder godkender svaret.",
   },
   {
     kunde: "Dansk producent af høreværn",
     modul: "/ydelser#henvendelser",
-    overskrift: "Reklamation fra 8 trin til 2",
-    tekst: "En manuel arbejdsgang er blevet til scan og bekræft.",
+    case: "/cases/bestilling-og-reklamation",
+    overskrift: "Bestilling fra 8 trin til 2",
+    tekst: "Reklamationer bliver oprettet som færdige sager i CRM, og bestillinger fra forhandlere går gennem 2 trin i stedet for 8.",
   },
   {
     kunde: "Rådgiver i byggeriet",
@@ -147,9 +149,15 @@ export function Bevis() {
             </p>
             <p className="font-sans text-[16.5px] leading-[1.55] text-ink-soft max-w-[24rem]">
               {b.tekst}{" "}
-              <a href={b.modul} data-track-event="ydelser_forside_click" data-track-placering="bevis" className={`text-ink ${link}`}>
-                Se modulet
-              </a>
+              {"case" in b && b.case ? (
+                <a href={b.case} data-track-event="case_forside_click" className={`text-ink ${link}`}>
+                  Læs casen
+                </a>
+              ) : (
+                <a href={b.modul} data-track-event="ydelser_forside_click" data-track-placering="bevis" className={`text-ink ${link}`}>
+                  Se modulet
+                </a>
+              )}
             </p>
           </li>
         ))}

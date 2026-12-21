@@ -275,7 +275,7 @@ export default function SnapshotFlow() {
       <>
         <p className={`${stil.etiket} mb-3`}>SpAIke Snapshot, gratis</p>
         <h1 className="font-display font-semibold tracking-[-0.025em] text-ink text-[2.25rem] md:text-[3.25rem] leading-[1.04]">
-          Hvilket trin er I nået til med AI, og hvad koster jeres største tidsrøver?
+          Hvad koster jeres største tidsrøver, og hvor langt er I med AI?
         </h1>
         <p className={`${stil.lead} mt-6`}>
           Højst 9 korte spørgsmål, ca. 2 minutter. Du ser med det samme jeres største tidsrøver i timer om måneden
