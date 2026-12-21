@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { trackEvent } from "../../components/track";
+import { stil } from "@/app/components/stil";
 import type { CaseBriefData, ChatMsg } from "../_types";
 
 interface Props {
@@ -153,14 +154,14 @@ export default function Chat({
   }
 
   return (
-    <div className="max-w-2xl mx-auto border border-rule rounded bg-cream overflow-hidden">
+    <div className="border border-ink/25 bg-white overflow-hidden">
       <div
         ref={scrollRef}
         className="h-[460px] overflow-y-auto px-5 py-6 space-y-5"
         aria-live="polite"
       >
         {messages.length === 0 && busy && (
-          <p className="text-muted text-sm italic">Innovationsdag-guiden tænker …</p>
+          <p className={stil.lille}>Innovationsdag-guiden tænker …</p>
         )}
         {messages.map((m, i) => (
           <div
@@ -170,8 +171,8 @@ export default function Chat({
             <div
               className={
                 m.role === "user"
-                  ? "max-w-[85%] bg-ink text-cream rounded-lg rounded-br-sm px-4 py-2.5 text-[14px] leading-relaxed whitespace-pre-wrap"
-                  : "max-w-[90%] text-ink text-[15px] leading-relaxed"
+                  ? "max-w-[85%] bg-ink text-white px-4 py-2.5 font-sans text-[16px] leading-[1.55] whitespace-pre-wrap"
+                  : "max-w-[90%] font-sans text-ink text-[16.5px] leading-[1.6]"
               }
             >
               {m.role === "assistant" ? (
@@ -193,23 +194,19 @@ export default function Chat({
       </div>
 
       {error && (
-        <p className="px-5 py-2 text-[13px] text-red-700 border-t border-rule">{error}</p>
+        <p className="px-5 py-2.5 font-sans text-[15px] text-red-700 border-t border-ink/15">{error}</p>
       )}
 
-      <form onSubmit={onSubmit} className="border-t border-rule p-3 flex gap-2 bg-cream-deep">
+      <form onSubmit={onSubmit} className="border-t border-ink/15 p-3 flex gap-2 bg-cream">
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           disabled={busy}
           placeholder="Skriv dit svar …"
-          className="flex-1 bg-cream border border-rule rounded px-3.5 py-2.5 text-ink focus:border-amber-dark focus:outline-none disabled:opacity-60"
+          className={`${stil.felt} flex-1 min-w-0 disabled:opacity-60`}
         />
-        <button
-          type="submit"
-          disabled={busy || !input.trim()}
-          className="bg-amber text-ink px-5 py-2.5 font-sans text-[12px] font-medium tracking-wider uppercase hover:bg-amber-dark hover:text-cream transition-colors disabled:opacity-50"
-        >
+        <button type="submit" disabled={busy || !input.trim()} className={`${stil.knapLille} shrink-0`}>
           Send
         </button>
       </form>

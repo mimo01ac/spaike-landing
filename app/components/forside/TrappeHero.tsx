@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { TRAPPE_TRIN, BOOKING_URL } from "@/lib/trappen";
+import { TRAPPE_TRIN, BOOKING_URL, KVALITET } from "@/lib/trappen";
 
 /*
  * Forsidens første skærm. Trappen er selve grunden, siden står på: fire trin,
@@ -96,6 +96,17 @@ export default function TrappeHero() {
             {trin.op}
           </p>
         </div>
+        <p className="font-sans text-[15.5px] leading-[1.5] text-white/75 mt-8 pt-5 border-t border-white/15">
+          Ved siden af alle fire trin løber kvaliteten: »{KVALITET.sagt}.«{" "}
+          <a
+            href="/trappen"
+            data-track-event="trappen_forside_click"
+            data-track-placering="baand"
+            className="text-white underline decoration-amber decoration-2 underline-offset-4 hover:decoration-white"
+          >
+            Læs om de fire trin og kvaliteten
+          </a>
+        </p>
       </div>
     </section>
   );

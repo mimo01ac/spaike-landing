@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Trappe from "../components/forside/Trappe";
-import { TRAPPE, KVALITET, BOOKING_URL, KILDER } from "@/lib/trappen";
+import NaesteSkridt from "../components/NaesteSkridt";
+import { TRAPPE, KVALITET, KILDER } from "@/lib/trappen";
 
 /*
  * /trappen: det ene sted, hvor trappen forklares fra ende til anden. Bygget af
@@ -60,6 +61,7 @@ const ld = {
 
 const h2 = "font-display text-[1.9rem] md:text-[2.4rem] font-semibold leading-[1.08] tracking-[-0.02em] text-ink mt-20";
 const broed = "font-sans text-[16.5px] leading-[1.7] text-ink-soft mt-5";
+const stilUdsagn = "font-display font-medium tracking-[-0.015em] text-ink text-[1.5rem] md:text-[1.9rem] leading-[1.2]";
 const tekstlink = "text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink";
 const kilde = "text-ink-soft underline decoration-ink/40 underline-offset-4 hover:decoration-ink";
 
@@ -107,6 +109,17 @@ export default function TrappenPage() {
                   <dd className="m-0 text-ink-soft">{t.eksempel}</dd>
                   <dt className="font-semibold text-ink">Det flytter jer op</dt>
                   <dd className="m-0 text-ink-soft">{t.op}</dd>
+                  <dt className="font-semibold text-ink">Det hjælper</dt>
+                  <dd className="m-0 text-ink-soft">
+                    {t.hjaelp.map((h, i) => (
+                      <span key={h.href}>
+                        {i > 0 ? ". " : ""}
+                        <a href={h.href} data-track-event="trappen_hjaelp_click" data-track-trin={t.n} className={tekstlink}>
+                          {h.tekst}
+                        </a>
+                      </span>
+                    ))}
+                  </dd>
                 </dl>
               </li>
             ))}
@@ -131,9 +144,18 @@ export default function TrappenPage() {
               som regel en anden, der stadig bliver gjort i hånden.
             </li>
             <li className="py-4 border-b border-ink/15 font-sans text-[16px] leading-[1.65] text-ink-soft">
-              <span className="font-semibold text-ink">Kvaliteten.</span> {KVALITET.tekst}
+              <span className="font-semibold text-ink">Kvaliteten.</span> Den løber ved siden af alle fire trin. Se
+              nedenfor.
             </li>
           </ul>
+
+          <h2 id="kvalitet" className={`${h2} scroll-mt-24`}>Ved siden af alle trin: kvaliteten</h2>
+          <p className={`${stilUdsagn} mt-5`}>»{KVALITET.sagt}.«</p>
+          <p className={broed}>{KVALITET.tekst}</p>
+          <p className={broed}>
+            Kvaliteten er ikke et femte trin. Den er et spor, der bliver vigtigere, jo højere en opgave kommer, fordi
+            der er færre øjne på hvert svar. Testen spørger derfor også, hvordan I tjekker det, AI&apos;en laver.
+          </p>
 
           <h2 className={h2}>Hvor danske virksomheder står</h2>
           <p className={broed}>
@@ -211,41 +233,13 @@ export default function TrappenPage() {
             ))}
           </dl>
 
-          <div className="mt-14 pt-10 border-t-2 border-ink">
-            <p className="font-display text-[1.6rem] md:text-[1.9rem] font-semibold leading-[1.2] text-ink">
-              Find jeres eget trin
-            </p>
-            <p className={broed}>
-              Højst 9 spørgsmål og ca. 2 minutter. I ser jeres trin, hvad der mangler til det næste, og hvad
-              jeres største tidsrøver koster om året. I behøver ikke oplyse mail for at se resultatet.
-            </p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mt-7">
-              <a
-                href="/tjek"
-                data-track-event="snapshot_trappen_click"
-                className="bg-ink text-white px-6 py-4 font-sans text-[17px] font-semibold hover:bg-ink-soft transition-colors"
-              >
-                Find jeres trin på 2 minutter
-              </a>
-              <a
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-umami-event="book_moede_click"
-                data-umami-event-location="trappen"
-                className={`font-sans text-[16px] ${tekstlink}`}
-              >
-                Eller book et møde på 20 minutter
-              </a>
-            </div>
-          </div>
-
           <p className="font-sans text-[13.5px] leading-relaxed text-muted mt-12">
             Inddelingen i fire trin bygger på Halfdan Timm og Kristian Tinhos fire niveauer for AI-assistenter
             fra Marketingpod. Tallene er fra Danmarks Statistik og DI, kontrolleret 20. december 2026.
           </p>
         </article>
       </main>
+      <NaesteSkridt sted="trappen" />
       <Footer />
     </>
   );

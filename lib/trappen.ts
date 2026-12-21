@@ -17,33 +17,56 @@ export type TrappeTrin = {
   eksempel: string;
   /** Det, der flytter opgaven til næste trin. */
   op: string;
+  /** Det på sitet, der hjælper på netop dette trin. */
+  hjaelp: { tekst: string; href: string }[];
 };
 
-const TILLAEG: Record<number, { sagt: string; eksempel: string; op: string }> = {
+const TILLAEG: Record<number, Pick<TrappeTrin, "sagt" | "eksempel" | "op" | "hjaelp">> = {
   0: {
     sagt: "Vi bruger den ikke i arbejdet",
     eksempel: "Opfølgningen skrives fra bunden hver gang.",
     op: "Én opgave at prøve det på.",
+    hjaelp: [
+      { tekst: "Idékataloget: 17 ting, et team kan bygge på en dag", href: "/ai-innovationsdag/ideer" },
+      { tekst: "Copilot-forløb på tre timer", href: "/field-notes/hands-on-copilot-training" },
+    ],
   },
   1: {
     sagt: "Vi spørger den",
     eksempel: "Noterne sættes ind, og man beder om et udkast. Næste uge forklarer man det hele igen.",
     op: "At den får jeres egne produkter, kunder og tone.",
+    hjaelp: [
+      { tekst: "Copilot-forløb på tre timer", href: "/field-notes/hands-on-copilot-training" },
+      { tekst: "Guide til vibe coding", href: "/field-notes/vibe-coding-guide" },
+      { tekst: "AI-innovationsdag", href: "/ai-innovationsdag" },
+    ],
   },
   2: {
     sagt: "Den kender os",
     eksempel: "Udkastet lyder som jer, men nogen skal starte det og kopiere det over i CRM.",
     op: "Adgang til jeres systemer og faste trin for opgaven.",
+    hjaelp: [
+      { tekst: "Forstå: hvilken opgave skal op først", href: "/ydelser#trin" },
+      { tekst: "Videns-modulet", href: "/ydelser#viden" },
+    ],
   },
   3: {
     sagt: "Den gør arbejdet, når vi sætter den i gang",
     eksempel: "De samme trin kører efter hvert møde, i jeres egne systemer.",
     op: "En hændelse, der starter opgaven, og en medarbejder, der godkender.",
+    hjaelp: [
+      { tekst: "De seks moduler", href: "/ydelser#moduler" },
+      { tekst: "Fjern: ét modul ad gangen, til fast pris", href: "/ydelser#trin" },
+    ],
   },
   4: {
     sagt: "Den gør arbejdet, og vi godkender",
     eksempel: "Opfølgningen ligger klar, når mødet slutter. I læser, retter og sender.",
     op: "Den næste opgave, og at kvaliteten bliver målt.",
+    hjaelp: [
+      { tekst: "Hold: drift, rettelser og kvalitet", href: "/ydelser#trin" },
+      { tekst: "Kvalitetssporet", href: "/trappen#kvalitet" },
+    ],
   },
 };
 

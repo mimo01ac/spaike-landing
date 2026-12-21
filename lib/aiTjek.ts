@@ -272,7 +272,7 @@ export async function koerTjek(rawUrl: string): Promise<TjekResultat | { fejl: s
     fund: prisSynlig
       ? "Priser står i den tekst, AI-crawlerne faktisk kan læse."
       : prisSideFindes
-        ? "I har en prisside, men selve prisen står ikke i den rå HTML. Den ligger sandsynligvis i JavaScript, et billede eller bag et klik — og er dermed usynlig for AI."
+        ? "I har en prisside, men selve prisen står ikke i den rå HTML. Den ligger sandsynligvis i JavaScript, et billede eller bag et klik, og er dermed usynlig for AI."
         : "Ingen offentlige priser fundet i den læsbare tekst. Publicerer I priser, så sørg for at de står som tekst i HTML'en, ikke kun i et billede eller via JavaScript.",
     betydning:
       "Flere og flere købere spørger AI om pris før de vælger leverandør. Kan ChatGPT ikke læse jeres priser, falder den tilbage på konkurrenternes tal eller forældede tredjeparts-sider.",

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import { DoubleRule, SectionLabel } from "../components/EditorialUI";
+import NaesteSkridt from "@/app/components/NaesteSkridt";
+import { stil } from "../components/stil";
 import TilskudFlow from "./_components/TilskudFlow";
 import { PULJER, formaterDato, puljeStatus } from "@/lib/tilskud/puljer";
 
@@ -59,6 +60,9 @@ const FAQ = [
   },
 ];
 
+/** h2 på navy grund (stil.h2 har ink som farve). */
+const h2Moerk = "font-display font-semibold tracking-[-0.02em] text-[2rem] md:text-[2.75rem] leading-[1.05]";
+
 export default function TilskudPage() {
   const now = new Date();
   const jsonLd = {
@@ -88,142 +92,153 @@ export default function TilskudPage() {
     <>
       <Header />
       <main>
-        <section className="max-w-editorial mx-auto w-full px-6 md:px-14 pt-14 pb-12">
-          <SectionLabel>Gratis tilskudstjek · beta</SectionLabel>
-          <h1 className="font-serif text-4xl md:text-6xl font-normal leading-[1.02] tracking-tight max-w-4xl mt-2">
-            Kan staten betale halvdelen af jeres{" "}
-            <em className="italic text-amber-dark">AI-automatisering?</em>
-          </h1>
-          <p className="font-serif text-lg text-ink-soft mt-5 max-w-2xl leading-relaxed">
+        <section className={`${stil.kant} pt-12 md:pt-16 pb-16 md:pb-24`}>
+          <p className={stil.etiket}>Gratis tilskudstjek (beta)</p>
+          <h1 className={`${stil.h1} mt-3 max-w-[16em]`}>Kan staten betale halvdelen af jeres AI-automatisering?</h1>
+          <p className={`${stil.lead} ${stil.laes} mt-6`}>
             SMV:Digital dækker 50 % af rådgivning om automatisering og AI, op til 150.000 kr.
             Tal med en AI-agent eller svar i en chat, og få en ærlig vurdering af, om I kan søge, et konkret
             projektoplæg og en projektbeskrivelse som grundlag for jeres ansøgning. Fem til ti minutter, ingen konto.
           </p>
-          <div className="mt-8">
+          <div className="mt-10 grid grid-cols-1 xl:grid-cols-[minmax(0,44rem)_minmax(0,21rem)] gap-x-20 gap-y-8 items-start">
             <TilskudFlow />
+            <div className={`${stil.laes} xl:border-t-2 xl:border-ink xl:pt-4`}>
+              <p className="font-sans text-[15.5px] leading-[1.5] font-medium text-ink">
+                Gratis, ingen konto, dansk, bygget på SMV:Digitals egne regler
+              </p>
+              <p className={`${stil.lille} mt-3`}>
+                Tjekket er ikke en ansøgningsservice. Det hjælper jer med at afklare, om det giver mening, scope et
+                område og samle de informationer, I skal bruge. Ansøgningen skriver I selv.
+              </p>
+            </div>
           </div>
-          <p className="font-mono text-[11px] tracking-wider uppercase text-muted mt-4">
-            Gratis · ingen konto · dansk · bygget på SMV:Digitals egne regler
-          </p>
-          <p className="font-sans text-[13.5px] text-ink-soft mt-4 max-w-2xl">
-            Tjekket er ikke en ansøgningsservice. Det hjælper jer med at afklare, om det giver mening, scope et
-            område og samle de informationer, I skal bruge. Ansøgningen skriver I selv.
-          </p>
         </section>
 
-        <DoubleRule />
-        <section className="max-w-editorial mx-auto w-full px-6 md:px-14 pt-12 pb-10">
-          <SectionLabel>Hvad det er, og hvad det ikke er</SectionLabel>
-          <div className="grid md:grid-cols-3 gap-x-10 gap-y-8 mt-6">
+        <section className={`${stil.baandHvid} ${stil.kant} py-16 md:py-24`}>
+          <h2 className={stil.h2}>Hvad det er, og hvad det ikke er</h2>
+          <div className="mt-10 md:mt-14 grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-9">
             {[
               ["Det er en afklaring", "Kan I søge, giver det mening for jer, og hvilket område eller flow er det rigtige at få analyseret. Tænkt igennem sammen, i jeres eget tempo."],
               ["Det er et grundlag", "Forberedelsen samler og strukturerer de informationer, ansøgningen spørger om: udfordring, ambition, projekt, forankring og effekter. Så har I det hele ved hånden."],
               ["Det er ikke ansøgningstekst", "I bekræfter selv i ansøgningen, at den er udarbejdet af jer, og en rådgiver må ikke skrive den. Derfor får I ikke tekst til at kopiere, men et grundlag at skrive ud fra."],
             ].map(([t, b]) => (
-              <div key={t} className="flex flex-col gap-2">
-                <h3 className="font-serif text-xl font-medium leading-tight">{t}</h3>
-                <p className="font-sans text-[13.5px] leading-relaxed text-ink-soft">{b}</p>
+              <div key={t}>
+                <h3 className={stil.h3}>{t}</h3>
+                <p className={`${stil.broed} mt-2.5 max-w-[27rem]`}>{b}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <DoubleRule />
-        <section className="max-w-editorial mx-auto w-full px-6 md:px-14 pt-12 pb-10">
-          <SectionLabel>Sådan virker det</SectionLabel>
-          <div className="grid md:grid-cols-3 gap-x-10 gap-y-8 mt-6">
-            {[
-              ["1. CVR-opslag", "Jeg henter det, CVR allerede ved: størrelse, alder, branche. Så spørger jeg kun om det, data ikke kan svare på."],
-              ["2. Tal eller skriv", "Vælg om du vil tale med en AI-agent eller svare i en chat. Først et par hurtige ja/nej-spørgsmål om kravene, så hvor det gør ondt i dag, hvilket område analysen skal dække, og hvor I vil hen."],
-              ["3. Vurdering og oplæg", "Grøn, gul eller rød med begrundelse, den rigtige pulje og dato, et oplæg til selve analysen (omfang, spørgsmål, hypoteser, økonomi), pointindikation og en projektbeskrivelse som grundlag for jeres egen ansøgning."],
-            ].map(([t, b]) => (
-              <div key={t} className="flex flex-col gap-2">
-                <h3 className="font-serif text-xl font-medium leading-tight">{t}</h3>
-                <p className="font-sans text-[13.5px] leading-relaxed text-ink-soft">{b}</p>
-              </div>
-            ))}
+        <section className={`${stil.kant} py-16 md:py-24`}>
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-x-16 gap-y-8">
+            <h2 className={stil.h2}>Sådan virker det</h2>
+            <ol className={stil.raekker}>
+              {[
+                ["1. CVR-opslag", "Jeg henter det, CVR allerede ved: størrelse, alder, branche. Så spørger jeg kun om det, data ikke kan svare på."],
+                ["2. Tal eller skriv", "Vælg om du vil tale med en AI-agent eller svare i en chat. Først et par hurtige ja/nej-spørgsmål om kravene, så hvor det gør ondt i dag, hvilket område analysen skal dække, og hvor I vil hen."],
+                ["3. Vurdering og oplæg", "Grøn, gul eller rød med begrundelse, den rigtige pulje og dato, et oplæg til selve analysen (omfang, spørgsmål, hypoteser, økonomi), pointindikation og en projektbeskrivelse som grundlag for jeres egen ansøgning."],
+              ].map(([t, b]) => (
+                <li
+                  key={t}
+                  className={`${stil.raekke} grid grid-cols-1 sm:grid-cols-[14rem_minmax(0,1fr)] gap-x-8 gap-y-1.5 items-baseline`}
+                >
+                  <h3 className={stil.h3}>{t}</h3>
+                  <p className={stil.broed}>{b}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
-        <DoubleRule />
-        <section className="max-w-editorial mx-auto w-full px-6 md:px-14 pt-12 pb-10">
-          <SectionLabel>Det ærlige først</SectionLabel>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-8 mt-6">
+        <section className={`${stil.baandNavy} ${stil.kant} py-16 md:py-24`}>
+          <h2 className={h2Moerk}>Det ærlige først</h2>
+          <dl className="m-0 mt-10 md:mt-14 border-t border-white/30">
             {[
               ["1:1 kontant", "I betaler selv halvdelen, og egne timer tæller ikke med."],
               ["Refusion bagud", "I lægger hele beløbet ud og får tilskuddet efter afrapportering."],
               ["Intet før tilsagn", "Arbejde der er startet, kan ikke dækkes. Timing er alt."],
               ["Kun rådgivning", "Kortlægning, business case, kravspec og leverandørvalg. Ikke kodning eller licenser."],
             ].map(([t, b]) => (
-              <div key={t} className="flex flex-col gap-2">
-                <h3 className="font-serif text-xl font-medium leading-tight">{t}</h3>
-                <p className="font-sans text-[13.5px] leading-relaxed text-ink-soft">{b}</p>
+              <div
+                key={t}
+                className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-x-12 gap-y-1.5 py-6 md:py-7 border-b border-white/15 items-baseline"
+              >
+                <dt className="font-display font-semibold text-[1.6rem] md:text-[2.25rem] leading-[1.1] tracking-[-0.02em]">
+                  {t}
+                </dt>
+                <dd className="m-0 font-sans text-[17px] leading-[1.6] text-white/80 max-w-[34rem]">{b}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </section>
 
-        <DoubleRule />
-        <section className="max-w-editorial mx-auto w-full px-6 md:px-14 pt-12 pb-10">
-          <SectionLabel>Puljekalender</SectionLabel>
-          <div className="mt-6 max-w-3xl divide-y divide-rule border-y border-rule">
+        <section className={`${stil.kant} py-16 md:py-24`}>
+          <h2 className={stil.h2}>Puljekalender</h2>
+          <ul className={`${stil.raekker} mt-10`}>
             {PULJER.map((p) => {
               const s = puljeStatus(p, now);
               const label = s === "aaben" ? "Åben nu" : s === "kommende" ? "Kommende" : "Lukket";
               return (
-                <div key={p.id} className="py-4 grid md:grid-cols-[1fr_auto] gap-2">
+                <li
+                  key={p.id}
+                  className={`${stil.raekke} grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.5fr)_auto] gap-x-10 gap-y-2 lg:items-baseline`}
+                >
                   <div>
-                    <div className="flex items-center gap-3">
-                      <h3 className="font-serif text-lg font-medium">{p.navn}</h3>
-                      <span
-                        className={`font-mono text-[10px] tracking-wider uppercase px-2 py-0.5 border ${
-                          s === "aaben" ? "border-amber-dark text-amber-dark" : "border-rule text-muted"
-                        }`}
-                      >
-                        {label}
-                      </span>
-                    </div>
-                    <p className="font-sans text-[13.5px] text-ink-soft mt-1">
-                      {p.lukker
-                        ? `${formaterDato(p.aabner)} til ${formaterDato(p.lukker)}`
-                        : `Åbner ${formaterDato(p.aabner)}`}
-                      {" · "}
-                      {p.procent} % op til {p.maksTilskudKr.toLocaleString("da-DK")} kr. · {p.medfinansiering}
+                    <h3 className={stil.h3}>{p.navn}</h3>
+                    <p
+                      className={`font-sans text-[15.5px] mt-1.5 flex items-center gap-2 ${
+                        s === "aaben" ? "font-semibold text-ink" : "text-muted"
+                      }`}
+                    >
+                      {s === "aaben" && <span className="inline-block w-2.5 h-2.5 bg-amber" aria-hidden="true" />}
+                      {label}
                     </p>
                   </div>
-                  <a
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-umami-event="tilskud_pulje_link"
-                    data-umami-event-pulje={p.id}
-                    className="font-sans text-[12px] tracking-wider uppercase text-amber-dark hover:text-ink self-start md:self-center"
-                  >
-                    Officiel side &rarr;
-                  </a>
-                </div>
+                  <p className={stil.broed}>
+                    {p.lukker
+                      ? `${formaterDato(p.aabner)} til ${formaterDato(p.lukker)}`
+                      : `Åbner ${formaterDato(p.aabner)}`}
+                    {" · "}
+                    {p.procent} % op til {p.maksTilskudKr.toLocaleString("da-DK")} kr. · {p.medfinansiering}
+                  </p>
+                  <p className="font-sans text-[16px]">
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-umami-event="tilskud_pulje_link"
+                      data-umami-event-pulje={p.id}
+                      className={stil.link}
+                    >
+                      Officiel side
+                    </a>
+                  </p>
+                </li>
               );
             })}
-          </div>
-          <p className="font-sans text-[12.5px] text-muted mt-3 max-w-3xl">
+          </ul>
+          <p className={`${stil.lille} ${stil.laes} mt-5`}>
             Datoer fra smvdigital.dk og Virksomhedsguiden, senest kontrolleret 1. november 2026. Tjek altid
             den officielle side, før I planlægger efter dem.
           </p>
         </section>
 
-        <DoubleRule />
-        <section className="max-w-editorial mx-auto w-full px-6 md:px-14 pt-12 pb-14">
-          <SectionLabel>Spørgsmål & svar</SectionLabel>
-          <div className="mt-6 max-w-3xl space-y-7">
-            {FAQ.map((f) => (
-              <div key={f.q}>
-                <h3 className="font-serif text-lg font-medium">{f.q}</h3>
-                <p className="font-sans text-[14px] leading-relaxed text-ink-soft mt-1.5">{f.a}</p>
-              </div>
-            ))}
+        <section className={`${stil.baandHvid} ${stil.kant} py-16 md:py-24`}>
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-x-16 gap-y-8">
+            <h2 className={stil.h2}>Spørgsmål & svar</h2>
+            <dl className="m-0 border-t-2 border-ink">
+              {FAQ.map((f) => (
+                <div key={f.q} className={stil.raekke}>
+                  <dt className={stil.h3}>{f.q}</dt>
+                  <dd className={`m-0 mt-2 ${stil.broed} ${stil.laes}`}>{f.a}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
       </main>
+      <NaesteSkridt sted="tilskud" />
       <Footer />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>

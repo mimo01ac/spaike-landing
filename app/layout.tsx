@@ -29,16 +29,16 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.spaike.dk"),
-  title: "SpAIke | Commercial impact, drevet af AI",
+  title: "SpAIke | Få de opgaver, der tager mest tid, til at køre af sig selv",
   description:
-    "Jeg hjælper danske mid-market virksomheder med at aligne AI-automation med strategiske mål. SpAIke Discovery starter med jeres vigtigste mål og leverer en konkret handlingsplan på 48 timer.",
+    "For ejerledede virksomheder med 10-250 ansatte. Jeg finder den opgave, der koster jer mest tid, og bygger en AI-løsning, der klarer den i jeres egne systemer. Fast pris, og en medarbejder godkender.",
   alternates: {
     canonical: "./",
   },
   openGraph: {
-    title: "SpAIke | Commercial impact, drevet af AI",
+    title: "SpAIke | Få de opgaver, der tager mest tid, til at køre af sig selv",
     description:
-      "AI-automation aligned med jeres strategiske mål. Discovery starter med jeres vigtigste mål.",
+      "Fra AI, man chatter med, til AI, der løser opgaverne. Find jeres trin på 2 minutter.",
     type: "website",
     locale: "da_DK",
     url: "https://www.spaike.dk",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
         url: "/og/spaike-default.png",
         width: 1200,
         height: 630,
-        alt: "SpAIke: Commercial impact, drevet af AI",
+        alt: "SpAIke",
       },
     ],
   },
@@ -75,7 +75,7 @@ const ORGANIZATION_JSONLD = {
     addressCountry: "DK",
   },
   description:
-    "AI advisory for danske virksomheder: discovery, rådgivning og konkrete AI-løsninger der skaber commercial impact.",
+    "SpAIke bygger AI-løsninger til ejerledede danske virksomheder med 10-250 ansatte: én opgave ad gangen, til fast pris, i virksomhedens egne systemer.",
 };
 
 export default function RootLayout({

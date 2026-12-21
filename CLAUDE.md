@@ -17,6 +17,14 @@ Next.js 14 App Router + Tailwind + TS, hostet på Vercel. Brand og stack-referen
 - Omsætning spørges som ét ja/nej (under ca. 375 mio. kr.), aldrig det præcise tal; ejerskab over 25 % af en stor virksomhed er et eget spørgsmål. Det præcise tal skriver de selv i ansøgningen.
 - Ansøgeren bekræfter selv at have udarbejdet ansøgningen → vi leverer en **projektbeskrivelse som grundlag** (neutral tredje person, strukturet efter skabelonens felter, `docs/smv-digital-ansoegningsskabelon-2026-11.md`), aldrig ansøgningstekst.
 
+## Design og sammenhæng (fra 2026-12-21, branch `mimo01ac/trappen-design`)
+- Designretning: `docs/design-retning-2026-12.md` (mineralgrund, navy felt, amber kun som fyld, Familjen Grotesk + Schibsted Grotesk). Fælles klasser i `app/components/stil.ts`; brug dem i al ny UI.
+- Alle sider bruger fælles `Header` og `Footer`. Footeren er sitets kort (alle offentlige indgange). Alle undersider slutter med `<NaesteSkridt sted="…" />` (vej til /tjek og booking); undtagelser: /tjek, /ydelser (egen afslutning med PDF) og de juridiske sider.
+- Trappen har fire trin; kvaliteten er et spor ved siden af (ikke trin 5): linje under trappen på forsiden, afsnittet `/trappen#kvalitet`, spørgsmål 9 i testen.
+- `/ai-tjek` hedder "AI-synlighed" i al synlig tekst (URL uændret), så det ikke forveksles med testen på `/tjek`.
+- AI-innovationsdag, idékatalog og guide har en lokal undermenu (`_components/UnderMenu.tsx`) under den fælles header.
+- De skjulte branchesider (`/field-notes/ai-i-*`, `ai-paa-tegnestuen`, `/brancher/*`) må ikke linkes fra offentlige sider; `tests/e2e/navigation.spec.ts` ("sitet hænger sammen") vogter det.
+
 ## Arkitektur-regler (gælder her)
 - Alt eksternt bag `lib/`: `lib/pocketbase.ts`, `lib/email.ts` (Brevo), `lib/tilskud/cvr.ts` + `cvr-es.ts` (CVR: Erhvervsstyrelsens Elasticsearch primært med env `CVR_USER`/`CVR_PASS`, cvrapi.dk fallback), `lib/tilskud/chat.ts` (Anthropic), `lib/tilskud/voice.ts` (ElevenLabs Agents, env `ELEVENLABS_API_KEY`/`TILSKUD_VOICE_AGENT_ID`), `lib/tilskud/session.ts` (alle tjek gemmes i PB `tilskud_sessioner` + mail til Michael ved start). Komponenter og routes kalder aldrig en SDK/API direkte.
 - Hvert endpoint har en CLI-vej: `scripts/ai-tjek-cli.mjs`, `scripts/tilskud-cli.mjs`, `scripts/snapshot-cli.mjs` (`beregn --svar fixtures/snapshot-eksempel.json` offline, `lead --base <url>` med test-header).

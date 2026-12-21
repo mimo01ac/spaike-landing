@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { stil } from "../../components/stil";
 import StarterPrompt from "../../components/field-notes/StarterPrompt";
 import ThreeLevels from "../../components/field-notes/illustrations/ThreeLevels";
 import AgentFlow from "../../components/field-notes/illustrations/AgentFlow";
@@ -94,333 +95,293 @@ Regler:
 - Hold beslutninger og drøftelser adskilt. En mening er ikke en beslutning.
 - Send aldrig noget selv, og opret aldrig kalenderaftaler selv.`;
 
+/*
+ * Designretning dec. 2026: artikel som /trappen. Smal læsekolonne, h2 pr. afsnit,
+ * rækker med streg i stedet for kort. Ét navy bånd (kontrollen) midt i artiklen;
+ * bookingen står på hvid grund, fordi siden slutter med det fælles navy bånd.
+ * Lokale klasser bygget oven på stil.ts.
+ */
+const spalte = `${stil.laes} mx-auto w-full`;
+const h2 =
+  "font-display font-semibold tracking-[-0.02em] text-ink text-[1.9rem] md:text-[2.4rem] leading-[1.08]";
+const afsnit = "mt-20 scroll-mt-24";
+const broed = `${stil.broed} mt-5`;
+const h3 = `${stil.h3} mt-10`;
+const raekkeTitel = "font-display text-[1.25rem] font-semibold leading-[1.25] text-ink";
+
+const rammer = [
+  { k: "Format", v: "Tre timer, hands-on. Folk arbejder i Copilot hele vejen, ikke ser på slides." },
+  { k: "Hold", v: "Op til omkring 20 personer, i par, så ingen sidder alene." },
+  { k: "To spor", v: "Et begynder-spor og et øvet-spor, så alle går hjem med noget de kan bruge." },
+  { k: "Copilot-først", v: "Bygget på den Copilot I allerede har, inde i jeres eget Microsoft-miljø." },
+];
+
+const program = [
+  {
+    t: "Velkomst",
+    d: "~10 min",
+    b: "En leder åbner: hvorfor teamet gør det her, og rammen for tiden. Det lander stærkere fra en leder end fra konsulenten alene.",
+  },
+  {
+    t: "Modul 1 · Sådan tænker I AI",
+    d: "~30 min",
+    b: "De tre niveauer (chat, agenter, arbejdsgange). Kontekst som onboarding. Forskellen på gratis chat og jeres egen Copilot, og hvorfor Copilot passer til et reguleret hus, hvor data bliver inden for jeres miljø.",
+  },
+  {
+    t: "Modul 2 · Chat i praksis",
+    d: "~45 min",
+    b: "Bedre mails, tekster og dokumenter. Hvad der gør en god prompt (mål, kontekst, kilde, forventning) og hvordan I giver Copilot adgang til jeres eget materiale. Øvelse 1: løs en rigtig opgave i Copilot.",
+  },
+  {
+    t: "Pause",
+    d: "~10 min",
+    b: "",
+  },
+  {
+    t: "Modul 3 · Agenter og triggers",
+    d: "~45 min · hovedfokus",
+    b: "En agent er en gemt instruktion med et fast job. Vi åbner de fire agenter, ser på skemalægning og triggers, og går opskriften på at bygge en igennem. Øvelse 2: byg din første agent.",
+  },
+  {
+    t: "Modul 4 · Det næste niveau",
+    d: "~20 min",
+    b: "Hele arbejdsgange, ikke hurtigere udgaver af de gamle. Et spor for dem der vil bygge mere selv. Og pointen at agenter kun er så gode som den viden de får.",
+  },
+  {
+    t: "Modul 5 · Tryghed og kom i gang",
+    d: "~15 min",
+    b: "Hvad der beskytter jer, hvad I selv skal holde øje med, og det første konkrete skridt hver enkelt tager i denne uge.",
+  },
+];
+
+const agenter = [
+  {
+    title: "Mødebrief",
+    does: "Forbereder en rådgiver før et kundemøde.",
+    input:
+      "Input: kalenderen, de seneste mails med kunden, hvad der er lovet, og relevante interne noter.",
+    out:
+      "Leverer: ét kort internt mødebrief på én side, status, hvad kunden har bedt om, hvad der er lovet, forslag til dagsorden, og spørgsmål at stille.",
+  },
+  {
+    title: "Referat og opfølgning",
+    does: "Gør rå noter eller et Teams-transskript til et rent referat.",
+    input: "Input: mødenoter, et transskript, eller tekst indsat i chatten.",
+    out:
+      "Leverer: struktureret referat (beslutninger, drøftet, opgaver med ejer og frist), et udkast til opfølgningsmail, og forslag til kalenderaftaler. Den opretter og sender intet selv.",
+  },
+  {
+    title: "Præsentation i husets stil",
+    does: "Laver et udkast til en præsentation i jeres eget udtryk og tone.",
+    input: "Input: emne, målgruppe og længde, plus jeres stil og skabeloner.",
+    out:
+      "Leverer: en disposition, færdige slide-tekster, og en prompt til Copilot i PowerPoint, så den kan bygge selve slidesne i husets stil.",
+  },
+  {
+    title: "Nyhedsbrev og kundeindhold",
+    does: "Laver udkast til kundeindhold i en fast, nøgtern tone.",
+    input: "Input: stikord, et link, eller indsat kildetekst, med eventuelle tal.",
+    out:
+      "Leverer: et udkast til en sektion i en fast struktur, med husets disclaimer. Tal kommer fra input, aldrig gættet, og en tjekliste til godkenderen.",
+  },
+];
+
+const hjem = [
+  "Metoden: hvordan man spotter en opgave der er værd at automatisere, sætter en lille agent op, starter den selv, og tjekker hvad den laver, så I kan gentage det på jeres eget arbejde.",
+  "De fire agenter ovenfor som udgangspunkter, klar til at tilpasse jeres hus.",
+  "Et kort kompendium: dagens prompts og tips, plus en opskrift på selv at sætte agenter og rutiner op.",
+];
+
+/** Illustration på dybere mineralgrund med en almindelig billedtekst under. */
+function Illustration({ children, tekst }: { children: React.ReactNode; tekst: string }) {
+  return (
+    <figure className="m-0 mt-10 bg-cream-deep px-5 py-6 md:px-7 md:py-8 lg:-mx-10">
+      {children}
+      <figcaption className={`${stil.lille} mt-5`}>{tekst}</figcaption>
+    </figure>
+  );
+}
+
 export default function HandsOnCopilotTraining() {
   return (
-    <article className="max-w-3xl mx-auto px-[22px] pt-10 pb-16 md:px-8 md:pt-16 md:pb-24 text-[17px] leading-[1.6] text-ink">
-      {/* DATELINE */}
-      <div className="flex justify-between items-center pb-3.5 mb-8 border-b border-rule font-mono text-[11px] font-medium tracking-wider uppercase text-muted">
-        <span className="text-ink">SpAIke / Field Notes / №&nbsp;02</span>
-        <span className="text-amber-dark">7&nbsp;min læsning</span>
-      </div>
+    <article className="pt-12 md:pt-16">
+      <div className={stil.kant}>
+        <div className={spalte}>
+          {/* HERO */}
+          <p className={stil.etiket}>Hands-on Copilot-træning</p>
+          <h1 className={`${stil.h1} mt-3`}>Fra chat til jeres egne agenter, bygget på teamets eget arbejde</h1>
+          <p className={`${stil.lead} mt-6`}>
+            Et praktisk forløb på tre timer for teams der har Copilot, men ikke har
+            fundet hvor det passer ind i hverdagen. Tre timer, på jeres egne opgaver,
+            ikke en demo. Folk går hjem med agenter der laver udkast til rigtigt
+            arbejde, og dømmekraften til at tjekke dem.
+          </p>
 
-      {/* HERO */}
-      <div className="font-mono text-[11px] font-medium tracking-wider uppercase text-amber-dark mb-4">
-        Hands-on Copilot-træning
-      </div>
-      <h1 className="font-serif font-semibold text-[36px] md:text-[54px] leading-[1.08] tracking-tight text-ink mb-6">
-        Fra chat til jeres egne agenter,{" "}
-        <em className="italic font-medium text-amber-dark">
-          bygget på teamets eget arbejde
-        </em>
-      </h1>
-
-      {/* DECK */}
-      <p className="font-serif text-[22px] italic leading-[1.45] text-ink-soft mb-8 max-w-[640px]">
-        Et praktisk forløb på tre timer for teams der har Copilot, men ikke har
-        fundet hvor det passer ind i hverdagen. Tre timer, på jeres egne opgaver,
-        ikke en demo. Folk går hjem med agenter der laver udkast til rigtigt
-        arbejde, og dømmekraften til at tjekke dem.
-      </p>
-
-      {/* PRIMARY CTA */}
-      <div className="mb-10">
-        <a
-          href="#book"
-          data-track-event="copilot_training_hero_cta"
-          className="inline-flex items-center gap-2 px-5 py-3 bg-ink text-cream hover:bg-amber hover:text-ink no-underline font-sans font-medium text-[15px] rounded-sm transition-colors"
-        >
-          Book et forløb →
-        </a>
-      </div>
-
-      {/* BYLINE */}
-      <div className="flex flex-col gap-1.5 font-mono text-[12px] tracking-wider text-muted border-t border-b border-rule py-3.5 mb-12">
-        <span>En field note om hvordan jeg kører forløbet · SpAIke · 2026</span>
-        <span>
-          Skrevet ud fra et nyligt tre-timers forløb med et kundeteam. Eksempler
-          er generaliseret, intet klient-materiale vises.
-        </span>
-        <span>
-          Af{" "}
-          <a
-            href="https://spaike.dk"
-            className="text-ink border-b border-rule hover:text-amber-dark hover:border-amber-dark transition-colors"
-          >
-            SpAIke
-          </a>
-        </span>
-      </div>
-
-      {/* ============ PROBLEMET ============ */}
-      <section className="lede">
-        <p className="mb-[18px] first-letter:font-serif first-letter:text-[64px] first-letter:font-semibold first-letter:float-left first-letter:leading-[0.9] first-letter:mt-1 first-letter:mr-2 first-letter:-mb-1 first-letter:text-amber-dark">
-          Det er ikke det samme at have Copilot som at bruge det. De fleste åbner
-          chatboksen, beder den rette en mail til, og stopper der. Licensen er
-          betalt, værktøjet sidder inde i de programmer folk allerede arbejder i,
-          og alligevel ligner hverdagen stort set sig selv.
-        </p>
-        <p className="mb-[18px]">
-          Det hul er ikke et værktøjsproblem. En licens er ikke en strategi, og
-          en demo ændrer ikke en vane. Det der ændrer en vane, er at sætte sig
-          med det arbejde folk allerede kender, deres egne mails, møder og
-          dokumenter, og bygge noget småt der laver udkast til en opgave de har
-          hver uge.
-        </p>
-        <p className="mb-[18px]">
-          Så det er det forløbet er: tre timer, hands-on, på teamets egne
-          opgaver. Når vi er færdige, har folk bygget en lille agent, startet den
-          selv og tjekket hvad den lavede. Pointen er metoden, så de kan gøre det
-          samme med resten af deres arbejde bagefter.
-        </p>
-      </section>
-
-      {/* ============ SAADAN FOREGAAR DET ============ */}
-      <section className="my-16 scroll-mt-10" id="format">
-        <div className="font-mono text-[11px] font-medium tracking-wider uppercase text-amber-dark mb-3.5">
-          Sådan foregår det
-        </div>
-        <h2 className="font-serif font-semibold text-[28px] md:text-[36px] leading-[1.15] tracking-tight text-ink mb-6">
-          Tre timer, hands-on, bygget op om jeres opgaver
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 border border-rule rounded overflow-hidden my-8">
-          {[
-            { k: "Format", v: "Tre timer, hands-on. Folk arbejder i Copilot hele vejen, ikke ser på slides." },
-            { k: "Hold", v: "Op til omkring 20 personer, i par, så ingen sidder alene." },
-            { k: "To spor", v: "Et begynder-spor og et øvet-spor, så alle går hjem med noget de kan bruge." },
-            { k: "Copilot-først", v: "Bygget på den Copilot I allerede har, inde i jeres eget Microsoft-miljø." },
-          ].map((f, i) => (
-            <div
-              key={f.k}
-              className={`px-5 py-5 ${i % 2 === 1 ? "sm:border-l border-rule" : ""} ${i > 1 ? "border-t border-rule" : i === 1 ? "border-t sm:border-t-0 border-rule" : ""}`}
-            >
-              <div className="font-mono text-[10px] tracking-widest uppercase text-amber-dark mb-2">
-                {f.k}
-              </div>
-              <p className="text-[15px] leading-relaxed text-ink-soft">{f.v}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* FORINTERVIEW. TODO(beslutning 4): loeft til fremhaevet feature hvis oensket. */}
-        <div className="border-l-[3px] border-amber px-5 py-4 my-7">
-          <div className="font-mono text-[10px] font-medium tracking-widest uppercase text-amber-dark mb-2">
-            Før dagen
+          {/* PRIMARY CTA */}
+          <div className="mt-8">
+            <a href="#book" data-track-event="copilot_training_hero_cta" className={stil.knap}>
+              Book et forløb
+            </a>
           </div>
-          <p className="text-[16px]">
-            Jeg skræddersyr forløbet, før det går i gang. Et kort AI-forinterview,
-            en talende agent folk taler med i et par minutter, kortlægger rollerne
-            i rummet og hvad hver enkelt gerne vil have ud af tiden. Programmet og
-            eksemplerne bygges så på deres svar, ikke på en generisk skabelon.
+
+          {/* BYLINE */}
+          <p className={`${stil.lille} mt-8`}>
+            En field note om hvordan jeg kører forløbet · Af{" "}
+            <a href="https://spaike.dk" className={stil.link}>
+              SpAIke
+            </a>{" "}
+            · 2026 · 7&nbsp;min læsning
           </p>
-        </div>
 
-        <p className="mb-[18px]">
-          Alle går også hjem med et kort kompendium: dagens tips og prompts, og en
-          opskrift på selv at sætte agenter og rutiner op, så forløbet fortsætter
-          efter jeg er gået.
-        </p>
-      </section>
-
-      {/* ============ DE TRE NIVEAUER ============ */}
-      <section className="my-16 scroll-mt-10" id="levels">
-        <div className="font-mono text-[11px] font-medium tracking-wider uppercase text-amber-dark mb-3.5">
-          Det mentale landkort
-        </div>
-        <h2 className="font-serif font-semibold text-[28px] md:text-[36px] leading-[1.15] tracking-tight text-ink mb-6">
-          Tre niveauer: fra at spørge, til at få det gjort, til at arbejde anderledes
-        </h2>
-        <p className="mb-[18px]">
-          Forløbet åbner med et enkelt landkort, så resten af dagen hænger sammen.
-          Først spørger I en dygtig assistent. Så giver I assistenten et fast job
-          og konteksten til at gøre det. Med tiden lægger I selve arbejdet
-          anderledes, fordi en del af det nu kører af sig selv. De fleste teams er
-          på det første niveau. Forløbet bruger det meste af tiden på det andet.
-        </p>
-        <div className="bg-cream-deep border border-rule rounded px-6 py-8 my-8 overflow-hidden">
-          <ThreeLevels />
-          <p className="font-mono text-[11px] tracking-wider uppercase text-muted text-center mt-3">
-            Spørg en dygtig assistent · ansæt den · indret kontoret anderledes
-          </p>
-        </div>
-        <p className="mb-[18px]">
-          Springet fra chat til agent er ikke en klogere model. Det er den
-          kontekst I giver den. En agent skal onboardes som en ny kollega: adgang
-          til værktøjerne, viden om hvordan huset arbejder, og en klar instruktion
-          om jobbet, hvad den skal, hvad den ikke må, og hvordan et godt resultat
-          ser ud.
-        </p>
-      </section>
-
-      {/* ============ PROGRAM ============ */}
-      <section className="my-16 scroll-mt-10" id="agenda">
-        <div className="font-mono text-[11px] font-medium tracking-wider uppercase text-amber-dark mb-3.5">
-          Programmet
-        </div>
-        <h2 className="font-serif font-semibold text-[28px] md:text-[36px] leading-[1.15] tracking-tight text-ink mb-6">
-          Sådan ser et forløb ud, time for time
-        </h2>
-
-        <ol className="list-none border-l-2 border-rule pl-6 my-8 space-y-7">
-          {[
-            {
-              t: "Velkomst",
-              d: "~10 min",
-              b: "En leder åbner: hvorfor teamet gør det her, og rammen for tiden. Det lander stærkere fra en leder end fra konsulenten alene.",
-            },
-            {
-              t: "Modul 1 · Sådan tænker I AI",
-              d: "~30 min",
-              b: "De tre niveauer (chat, agenter, arbejdsgange). Kontekst som onboarding. Forskellen på gratis chat og jeres egen Copilot, og hvorfor Copilot passer til et reguleret hus, hvor data bliver inden for jeres miljø.",
-            },
-            {
-              t: "Modul 2 · Chat i praksis",
-              d: "~45 min",
-              b: "Bedre mails, tekster og dokumenter. Hvad der gør en god prompt (mål, kontekst, kilde, forventning) og hvordan I giver Copilot adgang til jeres eget materiale. Øvelse 1: løs en rigtig opgave i Copilot.",
-            },
-            {
-              t: "Pause",
-              d: "~10 min",
-              b: "",
-            },
-            {
-              t: "Modul 3 · Agenter og triggers",
-              d: "~45 min · hovedfokus",
-              b: "En agent er en gemt instruktion med et fast job. Vi åbner de fire agenter, ser på skemalægning og triggers, og går opskriften på at bygge en igennem. Øvelse 2: byg din første agent.",
-            },
-            {
-              t: "Modul 4 · Det næste niveau",
-              d: "~20 min",
-              b: "Hele arbejdsgange, ikke hurtigere udgaver af de gamle. Et spor for dem der vil bygge mere selv. Og pointen at agenter kun er så gode som den viden de får.",
-            },
-            {
-              t: "Modul 5 · Tryghed og kom i gang",
-              d: "~15 min",
-              b: "Hvad der beskytter jer, hvad I selv skal holde øje med, og det første konkrete skridt hver enkelt tager i denne uge.",
-            },
-          ].map((m) => (
-            <li key={m.t} className="relative">
-              <span className="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-amber border-2 border-cream" />
-              <div className="flex items-baseline gap-3 flex-wrap">
-                <h3 className="font-serif text-[20px] font-semibold text-ink">
-                  {m.t}
-                </h3>
-                <span className="font-mono text-[10px] tracking-wider uppercase text-muted">
-                  {m.d}
-                </span>
-              </div>
-              {m.b && (
-                <p className="text-[15.5px] leading-relaxed text-ink-soft mt-1.5">
-                  {m.b}
-                </p>
-              )}
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* ============ AGENTERNE ============ */}
-      <section className="my-16 scroll-mt-10" id="agents">
-        <div className="font-mono text-[11px] font-medium tracking-wider uppercase text-amber-dark mb-3.5">
-          Agenterne vi bygger sammen
-        </div>
-        <h2 className="font-serif font-semibold text-[28px] md:text-[36px] leading-[1.15] tracking-tight text-ink mb-6">
-          Fire kontoropgaver, hver gjort til en lille agent
-        </h2>
-        <p className="mb-[18px]">
-          Det er de fire agenter jeg tager med til et forløb. Det er helt
-          almindelige kontoropgaver, ikke AI-udstillingsvinduer, og de er bygget
-          ud fra det teamet bad om i forinterviewet. De gør alle det samme: de
-          læser det rigtige input, og de laver et udkast. Et menneske retter,
-          beslutter og sender.
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-8">
-          {[
-            {
-              tag: "C",
-              title: "Mødebrief",
-              does: "Forbereder en rådgiver før et kundemøde.",
-              input:
-                "Input: kalenderen, de seneste mails med kunden, hvad der er lovet, og relevante interne noter.",
-              out:
-                "Leverer: ét kort internt mødebrief på én side, status, hvad kunden har bedt om, hvad der er lovet, forslag til dagsorden, og spørgsmål at stille.",
-            },
-            {
-              tag: "D",
-              title: "Referat og opfølgning",
-              does: "Gør rå noter eller et Teams-transskript til et rent referat.",
-              input: "Input: mødenoter, et transskript, eller tekst indsat i chatten.",
-              out:
-                "Leverer: struktureret referat (beslutninger, drøftet, opgaver med ejer og frist), et udkast til opfølgningsmail, og forslag til kalenderaftaler. Den opretter og sender intet selv.",
-            },
-            {
-              tag: "B",
-              title: "Præsentation i husets stil",
-              does: "Laver et udkast til en præsentation i jeres eget udtryk og tone.",
-              input: "Input: emne, målgruppe og længde, plus jeres stil og skabeloner.",
-              out:
-                "Leverer: en disposition, færdige slide-tekster, og en prompt til Copilot i PowerPoint, så den kan bygge selve slidesne i husets stil.",
-            },
-            {
-              tag: "A",
-              title: "Nyhedsbrev og kundeindhold",
-              does: "Laver udkast til kundeindhold i en fast, nøgtern tone.",
-              input: "Input: stikord, et link, eller indsat kildetekst, med eventuelle tal.",
-              out:
-                "Leverer: et udkast til en sektion i en fast struktur, med husets disclaimer. Tal kommer fra input, aldrig gættet, og en tjekliste til godkenderen.",
-            },
-          ].map((a) => (
-            <div
-              key={a.tag}
-              className="bg-cream-deep border border-rule rounded px-5 py-5 flex flex-col gap-2"
-            >
-              <div className="flex items-center gap-2.5">
-                <span className="inline-block bg-ink text-amber font-mono text-[12px] font-bold px-2.5 py-0.5 rounded-sm">
-                  {a.tag}
-                </span>
-                <h3 className="font-serif text-[20px] font-semibold text-ink">
-                  {a.title}
-                </h3>
-              </div>
-              <p className="text-[15px] leading-relaxed text-ink">{a.does}</p>
-              <p className="text-[13.5px] leading-relaxed text-muted">{a.input}</p>
-              <p className="text-[13.5px] leading-relaxed text-ink-soft">{a.out}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="bg-cream-deep border border-rule rounded px-6 py-8 my-8 overflow-hidden">
-          <AgentFlow />
-          <p className="font-mono text-[11px] tracking-wider uppercase text-muted text-center mt-3">
-            Input ind · et udkast ud · et menneske læser og sender
-          </p>
-        </div>
-      </section>
-
-      {/* ============ I BEVARER KONTROLLEN ============ */}
-      <section className="my-16 scroll-mt-10" id="control">
-        <div className="bg-ink text-cream px-8 py-10 -mx-2 rounded">
-          <div className="font-mono text-[10px] tracking-widest uppercase text-amber mb-4">
-            I bevarer kontrollen
+          {/* ============ PROBLEMET ============ */}
+          <div className="mt-10">
+            <p className={broed}>
+              Det er ikke det samme at have Copilot som at bruge det. De fleste åbner
+              chatboksen, beder den rette en mail til, og stopper der. Licensen er
+              betalt, værktøjet sidder inde i de programmer folk allerede arbejder i,
+              og alligevel ligner hverdagen stort set sig selv.
+            </p>
+            <p className={broed}>
+              Det hul er ikke et værktøjsproblem. En licens er ikke en strategi, og
+              en demo ændrer ikke en vane. Det der ændrer en vane, er at sætte sig
+              med det arbejde folk allerede kender, deres egne mails, møder og
+              dokumenter, og bygge noget småt der laver udkast til en opgave de har
+              hver uge.
+            </p>
+            <p className={broed}>
+              Så det er det forløbet er: tre timer, hands-on, på teamets egne
+              opgaver. Når vi er færdige, har folk bygget en lille agent, startet den
+              selv og tjekket hvad den lavede. Pointen er metoden, så de kan gøre det
+              samme med resten af deres arbejde bagefter.
+            </p>
           </div>
-          <h2 className="font-serif font-medium text-[30px] md:text-[38px] leading-[1.15] text-cream mb-5">
+
+          {/* ============ SAADAN FOREGAAR DET ============ */}
+          <section className={afsnit} id="format">
+            <h2 className={h2}>Tre timer, hands-on, bygget op om jeres opgaver</h2>
+
+            <dl className="m-0 mt-7 border-t-2 border-ink font-sans text-[16px] leading-[1.6]">
+              {rammer.map((f) => (
+                <div
+                  key={f.k}
+                  className="grid grid-cols-1 sm:grid-cols-[10rem_minmax(0,1fr)] gap-x-6 gap-y-0.5 py-3.5 border-b border-ink/15"
+                >
+                  <dt className="font-semibold text-ink">{f.k}</dt>
+                  <dd className="m-0 text-ink-soft">{f.v}</dd>
+                </div>
+              ))}
+            </dl>
+
+            {/* FORINTERVIEW. TODO(beslutning 4): loeft til fremhaevet feature hvis oensket. */}
+            <h3 className={h3}>Før dagen</h3>
+            <p className={`${stil.broed} mt-3`}>
+              Jeg skræddersyr forløbet, før det går i gang. Et kort AI-forinterview,
+              en talende agent folk taler med i et par minutter, kortlægger rollerne
+              i rummet og hvad hver enkelt gerne vil have ud af tiden. Programmet og
+              eksemplerne bygges så på deres svar, ikke på en generisk skabelon.
+            </p>
+
+            <p className={broed}>
+              Alle går også hjem med et kort kompendium: dagens tips og prompts, og en
+              opskrift på selv at sætte agenter og rutiner op, så forløbet fortsætter
+              efter jeg er gået.
+            </p>
+          </section>
+
+          {/* ============ DE TRE NIVEAUER ============ */}
+          <section className={afsnit} id="levels">
+            <h2 className={h2}>Tre niveauer: fra at spørge, til at få det gjort, til at arbejde anderledes</h2>
+            <p className={broed}>
+              Forløbet åbner med et enkelt landkort, så resten af dagen hænger sammen.
+              Først spørger I en dygtig assistent. Så giver I assistenten et fast job
+              og konteksten til at gøre det. Med tiden lægger I selve arbejdet
+              anderledes, fordi en del af det nu kører af sig selv. De fleste teams er
+              på det første niveau. Forløbet bruger det meste af tiden på det andet.
+            </p>
+            <Illustration tekst="Spørg en dygtig assistent · ansæt den · indret kontoret anderledes">
+              <ThreeLevels />
+            </Illustration>
+            <p className={`${stil.broed} mt-8`}>
+              Springet fra chat til agent er ikke en klogere model. Det er den
+              kontekst I giver den. En agent skal onboardes som en ny kollega: adgang
+              til værktøjerne, viden om hvordan huset arbejder, og en klar instruktion
+              om jobbet, hvad den skal, hvad den ikke må, og hvordan et godt resultat
+              ser ud.
+            </p>
+          </section>
+
+          {/* ============ PROGRAM ============ */}
+          <section className={afsnit} id="agenda">
+            <h2 className={h2}>Sådan ser et forløb ud, time for time</h2>
+
+            <ol className={`${stil.raekker} mt-7`}>
+              {program.map((m) => (
+                <li key={m.t} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-1.5 py-4 border-b border-ink/15 items-baseline">
+                  <h3 className={raekkeTitel}>{m.t}</h3>
+                  <p className="font-sans text-[15px] text-muted text-right">{m.d}</p>
+                  {m.b && (
+                    <p className="col-span-2 font-sans text-[16px] leading-[1.65] text-ink-soft">{m.b}</p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* ============ AGENTERNE ============ */}
+          <section className={afsnit} id="agents">
+            <h2 className={h2}>Fire kontoropgaver, hver gjort til en lille agent</h2>
+            <p className={broed}>
+              Det er de fire agenter jeg tager med til et forløb. Det er helt
+              almindelige kontoropgaver, ikke AI-udstillingsvinduer, og de er bygget
+              ud fra det teamet bad om i forinterviewet. De gør alle det samme: de
+              læser det rigtige input, og de laver et udkast. Et menneske retter,
+              beslutter og sender.
+            </p>
+
+            <ul className={`${stil.raekker} mt-7`}>
+              {agenter.map((a) => (
+                <li
+                  key={a.title}
+                  className="grid grid-cols-1 sm:grid-cols-[11rem_minmax(0,1fr)] gap-x-8 gap-y-2 py-5 border-b border-ink/15"
+                >
+                  <h3 className={raekkeTitel}>{a.title}</h3>
+                  <div className="font-sans text-[16px] leading-[1.6]">
+                    <p className="text-ink">{a.does}</p>
+                    <p className="text-ink-soft mt-2">{a.input}</p>
+                    <p className="text-ink-soft mt-2">{a.out}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <Illustration tekst="Input ind · et udkast ud · et menneske læser og sender">
+              <AgentFlow />
+            </Illustration>
+          </section>
+        </div>
+      </div>
+
+      {/* ============ I BEVARER KONTROLLEN (artiklens ene navy bånd) ============ */}
+      <section className={`${stil.baandNavy} ${stil.kant} mt-20 py-16 md:py-20 scroll-mt-16`} id="control">
+        <div className={spalte}>
+          <p className="font-sans text-[15px] font-medium text-white/70">I bevarer kontrollen</p>
+          <h2 className="font-display font-semibold tracking-[-0.02em] text-[1.9rem] md:text-[2.4rem] leading-[1.08] mt-3">
             AI laver udkastet. I retter, beslutter og sender.
           </h2>
-          <p className="text-[16px] text-cream/85 mb-4">
+          <p className="font-sans text-[16.5px] leading-[1.65] text-white/80 mt-6">
             Det er den ærlige kerne i forløbet, og for et reguleret team er det
             den del der betyder mest. Agenterne laver et udkast. Intet forlader
             huset, før et menneske har læst det, rettet det, og valgt at sende
             det. I dette forløb handler agenterne ikke af sig selv: de rækker jer
             en tekst I selv starter og tjekker.
           </p>
-          <p className="text-[16px] text-cream/85 mb-4">
+          <p className="font-sans text-[16.5px] leading-[1.65] text-white/80 mt-5">
             Så det at tjekke output er en del af færdigheden, ikke en eftertanke.
             Én øvelse er et referat med tre bevidst indlagte fejl, og gruppen
             træner i at fange dem. Det er en lille ting, der ændrer hvordan folk
             behandler alt hvad værktøjet laver bagefter.
           </p>
-          <p className="text-[16px] text-cream/85">
+          <p className="font-sans text-[16.5px] leading-[1.65] text-white/80 mt-5">
             Om adgang: hvad Copilot kan tilgå afhænger af jeres licens og
             opsætning, ikke af at I er i en Microsoft-tenant. Den ser kun det, den
             enkelte selv har adgang til. Det siger jeg lige ud i rummet, for et
@@ -430,104 +391,86 @@ export default function HandsOnCopilotTraining() {
         </div>
       </section>
 
-      {/* ============ PROEV DET SELV ============ */}
-      <section className="my-16 scroll-mt-10" id="try">
-        <div className="font-mono text-[11px] font-medium tracking-wider uppercase text-amber-dark mb-3.5">
-          Prøv det selv
+      <div className={stil.kant}>
+        <div className={spalte}>
+          {/* ============ PROEV DET SELV ============ */}
+          <section className="mt-16 md:mt-20 scroll-mt-24" id="try">
+            <h2 className={h2}>To start-instruktioner I kan bruge i dag</h2>
+            <p className={broed}>
+              I behøver ikke et forløb for at komme i gang. Her er to generiske
+              udgaver af agenterne ovenfor, skrevet så I kan indsætte dem i en
+              Copilot-agent og tilpasse dem til jeres eget hus. De laver kun udkast.
+              I retter og sender.
+            </p>
+
+            <StarterPrompt
+              name="meeting_brief"
+              summary="Start-instruktion · mødebrief"
+              note={
+                <>
+                  Indsæt den i en ny Copilot-agent (Agent Builder) og giv den adgang
+                  til jeres kalender, mails og filer. Den læser hvad der blev spurgt
+                  om og lovet, og laver et mødebrief på én side før mødet. Tilpas kun
+                  de husdetaljer I vil have den til at respektere.
+                </>
+              }
+              prompt={MEETING_BRIEF}
+            />
+
+            <StarterPrompt
+              name="minutes_follow_up"
+              summary="Start-instruktion · referat og opfølgning"
+              note={
+                <>
+                  Indsæt den i en Copilot-agent, eller brug den som en gemt prompt i
+                  chatten. Giv den de rå noter eller et Teams-transskript, og den
+                  laver udkast til referatet, en opfølgningsmail, og forslag til
+                  kalenderaftaler. Den opretter og sender intet selv.
+                </>
+              }
+              prompt={MINUTES}
+            />
+          </section>
+
+          {/* ============ HVAD I GAAR HJEM MED ============ */}
+          <section className={afsnit} id="takeaways">
+            <p className={stil.etiket}>Hvad I går hjem med</p>
+            <h2 className={`${h2} mt-3`}>En metode, ikke bare et par prompts</h2>
+            <ul className={`${stil.raekker} mt-7`}>
+              {hjem.map((t) => (
+                <li key={t} className="py-4 border-b border-ink/15 font-sans text-[16px] leading-[1.65] text-ink-soft">
+                  {t}
+                </li>
+              ))}
+            </ul>
+            {/* COMPENDIUM_TODO(beslutning 5): vil du email-gate kompendiet som download,
+                saa laeg en lead-formular her i stedet for at beskrive det ovenfor. */}
+          </section>
+
+          {/* ============ MINDRE TEAM ============ */}
+          <section className={afsnit} id="smaller-team">
+            <h2 className={h2}>For et mindre team</h2>
+            <p className={broed}>
+              I behøver ikke et helt forløb for at bruge samme tilgang. Er I en
+              håndfuld eller arbejder alene, så vælg den ene opgave I gentager
+              oftest og byg en enkelt agent til den efter opskriften: løs den én
+              gang i chatten, ret den til den er rigtig, skriv jobbet ned som en
+              instruktion, og gem den så den kører igen.
+            </p>
+            <p className={broed}>
+              De to start-instruktioner ovenfor er et fint sted at begynde. Start
+              med én opgave, én agent, én ejer.
+            </p>
+          </section>
         </div>
-        <h2 className="font-serif font-semibold text-[28px] md:text-[36px] leading-[1.15] tracking-tight text-ink mb-6">
-          To start-instruktioner I kan bruge i dag
-        </h2>
-        <p className="mb-[18px]">
-          I behøver ikke et forløb for at komme i gang. Her er to generiske
-          udgaver af agenterne ovenfor, skrevet så I kan indsætte dem i en
-          Copilot-agent og tilpasse dem til jeres eget hus. De laver kun udkast.
-          I retter og sender.
-        </p>
+      </div>
 
-        <StarterPrompt
-          name="meeting_brief"
-          summary="Start-instruktion · mødebrief"
-          note={
-            <>
-              Indsæt den i en ny Copilot-agent (Agent Builder) og giv den adgang
-              til jeres kalender, mails og filer. Den læser hvad der blev spurgt
-              om og lovet, og laver et mødebrief på én side før mødet. Tilpas kun
-              de husdetaljer I vil have den til at respektere.
-            </>
-          }
-          prompt={MEETING_BRIEF}
-        />
-
-        <StarterPrompt
-          name="minutes_follow_up"
-          summary="Start-instruktion · referat og opfølgning"
-          note={
-            <>
-              Indsæt den i en Copilot-agent, eller brug den som en gemt prompt i
-              chatten. Giv den de rå noter eller et Teams-transskript, og den
-              laver udkast til referatet, en opfølgningsmail, og forslag til
-              kalenderaftaler. Den opretter og sender intet selv.
-            </>
-          }
-          prompt={MINUTES}
-        />
-      </section>
-
-      {/* ============ HVAD I GAAR HJEM MED ============ */}
-      <section className="my-16 scroll-mt-10" id="takeaways">
-        <div className="font-mono text-[11px] font-medium tracking-wider uppercase text-amber-dark mb-3.5">
-          Hvad I går hjem med
-        </div>
-        <h2 className="font-serif font-semibold text-[28px] md:text-[36px] leading-[1.15] tracking-tight text-ink mb-6">
-          En metode, ikke bare et par prompts
-        </h2>
-        <ul className="list-none space-y-3.5 my-6">
-          {[
-            "Metoden: hvordan man spotter en opgave der er værd at automatisere, sætter en lille agent op, starter den selv, og tjekker hvad den laver, så I kan gentage det på jeres eget arbejde.",
-            "De fire agenter ovenfor som udgangspunkter, klar til at tilpasse jeres hus.",
-            "Et kort kompendium: dagens prompts og tips, plus en opskrift på selv at sætte agenter og rutiner op.",
-          ].map((t) => (
-            <li key={t} className="relative pl-7 text-[16px] leading-relaxed">
-              <span className="absolute left-0 top-[9px] w-2.5 h-2.5 bg-amber rounded-[2px]" />
-              {t}
-            </li>
-          ))}
-        </ul>
-        {/* COMPENDIUM_TODO(beslutning 5): vil du email-gate kompendiet som download,
-            saa laeg en lead-formular her i stedet for at beskrive det ovenfor. */}
-      </section>
-
-      {/* ============ MINDRE TEAM ============ */}
-      <section className="my-16 scroll-mt-10" id="smaller-team">
-        <div className="border-l-[3px] border-ink px-5 py-4 my-7 bg-cream-deep">
-          <div className="font-mono text-[10px] font-medium tracking-widest uppercase text-amber-dark mb-2">
-            For et mindre team
-          </div>
-          <p className="text-[16px] mb-3">
-            I behøver ikke et helt forløb for at bruge samme tilgang. Er I en
-            håndfuld eller arbejder alene, så vælg den ene opgave I gentager
-            oftest og byg en enkelt agent til den efter opskriften: løs den én
-            gang i chatten, ret den til den er rigtig, skriv jobbet ned som en
-            instruktion, og gem den så den kører igen.
-          </p>
-          <p className="text-[16px]">
-            De to start-instruktioner ovenfor er et fint sted at begynde. Start
-            med én opgave, én agent, én ejer.
-          </p>
-        </div>
-      </section>
-
-      {/* ============ CTA / PRODUKT ============ */}
-      <section id="book" className="scroll-mt-10">
-        <div className="bg-ink text-cream px-9 py-12 mt-[4.5rem] -mx-2 rounded">
-          <div className="font-mono text-[10px] tracking-widest uppercase text-amber mb-4">
-            Kør det for jeres team
-          </div>
-          <h3 className="font-serif font-medium text-[30px] leading-[1.2] text-cream mb-5">
-            Hvis jeres team har Copilot, men ikke har fundet hvor det passer ind
-          </h3>
-          <p className="text-[16px] text-cream/85 mb-4">
+      {/* ============ CTA / PRODUKT (hvid grund; siden slutter med det fælles navy bånd) ============ */}
+      <section id="book" className={`${stil.baandHvid} ${stil.kant} mt-20 py-16 md:py-20 scroll-mt-16`}>
+        <div className={spalte}>
+          <p className={stil.etiket}>Kør det for jeres team</p>
+          <h2 className={`${h2} mt-3`}>Hvis jeres team har Copilot, men ikke har fundet hvor det passer ind</h2>
+          <p className={broed}>
             Jeg kører det som et praktisk forløb bygget op om jeres egne opgaver.
             Det passer til et team der er i en Microsoft-tenant, har Copilot eller
             er tæt på, og gerne vil have folk til faktisk at bruge det i
@@ -535,30 +478,25 @@ export default function HandsOnCopilotTraining() {
             agenter som udgangspunkter, og kompendiet bagefter.
           </p>
 
-          {/* PRICE_TODO(beslutning 1): default er "Efter aftale". Skift blokken
+          {/* PRICE_TODO(beslutning 1): default er "Efter aftale". Skift linjen
               nedenfor til et offentligt anker ("Fra DKK X") hvis du beslutter det. */}
-          <div className="inline-flex items-center gap-3 border border-cream/25 rounded-sm px-4 py-2.5 mb-6">
-            <span className="font-mono text-[10px] tracking-widest uppercase text-amber">
-              Pris
-            </span>
-            <span className="font-sans text-[15px] text-cream">
-              Efter aftale
-            </span>
-          </div>
+          <p className="font-sans text-[16.5px] leading-[1.6] text-ink-soft mt-5">
+            <span className="font-semibold text-ink">Pris</span> Efter aftale
+          </p>
 
-          <div className="flex gap-4 flex-wrap">
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-4 mt-8">
             <a
               href="mailto:michael@spaike.dk?subject=Hands-on%20Copilot-tr%C3%A6ning"
               data-track-event="copilot_training_book_click"
               data-track-location="field-notes-copilot-training"
-              className="inline-flex items-center gap-2 px-5 py-3 bg-amber text-ink hover:bg-amber-dark hover:text-cream no-underline font-sans font-medium text-[15px] rounded-sm transition-colors"
+              className={stil.knap}
             >
-              Book et forløb →
+              Book et forløb
             </a>
             <a
               href="https://spaike.dk"
               data-track-event="copilot_training_more_click"
-              className="inline-flex items-center gap-2 px-5 py-3 bg-transparent border border-cream text-cream hover:bg-cream hover:text-ink no-underline font-sans font-medium text-[15px] rounded-sm transition-colors"
+              className={`font-sans text-[17px] ${stil.link}`}
             >
               Mere fra SpAIke
             </a>
@@ -567,28 +505,26 @@ export default function HandsOnCopilotTraining() {
       </section>
 
       {/* ============ ARTIKEL-FOOTER ============ */}
-      <footer className="mt-16 pt-7 border-t border-rule font-mono text-[11px] tracking-wider text-muted leading-[1.7]">
-        En field note fra SpAIke om hvordan jeg kører et praktisk Copilot-forløb.
-        Skrevet ud fra et nyligt tre-timers forløb med et kundeteam. Eksempler er
-        generaliseret, og intet klient-materiale vises.
-        <br />
-        <br />
-        Spørgsmål:{" "}
-        <a
-          href="mailto:michael@spaike.dk?subject=Hands-on%20Copilot-tr%C3%A6ning"
-          className="text-ink border-b border-rule hover:text-amber-dark hover:border-amber-dark transition-colors"
-        >
-          michael@spaike.dk
-        </a>
-        {" · "}
-        <a
-          href="https://spaike.dk"
-          className="text-ink border-b border-rule hover:text-amber-dark hover:border-amber-dark transition-colors"
-        >
-          spaike.dk
-        </a>{" "}
-        · Commercial impact, drevet af AI.
-      </footer>
+      <div className={`${stil.kant} py-14 md:py-16`}>
+        <footer className={`${spalte} ${stil.lille}`}>
+          <p>
+            En field note fra SpAIke om hvordan jeg kører et praktisk Copilot-forløb.
+            Skrevet ud fra et nyligt tre-timers forløb med et kundeteam. Eksempler er
+            generaliseret, og intet klient-materiale vises.
+          </p>
+          <p className="mt-4">
+            Spørgsmål:{" "}
+            <a href="mailto:michael@spaike.dk?subject=Hands-on%20Copilot-tr%C3%A6ning" className={stil.link}>
+              michael@spaike.dk
+            </a>
+            {" · "}
+            <a href="https://spaike.dk" className={stil.link}>
+              spaike.dk
+            </a>{" "}
+            · Commercial impact, drevet af AI.
+          </p>
+        </footer>
+      </div>
     </article>
   );
 }

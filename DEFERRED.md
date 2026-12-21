@@ -114,3 +114,28 @@ Format: hvad blev fravalgt · hvorfor · det rigtige · effort (S/M/L).
 - `Dateline` i `EditorialUI.tsx` og de gamle forsidekomponenter bruges ikke længere · fart · det rigtige: slet · S
 - Den globale designbrief `~/.claude/design/boardroom.md` og vaultens Brand System beskriver stadig creme + serif · beslutning: brandet er låst af Michael · det rigtige: opdatér begge, hvis retningen godkendes · S
 
+## 2026-12-21 · Hele sitet i den nye designretning + sammenkobling (prototype)
+Afløser første punkt i afsnittet ovenfor: alle undersider er nu tegnet om (ydelser, tjek, tilskud, AI-synlighed, innovationsdag, artikler, branchesider, juridiske sider), og de gamle forsidekomponenter og `Dateline`/`DoubleRule`/`SectionLabel` er slettet.
+
+Ikke set i den rigtige rute (kun via efterligning lokalt, fordi nøgler og database ikke findes lokalt):
+- `/ai-tjek/rapport/[id]`: tegnet om og set med rigtige scan-resultater sat ind i komponenten, men ikke på en rigtig rapport · det rigtige: åbn én rigtig rapport på previewet · S
+- Tilskudsflowets trin efter CVR-opslag og stemmesamtalen i gang: set med efterlignet API, ikke mod de rigtige tjenester · det rigtige: kør `node scripts/tilskud-cli.mjs flow` og ét gennemløb i browseren på previewet · S
+- Tilskudsbjælken vises ikke i dag (ingen pulje med kendt lukkedato), så den er kun set som markup · S
+- `fra-prototype-til-drift` (upubliceret artikel) er tegnet om ud fra koden og ikke set · S
+
+Tekst, der bør rettes, men som kræver Michaels stillingtagen (ikke ændret):
+- `/tilskud` siger stadig "op til 150.000 kr." og "I den aktuelle pulje er tilskuddet 50.000 til 150.000 kr.", men den pulje lukkede 16/11-2026, og den næste (marts 2027) har loft på 50.000 kr. Datoerne er sidst kontrolleret 1/11-2026 · det rigtige: tjek smvdigital.dk og ret tekst + `lib/tilskud/puljer.ts` · S
+- Privatlivspolitikken bruger "vi/os" om SpAIke og siger både "behandlet i EU/USA" og "data forlader ikke EU" · det rigtige: gennemskrivning i jeg-form og én sand sætning om, hvor data behandles · M
+- Innovationsdag-guiden taler om "mentorer" i flertal og "søger 1 til 2 pilotvirksomheder" (kan være forældet); "62% … kritiske sårbarheder" står uden kilde ved tallet · S
+- Idékataloget hedder "Se hvad andre har bygget", men indholdet er idéer fra markedsresearch · S
+- Den engelske artikel (Anthropic) slutter med den danske fælles afslutning; kopiér-knappen i `StarterPrompt` siger "Copy" på danske sider · S
+- Branchesiderne og de skjulte artikler slutter stadig med "Commercial impact, drevet af AI." · S
+- AI-synlighed-rapporten viser `scan.score` med fast "/100", mens kommentaren siger, at tallet beregnes af tjekkene · S
+- Navnet "AI-tjek" står stadig i privatlivspolitikken og i den interne lead-mail (`app/api/ai-tjek/lead/route.ts`) · S
+
+Teknisk:
+- Statusfarver (grøn/rød) er skrevet som faste værdier i tilskud og AI-synlighed; der er ingen statusfarve i tokens · det rigtige: `status-ok`/`status-fejl` i `tailwind.config.ts` · S
+- Artiklernes illustrationer er bygget om fra SVG til HTML (fælles dele i `illustrations/dele.tsx`), fordi SVG-teksten blev ca. 5 px på mobil · bevidst · S
+- `BOOKING_URL` er defineret tre steder (lib/trappen.ts, ydelser, SnapshotFlow) · det rigtige: én import · S
+- `.legal-prose` i `globals.css` og `METODE_TRIN[].n` bruges ikke længere · S
+

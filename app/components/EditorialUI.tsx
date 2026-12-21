@@ -1,5 +1,3 @@
-import { ReactNode } from "react";
-
 type WordmarkSize = "sm" | "md" | "lg" | "xl" | "hero";
 
 const wordmarkSizes: Record<WordmarkSize, string> = {
@@ -28,42 +26,4 @@ export function SpaikeWordmark({
       <span>ke</span>
     </span>
   );
-}
-
-export function SectionLabel({
-  children,
-  inverted = false,
-}: {
-  children: ReactNode;
-  inverted?: boolean;
-}) {
-  // Almindelig tekst i sætningsform (designretning dec. 2026), ikke mono-versaler.
-  return (
-    <p className={`font-sans text-[15px] font-medium mb-4 ${inverted ? "text-amber" : "text-muted"}`}>
-      {children}
-    </p>
-  );
-}
-
-export function Dateline({
-  left,
-  mid,
-  right,
-}: {
-  left: string;
-  mid: string;
-  right: string;
-}) {
-  return (
-    <div className="flex justify-between px-6 md:px-14 py-3.5 font-mono text-[10px] tracking-widest uppercase text-muted border-b border-rule">
-      <span>{left}</span>
-      <span className="hidden md:inline">{mid}</span>
-      <span className="text-right">{right}</span>
-    </div>
-  );
-}
-
-export function DoubleRule({ inverted = false }: { inverted?: boolean }) {
-  const color = inverted ? "border-rule-dark" : "border-rule";
-  return <div className={`${color} border-t`} />;
 }

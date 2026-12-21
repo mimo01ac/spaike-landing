@@ -10,7 +10,7 @@ test("snapshot: 9 spørgsmål, resultat uden mail, detaljer efter mail-gate", as
   await page.setExtraHTTPHeaders({ "x-snapshot-test": "1" });
   await page.goto("/tjek");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Hvilket trin er I nået til med AI/);
-  await page.getByRole("button", { name: "Start →" }).click();
+  await page.getByRole("button", { name: "Start" }).click();
 
   // 1-3: ét valg går videre af sig selv
   await page.getByRole("button", { name: "Klinik og sundhed" }).click();
@@ -23,7 +23,7 @@ test("snapshot: 9 spørgsmål, resultat uden mail, detaljer efter mail-gate", as
   await page.getByRole("button", { name: "Følge op på leads og kunder" }).click();
   await page.getByRole("button", { name: "Lave rapporter og opgørelser" }).click();
   await expect(page.getByRole("button", { name: "Flytte data mellem systemer" })).toBeDisabled();
-  await page.getByRole("button", { name: "Videre →" }).click();
+  await page.getByRole("button", { name: "Videre" }).click();
 
   // 5-7: timer pr. opgave
   await page.getByRole("button", { name: "11-20 timer" }).click();
@@ -32,10 +32,10 @@ test("snapshot: 9 spørgsmål, resultat uden mail, detaljer efter mail-gate", as
 
   // Tilbage-knappen virker og bevarer svaret
   await expect(page.getByText("Spørgsmål 8 af 9")).toBeVisible();
-  await page.getByRole("button", { name: "← Tilbage" }).click();
+  await page.getByRole("button", { name: "Tilbage" }).click();
   await expect(page.getByText("Spørgsmål 7 af 9")).toBeVisible();
   await expect(page.getByRole("button", { name: "3-5 timer" })).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "Videre →" }).click();
+  await page.getByRole("button", { name: "Videre" }).click();
 
   // 8: AI-brug (trin), 9: kontrol (kvalitetssporet)
   await page.getByRole("button", { name: /Nogle spørger ChatGPT/ }).click();
@@ -62,7 +62,7 @@ test("snapshot: 9 spørgsmål, resultat uden mail, detaljer efter mail-gate", as
   await page.getByLabel("Arbejdsmail").fill("e2e@spaike.dk");
   await page.getByLabel("Firma").fill("E2E Testfirma ApS");
   const svar = page.waitForResponse((r) => r.url().endsWith("/api/kontakt"));
-  await page.getByRole("button", { name: "Vis detaljerne →" }).click();
+  await page.getByRole("button", { name: "Vis detaljerne" }).click();
   const r = await svar;
   expect(r.status()).toBe(200);
   const data = await r.json();
@@ -79,12 +79,12 @@ test("snapshot: 9 spørgsmål, resultat uden mail, detaljer efter mail-gate", as
 
 test("snapshot: 'ikke i arbejdet' springer kontrol over; agenter uden fast tjek får kvalitets-hullet", async ({ page }) => {
   await page.goto("/tjek");
-  await page.getByRole("button", { name: "Start →" }).click();
+  await page.getByRole("button", { name: "Start" }).click();
   await page.getByRole("button", { name: "Handel og e-handel" }).click();
   await page.getByRole("button", { name: "21-50" }).click();
   await page.getByRole("button", { name: "Leder" }).click();
   await page.getByRole("button", { name: "Følge op på leads og kunder" }).click();
-  await page.getByRole("button", { name: "Videre →" }).click();
+  await page.getByRole("button", { name: "Videre" }).click();
   await page.getByRole("button", { name: "6-10 timer" }).click();
 
   // "Ikke i arbejdet" = trin 0 og intet kontrolspørgsmål
@@ -93,7 +93,7 @@ test("snapshot: 'ikke i arbejdet' springer kontrol over; agenter uden fast tjek 
   await expect(page.getByTestId("snapshot-kvalitet")).toHaveCount(0);
 
   // Ret svaret: selvkørende, men kun gennemlæsning -> kvalitets-hullet vises
-  await page.getByRole("button", { name: "← Ret dine svar" }).click();
+  await page.getByRole("button", { name: "Ret dine svar" }).click();
   await page.getByRole("button", { name: "Opgaver kører af sig selv, og en medarbejder godkender" }).click();
   await page.getByRole("button", { name: "Den, der bruger det, læser det igennem" }).click();
   await expect(page.getByTestId("snapshot-modenhed")).toContainText("Trin 4: Selvkørende");

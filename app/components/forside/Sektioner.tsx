@@ -99,16 +99,19 @@ export function VejenOp() {
 const bevis = [
   {
     kunde: "JUC",
+    modul: "/ydelser#henvendelser",
     overskrift: "Kundeservice i 7 landeindbakker",
     tekst: "Henvendelserne bliver sorteret, og svarene ligger klar som kladder. En medarbejder godkender svaret.",
   },
   {
     kunde: "Audiovox",
+    modul: "/ydelser#henvendelser",
     overskrift: "Reklamation fra 8 trin til 2",
     tekst: "En manuel arbejdsgang er blevet til scan og bekræft.",
   },
   {
     kunde: "WePlan",
+    modul: "/ydelser#sager",
     overskrift: "Sagsoprettelse fra timer til sekunder",
     tekst: "En formular bliver til en færdig sag med dokumenter i deres egne systemer.",
   },
@@ -130,7 +133,12 @@ export function Bevis() {
             <p className="font-display font-semibold text-ink text-[1.75rem] md:text-[2.5rem] leading-[1.08] tracking-[-0.02em]">
               {b.overskrift}
             </p>
-            <p className="font-sans text-[16.5px] leading-[1.55] text-ink-soft max-w-[24rem]">{b.tekst}</p>
+            <p className="font-sans text-[16.5px] leading-[1.55] text-ink-soft max-w-[24rem]">
+              {b.tekst}{" "}
+              <a href={b.modul} data-track-event="ydelser_forside_click" data-track-placering="bevis" className={`text-ink ${link}`}>
+                Se modulet
+              </a>
+            </p>
           </li>
         ))}
       </ul>

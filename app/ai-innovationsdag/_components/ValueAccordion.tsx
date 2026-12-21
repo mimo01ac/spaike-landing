@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { stil } from "@/app/components/stil";
 
 interface Item {
   titel: string;
@@ -22,34 +23,30 @@ export default function ValueAccordion({ groups }: { groups: Group[] }) {
   const toggle = () => setOpen((o) => !o);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-10">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-12">
       {groups.map((g) => (
         <div key={g.label}>
-          <p className="font-mono text-[11px] tracking-widest uppercase text-amber-dark mb-5">
-            {g.label}
-          </p>
-          {g.items.map((item) => (
-            <div key={item.titel} className="border-t border-rule first:border-t-0">
-              <button
-                type="button"
-                onClick={toggle}
-                aria-expanded={open}
-                className="w-full flex items-center justify-between gap-4 py-3.5 text-left group"
-              >
-                <span className="font-serif text-lg text-ink group-hover:text-amber-dark transition-colors">
-                  {item.titel}
-                </span>
-                <span className="text-amber-dark text-xl leading-none shrink-0 w-5 text-center">
-                  {open ? "−" : "+"}
-                </span>
-              </button>
-              {open && (
-                <p className="text-[15px] text-ink-soft leading-relaxed pb-4 pr-9 -mt-1">
-                  {item.tekst}
-                </p>
-              )}
-            </div>
-          ))}
+          <h3 className={stil.h3}>{g.label}</h3>
+          <div className="mt-4 border-t-2 border-ink">
+            {g.items.map((item) => (
+              <div key={item.titel} className="border-b border-ink/15">
+                <button
+                  type="button"
+                  onClick={toggle}
+                  aria-expanded={open}
+                  className="group w-full flex items-baseline justify-between gap-6 py-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                >
+                  <span className="font-sans text-[17.5px] font-semibold leading-[1.35] text-ink underline decoration-transparent underline-offset-4 group-hover:decoration-ink/40 transition-colors">
+                    {item.titel}
+                  </span>
+                  <span aria-hidden="true" className="font-sans text-[22px] leading-none text-ink shrink-0 w-5 text-center">
+                    {open ? "−" : "+"}
+                  </span>
+                </button>
+                {open && <p className={`${stil.broed} pb-5 pr-11 -mt-1`}>{item.tekst}</p>}
+              </div>
+            ))}
+          </div>
         </div>
       ))}
     </div>

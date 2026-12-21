@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { stil } from "../components/stil";
 import SnapshotFlow from "./_components/SnapshotFlow";
 
 /*
@@ -29,7 +30,7 @@ export default function TjekPage() {
   return (
     <>
       <Header />
-      <main className="px-6 md:px-14 pt-8 md:pt-12 pb-16 min-h-[70vh]">
+      <main className={`${stil.kant} pt-10 md:pt-14 pb-20 min-h-[70vh]`}>
         <SnapshotFlow />
       </main>
       <Footer />

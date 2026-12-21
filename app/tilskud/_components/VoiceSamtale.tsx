@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ConversationProvider, useConversation } from "@elevenlabs/react";
 import { Check, CircleDashed, HelpCircle, Loader2, Mic, X } from "lucide-react";
 import { trackEvent } from "../../components/track";
+import { stil } from "../../components/stil";
 import { naaetTrin, sekunder as tragtSekunder } from "./tragt";
 import { AFKLARINGSPUNKTER, afklaretFraCvr, normaliserNote, type Afklaringer } from "@/lib/tilskud/afklaring";
 import type { ChatMsg, Kvalificering, StartSvar, Vurdering } from "@/lib/tilskud/types";
@@ -40,9 +41,9 @@ export default function VoiceSamtale(props: Props) {
 }
 
 const FORELOEBIG: Record<string, { label: string; cls: string }> = {
-  groen: { label: "Foreløbigt: I kan sandsynligvis søge", cls: "border-green-700 text-green-800" },
-  gul: { label: "Foreløbigt: muligvis, med forbehold", cls: "border-amber-dark text-amber-dark" },
-  roed: { label: "Foreløbigt: ikke som det ser ud nu", cls: "border-red-700 text-red-700" },
+  groen: { label: "Foreløbigt: I kan sandsynligvis søge", cls: "border-[#15803d]" },
+  gul: { label: "Foreløbigt: muligvis, med forbehold", cls: "border-amber" },
+  roed: { label: "Foreløbigt: ikke som det ser ud nu", cls: "border-red-700" },
 };
 
 function Samtale({ token, navn, tidligere, cvr, virksomhed, forhaandstjek, onKvalificering, onVurdering }: Props) {
@@ -264,29 +265,26 @@ function Samtale({ token, navn, tidligere, cvr, virksomhed, forhaandstjek, onKva
   const tid = `${Math.floor(sekunder / 60)}:${String(sekunder % 60).padStart(2, "0")}`;
 
   return (
-    <div className="border border-rule rounded bg-cream overflow-hidden">
+    <div className="bg-papir overflow-hidden">
       <div className="grid md:grid-cols-[1fr_1.15fr]">
-        <div className="px-6 py-8 flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-rule min-h-[320px]">
-          <div className="relative h-32 w-32 flex items-center justify-center">
-            {fase === "aktiv" && (
-              <span className={`absolute inset-0 rounded-full ${taler ? "bg-amber/25" : "bg-ink/10"} animate-ping`} style={{ animationDuration: "2.2s" }} />
-            )}
+        <div className="px-5 md:px-7 py-7 flex flex-col items-start justify-start text-left border-b md:border-b-0 md:border-r border-ink/15 min-h-[320px]">
+          <div className="relative h-[6.5rem] w-32 flex items-end justify-start">
             <div
               ref={orb}
-              className={`relative h-28 w-28 rounded-full flex items-center justify-center transition-colors duration-300 ${
-                fase === "aktiv" ? (taler ? "bg-amber text-ink" : "bg-ink text-cream") : fase === "faerdig" ? "bg-cream-deep text-muted border border-rule" : "bg-ink text-cream"
+              className={`relative h-24 w-24 origin-bottom-left flex items-center justify-center transition-colors duration-300 ${
+                fase === "aktiv" ? (taler ? "bg-amber text-ink" : "bg-ink text-white") : fase === "faerdig" ? "bg-cream-deep text-muted" : "bg-ink text-white"
               }`}
               style={{ transition: "transform 80ms linear, background-color 300ms" }}
             >
               {fase === "forbinder" || fase === "samler" ? <Loader2 className="h-9 w-9 animate-spin" /> : <Mic className="h-9 w-9" />}
             </div>
           </div>
-          <p className="font-serif text-xl mt-5" aria-live="polite">
+          <p className={`${stil.h3} mt-4`} aria-live="polite">
             {statusTekst}
           </p>
-          {fase === "aktiv" && <p className="font-mono text-[11px] text-muted mt-1">{tid}</p>}
+          {fase === "aktiv" && <p className="font-sans text-[15px] text-muted tabular-nums mt-1">{tid}</p>}
           {fase === "samler" && (
-            <p className="font-sans text-[13px] text-ink-soft mt-2 max-w-xs">
+            <p className="font-sans text-[15px] leading-[1.5] text-ink-soft mt-2 max-w-xs">
               Jeg samler vurderingen og projektbeskrivelsen ud fra samtalen. Det tager typisk et halvt minut.
             </p>
           )}
@@ -302,11 +300,11 @@ function Samtale({ token, navn, tidligere, cvr, virksomhed, forhaandstjek, onKva
                 type="button"
                 onClick={() => void start()}
                 disabled={!mikOk}
-                className="mt-4 bg-ink text-cream px-6 py-3 font-sans text-[12px] font-medium tracking-wider uppercase hover:bg-amber hover:text-ink transition-colors disabled:opacity-40 disabled:hover:bg-ink disabled:hover:text-cream"
+                className={`mt-4 ${stil.knapLille} disabled:hover:bg-ink`}
               >
                 Start samtalen
               </button>
-              <p className="font-sans text-[12.5px] text-muted mt-3 max-w-xs">
+              <p className="font-sans text-[14.5px] leading-[1.5] text-muted mt-3 max-w-xs">
                 Brug gerne headset eller AirPods, så agenten ikke hører sig selv. Samtalen tager fem til ti minutter, og du
                 kan afbryde agenten, når som helst.
               </p>
@@ -316,22 +314,22 @@ function Samtale({ token, navn, tidligere, cvr, virksomhed, forhaandstjek, onKva
             <button
               type="button"
               onClick={() => conversation.endSession()}
-              className="mt-5 border border-ink text-ink px-5 py-2.5 font-sans text-[12px] font-medium tracking-wider uppercase hover:bg-ink hover:text-cream transition-colors"
+              className={`mt-5 ${stil.knapSekundaer}`}
             >
               Afslut samtalen
             </button>
           )}
-          {fejl && <p className="font-sans text-[13px] text-red-700 mt-3 max-w-xs">{fejl}</p>}
+          {fejl && <p className="font-sans text-[15px] leading-[1.5] text-red-700 mt-3 max-w-xs">{fejl}</p>}
         </div>
 
-        <div className="px-6 py-6">
-          <p className="font-mono text-[10.5px] tracking-wider uppercase text-muted">Det har vi afklaret</p>
+        <div className="px-5 md:px-7 py-7">
+          <p className="font-sans text-[14.5px] font-medium text-muted">Det har vi afklaret</p>
           <Punkter titel="Kan I søge?" fase="kvalificering" afklaringer={afklaringer} />
           <Punkter titel="Forberedelse" fase="forberedelse" afklaringer={afklaringer} />
           {foreloebig && (
-            <div className={`mt-5 border px-3.5 py-2.5 ${FORELOEBIG[foreloebig.status].cls}`}>
-              <p className="font-mono text-[10.5px] tracking-wider uppercase">{FORELOEBIG[foreloebig.status].label}</p>
-              {foreloebig.tekst && <p className="font-sans text-[13px] text-ink-soft mt-1">{foreloebig.tekst}</p>}
+            <div className={`mt-6 border-l-4 pl-4 py-0.5 ${FORELOEBIG[foreloebig.status].cls}`}>
+              <p className="font-sans text-[15.5px] font-semibold text-ink">{FORELOEBIG[foreloebig.status].label}</p>
+              {foreloebig.tekst && <p className="font-sans text-[15px] leading-[1.5] text-ink-soft mt-1">{foreloebig.tekst}</p>}
             </div>
           )}
         </div>
@@ -342,15 +340,15 @@ function Samtale({ token, navn, tidligere, cvr, virksomhed, forhaandstjek, onKva
 
 function Punkter({ titel, fase, afklaringer }: { titel: string; fase: "kvalificering" | "forberedelse"; afklaringer: Afklaringer }) {
   return (
-    <div className="mt-4">
-      <p className="font-sans text-[12.5px] font-medium text-ink">{titel}</p>
-      <ul className="mt-1.5 space-y-2">
+    <div className="mt-5">
+      <p className="font-sans text-[15.5px] font-semibold text-ink">{titel}</p>
+      <ul className="mt-2 space-y-2.5">
         {AFKLARINGSPUNKTER.filter((p) => p.fase === fase).map((p) => {
           const a = afklaringer[p.id];
           const ikon = !a ? (
             <CircleDashed className="h-4 w-4 text-muted" />
           ) : a.status === "ok" ? (
-            <Check className="h-4 w-4 text-green-700" />
+            <Check className="h-4 w-4 text-[#15803d]" />
           ) : a.status === "nej" ? (
             <X className="h-4 w-4 text-red-700" />
           ) : (
@@ -359,9 +357,9 @@ function Punkter({ titel, fase, afklaringer }: { titel: string; fase: "kvalifice
           return (
             <li key={p.id} className="flex items-start gap-2.5">
               <span className="mt-0.5 shrink-0">{ikon}</span>
-              <span className="font-sans text-[13.5px] leading-snug">
+              <span className="font-sans text-[15.5px] leading-snug">
                 <span className={a ? "text-ink" : "text-muted"}>{p.label}</span>
-                {a?.note && <span className="block text-[12.5px] text-ink-soft">{a.note}</span>}
+                {a?.note && <span className="block text-[14.5px] text-ink-soft mt-0.5">{a.note}</span>}
               </span>
             </li>
           );
@@ -437,7 +435,7 @@ function MikrofonTjek({ onEnhed, onOk, onFejl }: { onEnhed: (id: string | null) 
       <button
         type="button"
         onClick={() => void maal()}
-        className="mt-5 border border-ink text-ink px-5 py-2.5 font-sans text-[12px] font-medium tracking-wider uppercase hover:bg-ink hover:text-cream transition-colors"
+        className={`mt-5 ${stil.knapSekundaer}`}
       >
         Tjek mikrofonen
       </button>
@@ -453,7 +451,7 @@ function MikrofonTjek({ onEnhed, onOk, onFejl }: { onEnhed: (id: string | null) 
             void maal(e.target.value);
           }}
           aria-label="Mikrofon"
-          className="w-full bg-cream border border-rule rounded px-2.5 py-1.5 font-sans text-[12.5px] text-ink"
+          className="w-full bg-white border border-ink/25 px-2.5 py-2 font-sans text-[15px] text-ink focus:border-ink focus:outline focus:outline-2 focus:outline-amber"
         >
           {enheder.map((d, i) => (
             <option key={d.deviceId || i} value={d.deviceId}>
@@ -462,10 +460,10 @@ function MikrofonTjek({ onEnhed, onOk, onFejl }: { onEnhed: (id: string | null) 
           ))}
         </select>
       )}
-      <div className="mt-2 h-2 rounded bg-cream-deep border border-rule overflow-hidden" aria-hidden="true">
-        <div className={`h-full transition-[width] duration-75 ${hoert ? "bg-green-700" : "bg-amber"}`} style={{ width: `${niveau}%` }} />
+      <div className="mt-2.5 h-2 bg-cream-deep overflow-hidden" aria-hidden="true">
+        <div className={`h-full transition-[width] duration-75 ${hoert ? "bg-[#15803d]" : "bg-amber"}`} style={{ width: `${niveau}%` }} />
       </div>
-      <p className={`font-sans text-[12.5px] mt-1.5 ${hoert ? "text-green-800" : "text-red-700"}`} aria-live="polite">
+      <p className={`font-sans text-[14.5px] mt-1.5 ${hoert ? "text-ink" : "text-ink-soft"}`} aria-live="polite">
         {hoert ? "Mikrofonen virker." : "Sig noget, så bjælken bevæger sig."}
       </p>
     </div>

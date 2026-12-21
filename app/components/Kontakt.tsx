@@ -74,7 +74,7 @@ export default function Kontakt() {
         <div>
           {done ? (
             <div className="border border-amber-dark rounded bg-cream-deep p-6">
-              <p className="font-serif text-2xl text-ink mb-1.5">Tak for din besked.</p>
+              <p className="font-display text-2xl text-ink mb-1.5">Tak for din besked.</p>
               <p className="text-ink-soft leading-relaxed">
                 Jeg vender tilbage inden for en hverdag på den mail, du har skrevet.
               </p>
