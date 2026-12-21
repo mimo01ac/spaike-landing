@@ -126,7 +126,7 @@ Ikke set i den rigtige rute (kun via efterligning lokalt, fordi nøgler og datab
 Tekst, der bør rettes, men som kræver Michaels stillingtagen (ikke ændret):
 - `/tilskud` siger stadig "op til 150.000 kr." og "I den aktuelle pulje er tilskuddet 50.000 til 150.000 kr.", men den pulje lukkede 16/11-2026, og den næste (marts 2027) har loft på 50.000 kr. Datoerne er sidst kontrolleret 1/11-2026 · det rigtige: tjek smvdigital.dk og ret tekst + `lib/tilskud/puljer.ts` · S
 - Privatlivspolitikken bruger "vi/os" om SpAIke og siger både "behandlet i EU/USA" og "data forlader ikke EU" · det rigtige: gennemskrivning i jeg-form og én sand sætning om, hvor data behandles · M
-- Innovationsdag-guiden taler om "mentorer" i flertal og "søger 1 til 2 pilotvirksomheder" (kan være forældet); "62% … kritiske sårbarheder" står uden kilde ved tallet · S
+- Innovationsdag-guiden taler om "mentorer" i flertal; "62% … kritiske sårbarheder" står uden kilde ved tallet · S (pilotvirksomheder er taget ud 22/12 efter Michaels besked)
 - Idékataloget hedder "Se hvad andre har bygget", men indholdet er idéer fra markedsresearch · S
 - Den engelske artikel (Anthropic) slutter med den danske fælles afslutning; kopiér-knappen i `StarterPrompt` siger "Copy" på danske sider · S
 - Branchesiderne og de skjulte artikler slutter stadig med "Commercial impact, drevet af AI." · S

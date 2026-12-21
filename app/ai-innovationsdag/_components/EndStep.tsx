@@ -99,8 +99,7 @@ export default function EndStep({ token, brief, transcript, website, onDone }: P
           className="mt-1 h-4 w-4 shrink-0 accent-ink"
         />
         <span>
-          Jeg vil gerne høre om hjælp til at køre en innovationsdag (jeg søger 1-2
-          pilotvirksomheder).
+          Jeg vil gerne høre om hjælp til at køre en innovationsdag.
         </span>
       </label>
 

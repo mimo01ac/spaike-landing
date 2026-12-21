@@ -395,16 +395,14 @@ export default function GuidePage() {
               <p className={`${stil.broed} mt-4`}>
                 Det her er hele opskriften, og du kan køre den selv. Vil du hellere have, at jeg står
                 for forberedelsen, faciliteringen og mentorerne, så I bare skal møde op og bygge, så
-                hjælper jeg gerne. Lige nu søger jeg 1 til 2 pilotvirksomheder, jeg kan køre en
-                AI-innovationsdag med, for at finpudse processen og bygge rigtige cases
-                sammen.
+                hjælper jeg gerne.
               </p>
               <div className="flex flex-wrap items-center gap-x-7 gap-y-4 mt-7">
                 <a href="/ai-innovationsdag#vaerktoej" className={stil.knapLille}>
-                  Søg om en innovationsdag
-                </a>
-                <a href="/ai-innovationsdag#vaerktoej" className={`font-sans text-[16px] ${stil.link}`}>
                   Find jeres case med guiden
+                </a>
+                <a href="/ai-innovationsdag#kontakt" className={`font-sans text-[16px] ${stil.link}`}>
+                  Book en snak om dagen
                 </a>
               </div>
               <p className="font-sans text-[13.5px] leading-relaxed text-muted mt-10">
