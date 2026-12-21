@@ -34,9 +34,9 @@ export const TRIN: Trin[] = [
     titel: "Vælg dit øveprojekt",
     pointe:
       "Vælg noget så lille, at du bliver færdig. En julekalender-app til næste år, en quiz til teamets første møde i januar eller en rejseplan. Projektet er ikke pointen. Det er øvelsen, der tæller.",
-    ny: "Åbn den AI, du allerede har, og beskriv det, du vil have, med almindelige ord. Du behøver ikke kunne kode.",
+    ny: "Åbn den AI, du allerede har, og beskriv det, du vil have, med almindelige ord. Gemini og Claude kan vise dig en version, der virker, direkte i chatten. Du behøver ikke kunne kode.",
     oevet:
-      "Spring legetøjet over. Tag en opgave fra din egen uge, som du stadig løser i hånden, og byg værktøjet til den med opdigtede data.",
+      "Spring legetøjet over. Tag den opgave, du laver om i hånden hver uge (statusmailen, mødereferatet, rapporten, der bygges op fra sidste måneds), og byg værktøjet til den med opdigtede data.",
     prompts: [
       {
         navn: "Hjælp mig med at vælge",
@@ -103,7 +103,7 @@ Vis mig listen, og vent på mit ja, før du bygger.`,
       "Den evne, der betyder mest på arbejdet, er at kontrollere det, AI'en laver. Prøv det, du har bygget, som en bruger ville gøre, og skriv præcist, hvad der er galt.",
     ny: "Beskriv fejlen med de tre sætninger herunder. Går det galt tre gange i træk, så stop. Beskriv problemet på en ny måde, eller start en ny chat med din brief.",
     oevet:
-      "Den, der har lavet arbejdet, er dårlig til at tjekke det. Åbn en ny chat uden forhistorie, og lad den gennemgå resultatet.",
+      "Den chat, der har lavet arbejdet, er dårlig til at bedømme det. Åbn en ny chat, gerne i et andet værktøj, og giv den kun briefen og resultatet.",
     prompts: [
       {
         navn: "Beskriv fejlen",
@@ -123,7 +123,7 @@ Opgaven, det skulle løse:
 Resultatet:
 [indsæt eller upload det]
 
-Find de fem vigtigste fejl eller mangler, sorteret efter hvor meget de betyder for brugeren. Skriv for hver, hvordan jeg selv kan se fejlen. Ret ikke noget.`,
+Find de alvorligste fejl eller mangler, højst fem, sorteret efter hvor meget de betyder for brugeren. Sig det, hvis du ikke finder nogen. Skriv for hver, hvordan jeg selv kan se fejlen. Ret ikke noget.`,
       },
     ],
     links: [
@@ -139,7 +139,7 @@ Find de fem vigtigste fejl eller mangler, sorteret efter hvor meget de betyder f
     id: "trin-4",
     titel: "Lær den det én gang",
     pointe:
-      "Forklarer du din AI det samme to gange, så gem det i stedet. De store værktøjer har alle et sted til faste instruktioner. Det hedder typisk instruktioner, projekt eller agent.",
+      "Forklarer du din AI det samme to gange, så gem det i stedet. De fleste værktøjer har et sted til faste instruktioner. Det hedder typisk instruktioner, projekt eller agent.",
     ny: "Bed AI'en skrive dine faste instruktioner ud fra samtalen, og gem dem dér, hvor dit værktøj har plads til dem.",
     oevet:
       "Gør opgaven til en arbejdsgang, der kan køres igen: faste instruktioner, to eller tre af dine egne gode eksempler og en beskrivelse af, hvordan et godt resultat ser ud.",
@@ -185,22 +185,22 @@ Brug det, vi har lavet i samtalen, som eksempel.`,
     id: "trin-5",
     titel: "Find jeres første rigtige use case",
     pointe:
-      "I den første uge tilbage på arbejde er spørgsmålet ikke længere, hvordan værktøjerne virker, men hvad de skal bruges til. Prompten herunder interviewer dig om din uge og ender med tre konkrete idéer og ét lille værktøj, du kan bygge med det samme.",
-    ny: "Kør den på dit eget arbejde. Svar i generelle vendinger, uden kundenavne og tal. Regn med et kvarter.",
+      "I den første uge tilbage på arbejde er spørgsmålet ikke længere, hvordan værktøjerne virker, men hvad de skal bruges til. Prompten herunder interviewer dig om din uge og ender med én konkret idé pr. opgave og ét lille værktøj, du kan bygge med det samme.",
+    ny: "Kør den på dit eget arbejde. Svar i generelle vendinger, uden kundenavne og regnskabstal. Sæt en halv time af.",
     oevet:
-      "Lad alle i teamet køre den, og sammenlign listerne på et møde på en halv time. De opgaver, der går igen på flere lister, er dér, I skal starte.",
+      "Lad alle i teamet køre den, og sammenlign listerne på et møde på en halv time. De opgaver, der går igen på flere lister og er lette at starte på, er dér, I skal begynde.",
     prompts: [
       {
         navn: "Find mine use cases",
-        tekst: `Du er en erfaren rådgiver, der hjælper mig med at finde ud af, hvor AI kan tage arbejde fra mig. Interview mig: ét spørgsmål pr. besked, ingen underspørgsmål, og vent på mit svar. Foreslå ingen løsninger før punkt 6.
+        tekst: `Du er en erfaren rådgiver, der hjælper mig med at finde ud af, hvor AI kan tage arbejde fra mig. Interview mig: ét spørgsmål pr. besked, og vent på mit svar. Foreslå ingen løsninger før punkt 6.
 
 1. Spørg om min rolle og en normal uge.
 2. Spørg, hvilke tre tilbagevendende opgaver der tager mest af min tid.
-3. Bed mig gennemgå hver opgave fra det, der sætter den i gang, til det færdige resultat, med systemer og dokumenter. Spørg derefter, hvilke dele jeg gerne vil af med, og hvilke der er kernen i mit job. Ingen tal endnu, og gå ikke ud fra, at en opgave er spild.
-4. Gengiv de tre områder på få linjer, og bed mig bekræfte eller rette.
-5. Spørg derefter, ét område pr. besked, cirka hvor tit det sker, og hvor lang tid det tager.
+3. Tag én opgave ad gangen: Bed mig først gennemgå den fra det, der sætter den i gang, til det færdige resultat, med systemer og dokumenter. Bed mig derefter dele den op i det, jeg gerne vil af med, og det, der er kernen i mit job. Ingen tal endnu, og gå ikke ud fra, at en opgave er spild.
+4. Gengiv de tre opgaver på få linjer, og bed mig bekræfte eller rette.
+5. Spørg derefter, én opgave pr. besked, cirka hvor tit den forekommer, og hvor lang tid den tager.
 6. Afslut med:
-- En tabel med de tre idéer: timer om ugen i dag (kun mine egne tal), og hvor let hver er at starte på, med begrundelse.
+- En tabel med én AI-idé pr. opgave: timer om ugen i dag (kun mine egne tal), og hvor let den er at starte på, med begrundelse.
 - For hver idé: hvilke data den kræver, og om der er kunde-, pris- eller persondata, jeg skal afklare med IT først.
 - Ét værktøj, jeg kan bygge i denne uge i en chat-assistent uden adgang til vores systemer (tekst, jeg kopierer ind, eller filer, jeg uploader), som en brief på tre sætninger: hvem bruger det, hvad indsætter de og får tilbage, og hvilke faste instruktioner har det.
 
