@@ -290,7 +290,7 @@ export default function YdelserPage() {
                     <ul className="list-none p-0 m-0 space-y-1.5">
                       {m.beviser.map((b) => (
                         <li key={b.kunde + b.tekst} className="font-sans text-[13.5px] text-ink">
-                          {b.tekst} <span className="text-muted">({b.kunde})</span>
+                          {b.tekst} <span className="print-skjul text-muted">({b.kunde})</span>
                         </li>
                       ))}
                     </ul>
