@@ -10,7 +10,7 @@ import { MODENHED_NIVEAUER } from "@/lib/snapshot/beregn";
  * Kilde: vault "01 SpAIke/spaike-offering-overblik-2026-11-23.html" (afsnit 1, 1b, 4)
  * og "Pakning og value proposition - SpAIke-metoden (sep 2026).md" (§3.3-3.6).
  *
- * Tekstregler: kun priserne nedenfor, kun beviserne JUC / Audiovox / WePlan,
+ * Tekstregler: kun priserne nedenfor, kun beviserne fra de tre kunder (anonyme, ingen navne på sitet),
  * moduler uden kundebevis står som "pilot". Vækst-sporet har ingen pris (ikke besluttet).
  * Ingen PrivateGPT, ingen "10x", ingen andre tal.
  */
@@ -82,8 +82,8 @@ const moduler: {
     modul: "Henvendelses-modul",
     goer: "Sorterer mails, skriver svarkladder og fører reklamationer igennem. En medarbejder godkender svaret.",
     beviser: [
-      { kunde: "JUC", tekst: "Kundeservice i 7 landeindbakker." },
-      { kunde: "Audiovox", tekst: "Reklamation fra 8 trin til 2." },
+      { kunde: "Kursusudbyder i seks lande", tekst: "Kundeservice i 7 landeindbakker." },
+      { kunde: "Producent af høreværn", tekst: "Reklamation fra 8 trin til 2." },
     ],
   },
   {
@@ -91,7 +91,7 @@ const moduler: {
     tidsroever: "Vi taster det samme ind flere steder.",
     modul: "Sags- og dokument-modul",
     goer: "Gør en formular eller en mail til færdige sager og dokumenter i jeres egne systemer.",
-    beviser: [{ kunde: "WePlan", tekst: "Sagsoprettelse fra timer til sekunder." }],
+    beviser: [{ kunde: "Byggerådgiver", tekst: "Sagsoprettelse fra timer til sekunder." }],
   },
   {
     id: "opfoelgning",
@@ -119,7 +119,7 @@ const moduler: {
     tidsroever: "Kun én person kan svare kunderne.",
     modul: "Kunde-dialog-modul",
     goer: "En chatbot eller en stemmeagent, der svarer kunderne døgnet rundt ud fra jeres egen viden.",
-    beviser: [{ kunde: "JUC", tekst: "Chatbot, der svarer døgnet rundt." }],
+    beviser: [{ kunde: "Kursusudbyder i seks lande", tekst: "Chatbot, der svarer døgnet rundt." }],
   },
 ];
 
@@ -267,8 +267,8 @@ export default function YdelserPage() {
               Hvilken tidsrøver vil I af med?
             </h2>
             <p className="font-sans text-[14px] md:text-[15px] text-ink-soft mt-4 max-w-2xl leading-relaxed">
-              Hvert modul fjerner én tidsrøver. Hvor et modul allerede kører hos en kunde, er kunden
-              nævnt. De øvrige er i pilot.
+              Hvert modul fjerner én tidsrøver. Hvor et modul allerede kører hos en kunde, står resultatet
+              under modulet. Kunderne er anonyme. De øvrige moduler er i pilot.
             </p>
           </div>
           <div className="max-w-editorial mx-auto w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-rule">
@@ -290,7 +290,7 @@ export default function YdelserPage() {
                     <ul className="list-none p-0 m-0 space-y-1.5">
                       {m.beviser.map((b) => (
                         <li key={b.kunde + b.tekst} className="font-sans text-[13.5px] text-ink">
-                          <span className="font-semibold">{b.kunde}:</span> {b.tekst}
+                          {b.tekst} <span className="text-muted">({b.kunde})</span>
                         </li>
                       ))}
                     </ul>
