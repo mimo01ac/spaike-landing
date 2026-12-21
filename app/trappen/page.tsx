@@ -179,13 +179,13 @@ export default function TrappenPage() {
           <h2 className={h2}>Eksempler fra det, jeg har bygget</h2>
           <ul className="list-none m-0 p-0 mt-6 border-t-2 border-ink">
             <li className="py-4 border-b border-ink/15 font-sans text-[16px] leading-[1.65] text-ink-soft">
-              <span className="font-semibold text-ink">Kundeservice på tværs af syv indbakker.</span> Hos JUC
-              læser en agent henvendelser i syv landeindbakker og forbereder svar, og en chatbot på hjemmesiden
+              <span className="font-semibold text-ink">Kundeservice på tværs af syv indbakker.</span> Hos en udbyder af
+              juridisk efteruddannelse i seks lande læser en agent henvendelser i syv landeindbakker og forbereder svar, og en chatbot på hjemmesiden
               svarer på de gentagne spørgsmål døgnet rundt.
             </li>
             <li className="py-4 border-b border-ink/15 font-sans text-[16px] leading-[1.65] text-ink-soft">
-              <span className="font-semibold text-ink">Reklamation på to trin i stedet for otte.</span> Hos
-              Audiovox er en manuel arbejdsgang blevet til scan og bekræft.
+              <span className="font-semibold text-ink">Reklamation på to trin i stedet for otte.</span> Hos en
+              dansk producent af høreværn er en manuel arbejdsgang blevet til scan og bekræft.
             </li>
             <li className="py-4 border-b border-ink/15 font-sans text-[16px] leading-[1.65] text-ink-soft">
               <span className="font-semibold text-ink">Prioriteret ringeliste og mødeforberedelse.</span> For

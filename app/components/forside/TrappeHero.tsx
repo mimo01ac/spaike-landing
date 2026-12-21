@@ -26,9 +26,9 @@ export default function TrappeHero() {
             Få de opgaver, der tager mest af jeres tid, til at køre af sig selv.
           </h1>
           <p className="pointer-events-auto font-sans text-[17px] md:text-[19px] leading-[1.5] text-ink-soft mt-6 max-w-[35rem]">
-            For ejerledede virksomheder med 10-250 ansatte, der ikke har en udviklingsafdeling. Jeg bygger en
-            AI-løsning, der klarer opgaven i jeres egne systemer. Fast pris, og en medarbejder godkender, før noget
-            går ud.
+            Til virksomheder, der vil lade AI tage sig af opgaver, men ikke har en udviklingsafdeling. Jeg finder den
+            opgave, der koster jer mest tid, og bygger løsningen i jeres egne systemer. Fast pris, og en medarbejder
+            godkender, før noget går ud.
           </p>
           <div className="pointer-events-auto flex flex-wrap items-center gap-x-7 gap-y-4 mt-8">
             <a

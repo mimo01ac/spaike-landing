@@ -150,4 +150,5 @@ Rettet: møde 30 min overalt (Calendly er 30 min), mobilmenu, feltnavne i kontak
 - Uddybede cases (før/efter, systemer, målegrundlag, godkendt skærmbillede) · kræver materiale og kundernes ok · M/L
 - Knapteksten "Find jeres trin" vs. "Få overblik over jeres tidsrøvere" · ikke besluttet · S
 - Michaels databeskrivelser (DPA, privatliv, ydelser) skal afstemmes med de faktiske leverancer · M
+- 22/12: kundenavne fjernet fra alle offentlige sider efter Michaels besked (kun anonyme beskrivelser: udbyder af juridisk efteruddannelse i seks lande, dansk producent af høreværn, rådgiver i byggeriet; korte former på /ydelser af hensyn til PDF'en). Virksomhedsstørrelsen (10-250 ansatte, ejerledede) står ikke længere i synlig tekst eller metadata; målgruppen beskrives som en situation (ingen udviklingsafdeling). Bemærk: live-sitet viser stadig JUC, Audiovox og WePlan med navn, og WePlan var i maj besluttet ikke at være offentlig case · S
 

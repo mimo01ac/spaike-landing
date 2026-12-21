@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.spaike.dk"),
   title: "SpAIke | Få de opgaver, der tager mest tid, til at køre af sig selv",
   description:
-    "For ejerledede virksomheder med 10-250 ansatte. Jeg finder den opgave, der koster jer mest tid, og bygger en AI-løsning, der klarer den i jeres egne systemer. Fast pris, og en medarbejder godkender.",
+    "Jeg finder den opgave, der koster jer mest tid, og bygger en AI-løsning til den i jeres egne systemer. Fast pris, og en medarbejder godkender, før noget går ud.",
   alternates: {
     canonical: "./",
   },
@@ -75,7 +75,7 @@ const ORGANIZATION_JSONLD = {
     addressCountry: "DK",
   },
   description:
-    "SpAIke bygger AI-løsninger til ejerledede danske virksomheder med 10-250 ansatte: én opgave ad gangen, til fast pris, i virksomhedens egne systemer.",
+    "SpAIke bygger AI-løsninger til danske virksomheder uden egen udviklingsafdeling: én opgave ad gangen, til fast pris, i virksomhedens egne systemer.",
 };
 
 export default function RootLayout({

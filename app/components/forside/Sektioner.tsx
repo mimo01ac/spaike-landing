@@ -101,19 +101,19 @@ export function VejenOp() {
 
 const bevis = [
   {
-    kunde: "JUC",
+    kunde: "Udbyder af juridisk efteruddannelse i seks lande",
     modul: "/ydelser#henvendelser",
     overskrift: "Kundeservice i 7 landeindbakker",
     tekst: "Henvendelserne bliver sorteret, og svarene ligger klar som kladder. En medarbejder godkender svaret.",
   },
   {
-    kunde: "Audiovox",
+    kunde: "Dansk producent af høreværn",
     modul: "/ydelser#henvendelser",
     overskrift: "Reklamation fra 8 trin til 2",
     tekst: "En manuel arbejdsgang er blevet til scan og bekræft.",
   },
   {
-    kunde: "WePlan",
+    kunde: "Rådgiver i byggeriet",
     modul: "/ydelser#sager",
     overskrift: "Sagsoprettelse fra timer til sekunder",
     tekst: "En formular bliver til en færdig sag med dokumenter i deres egne systemer.",
@@ -126,7 +126,7 @@ export function Bevis() {
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-x-16 gap-y-4 items-end">
         <h2 className={`${h2} text-ink`}>Opgaver, der kører i dag</h2>
         <p className="font-sans text-[17px] leading-[1.6] text-ink-soft max-w-[40rem]">
-          Bygget af mig, i kundernes egne systemer. Jeg har arbejdet med salg og salgsudvikling i over 15 år, og jeg
+          Bygget af mig, i kundernes egne systemer. Kunderne er anonyme her. Jeg har arbejdet med salg og salgsudvikling i over 15 år, og jeg
           bygger selv det, jeg anbefaler.{" "}
           <a href="#om-mig" className={`text-ink ${link}`}>
             Om mig
@@ -137,11 +137,11 @@ export function Bevis() {
         {bevis.map((b, i) => (
           <li
             key={b.kunde}
-            className={`grid grid-cols-1 md:grid-cols-[minmax(0,10rem)_minmax(0,1.5fr)_minmax(0,1fr)] gap-x-10 gap-y-2 py-7 md:py-9 border-t border-ink/20 ${
+            className={`grid grid-cols-1 md:grid-cols-[minmax(0,13rem)_minmax(0,1.5fr)_minmax(0,1fr)] gap-x-10 gap-y-2 py-7 md:py-9 border-t border-ink/20 ${
               i === bevis.length - 1 ? "border-b" : ""
             } items-baseline`}
           >
-            <p className="font-sans text-[16px] font-semibold text-ink">{b.kunde}</p>
+            <p className="font-sans text-[15px] font-semibold leading-[1.4] text-ink">{b.kunde}</p>
             <p className="font-display font-semibold text-ink text-[1.75rem] md:text-[2.5rem] leading-[1.08] tracking-[-0.02em]">
               {b.overskrift}
             </p>
