@@ -20,9 +20,9 @@ export default function TrappeHero() {
 
   return (
     <section id="top">
-      <div className="relative lg:min-h-[max(46rem,calc(100svh-4.5rem))] overflow-hidden">
+      <div className="relative lg:min-h-[max(49rem,calc(100svh-4.5rem))] overflow-hidden">
         <div className="relative z-10 px-6 md:px-14 pt-12 md:pt-16 lg:pt-[4.5rem] pb-12 lg:pb-0 pointer-events-none">
-          <h1 className="pointer-events-auto font-display font-semibold tracking-[-0.025em] text-ink text-[2.6rem] leading-[1.02] md:text-[3.6rem] lg:text-[clamp(3.4rem,4.7vw,4.6rem)] lg:leading-[1] lg:max-w-[60%]">
+          <h1 className="pointer-events-auto font-display font-semibold tracking-[-0.025em] text-ink text-[2.6rem] leading-[1.02] md:text-[3.6rem] lg:text-[clamp(3.4rem,4.7vw,4.6rem)] lg:leading-[1] lg:max-w-[min(60%,60rem)]">
             Få de opgaver, der tager mest af jeres tid, til at køre af sig selv.
           </h1>
           <p className="pointer-events-auto font-sans text-[17px] md:text-[19px] leading-[1.5] text-ink-soft mt-6 max-w-[35rem]">
