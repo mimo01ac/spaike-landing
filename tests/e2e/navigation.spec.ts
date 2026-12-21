@@ -55,7 +55,7 @@ test.describe("forsiden", () => {
     await page.goto("/");
     await expect(page.locator("header nav")).toBeHidden();
     await expect(page.getByRole("banner").getByRole("link", { name: /Find jeres trin/ })).toBeVisible();
-    for (const id of ["top", "trappen", "derfor", "metode", "bevis", "byg-selv", "om-mig", "kontakt"]) {
+    for (const id of ["top", "derfor", "metode", "bevis", "byg-selv", "om-mig", "kontakt"]) {
       await expect(page.locator(`[id="${id}"]`)).toBeAttached();
     }
   });
@@ -67,6 +67,15 @@ test.describe("forsiden", () => {
     const moede = page.locator('#top a[href*="calendly.com"]').first();
     await expect(moede).toHaveAttribute("target", "_blank");
     await expect(moede).toHaveAttribute("rel", /noopener/);
+  });
+
+  test("trappen: man kan vælge et trin og se opgaven på det trin", async ({ page }) => {
+    await page.goto("/");
+    const trin1 = page.locator("#top").getByRole("button", { name: /Vi spørger den/ });
+    await expect(trin1).toHaveAttribute("aria-pressed", "false");
+    await trin1.click();
+    await expect(trin1).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#top")).toContainText("Næste uge forklarer man det hele igen");
   });
 
   test("header: Find jeres trin fører til testen", async ({ page }) => {

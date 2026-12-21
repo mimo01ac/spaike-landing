@@ -252,7 +252,7 @@ export default function SnapshotFlow() {
             <a
               href="/trappen"
               data-track-event="trappen_tjek_click"
-              className="text-ink underline decoration-amber decoration-2 underline-offset-4 hover:bg-cream-deep"
+              className="text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
             >
               Læs om de fire trin
             </a>

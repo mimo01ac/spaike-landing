@@ -58,10 +58,10 @@ const ld = {
   })),
 };
 
-const h2 = "font-serif text-[1.75rem] md:text-[2rem] font-semibold leading-[1.18] tracking-tight text-ink mt-16 pt-10 border-t border-rule";
+const h2 = "font-display text-[1.9rem] md:text-[2.4rem] font-semibold leading-[1.08] tracking-[-0.02em] text-ink mt-20";
 const broed = "font-sans text-[16.5px] leading-[1.7] text-ink-soft mt-5";
-const tekstlink = "text-ink underline decoration-amber decoration-2 underline-offset-4 hover:bg-cream-deep";
-const kilde = "text-ink-soft underline decoration-rule underline-offset-4 hover:decoration-amber";
+const tekstlink = "text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink";
+const kilde = "text-ink-soft underline decoration-ink/40 underline-offset-4 hover:decoration-ink";
 
 export default function TrappenPage() {
   return (
@@ -70,7 +70,7 @@ export default function TrappenPage() {
       <Header />
       <main className="px-6 md:px-14 pt-12 md:pt-16 pb-20">
         <article className="max-w-[44rem] mx-auto w-full">
-          <h1 className="font-serif text-[2.25rem] md:text-[3.25rem] font-semibold leading-[1.08] tracking-tight text-ink">
+          <h1 className="font-display text-[2.5rem] md:text-[4rem] font-semibold leading-[1.0] tracking-[-0.025em] text-ink">
             {TITEL}
           </h1>
           <p className="font-sans text-[18px] md:text-[19px] leading-[1.6] text-ink-soft mt-6">
@@ -94,11 +94,11 @@ export default function TrappenPage() {
 
           <h2 className={h2}>De fire trin, med den samme opgave</h2>
           <p className={broed}>Opgaven er opfølgningen efter et kundemøde.</p>
-          <ol className="list-none m-0 p-0 mt-6 border-t border-ink">
+          <ol className="list-none m-0 p-0 mt-6 border-t-2 border-ink">
             {TRAPPE.map((t) => (
-              <li key={t.n} className="py-6 border-b border-rule">
-                <h3 className="font-serif text-[21px] font-semibold leading-snug text-ink">
-                  Trin {t.n}: &bdquo;{t.sagt}&ldquo;
+              <li key={t.n} className="py-6 border-b border-ink/15">
+                <h3 className="font-display text-[21px] font-semibold leading-snug text-ink">
+                  Trin {t.n}: »{t.sagt}«
                 </h3>
                 <p className="font-sans text-[14.5px] text-muted mt-1">{t.etiket}</p>
                 <p className="font-sans text-[16px] leading-[1.65] text-ink-soft mt-3">{t.forklaring}</p>
@@ -121,16 +121,16 @@ export default function TrappenPage() {
             En virksomhed er sjældent på ét trin. Tilbuddene kan være på trin 1, mens indbakken er på trin 3.
             Derfor er der som regel en vej videre, og der er tre af dem:
           </p>
-          <ul className="list-none m-0 p-0 mt-5 border-t border-ink">
-            <li className="py-4 border-b border-rule font-sans text-[16px] leading-[1.65] text-ink-soft">
+          <ul className="list-none m-0 p-0 mt-5 border-t-2 border-ink">
+            <li className="py-4 border-b border-ink/15 font-sans text-[16px] leading-[1.65] text-ink-soft">
               <span className="font-semibold text-ink">Samme opgave, ét trin op.</span> Fra et udkast, man selv
               beder om, til en opfølgning, der ligger klar.
             </li>
-            <li className="py-4 border-b border-rule font-sans text-[16px] leading-[1.65] text-ink-soft">
+            <li className="py-4 border-b border-ink/15 font-sans text-[16px] leading-[1.65] text-ink-soft">
               <span className="font-semibold text-ink">Den næste opgave.</span> Når én opgave kører, er der
               som regel en anden, der stadig bliver gjort i hånden.
             </li>
-            <li className="py-4 border-b border-rule font-sans text-[16px] leading-[1.65] text-ink-soft">
+            <li className="py-4 border-b border-ink/15 font-sans text-[16px] leading-[1.65] text-ink-soft">
               <span className="font-semibold text-ink">Kvaliteten.</span> {KVALITET.tekst}
             </li>
           </ul>
@@ -153,22 +153,22 @@ export default function TrappenPage() {
           </p>
 
           <h2 className={h2}>Eksempler fra det, jeg har bygget</h2>
-          <ul className="list-none m-0 p-0 mt-6 border-t border-ink">
-            <li className="py-4 border-b border-rule font-sans text-[16px] leading-[1.65] text-ink-soft">
+          <ul className="list-none m-0 p-0 mt-6 border-t-2 border-ink">
+            <li className="py-4 border-b border-ink/15 font-sans text-[16px] leading-[1.65] text-ink-soft">
               <span className="font-semibold text-ink">Kundeservice på tværs af syv indbakker.</span> Hos JUC
               læser en agent henvendelser i syv landeindbakker og forbereder svar, og en chatbot på hjemmesiden
               svarer på de gentagne spørgsmål døgnet rundt.
             </li>
-            <li className="py-4 border-b border-rule font-sans text-[16px] leading-[1.65] text-ink-soft">
+            <li className="py-4 border-b border-ink/15 font-sans text-[16px] leading-[1.65] text-ink-soft">
               <span className="font-semibold text-ink">Reklamation på to trin i stedet for otte.</span> Hos
               Audiovox er en manuel arbejdsgang blevet til scan og bekræft.
             </li>
-            <li className="py-4 border-b border-rule font-sans text-[16px] leading-[1.65] text-ink-soft">
+            <li className="py-4 border-b border-ink/15 font-sans text-[16px] leading-[1.65] text-ink-soft">
               <span className="font-semibold text-ink">Prioriteret ringeliste og mødeforberedelse.</span> For
               en B2B-virksomhed med omkring 3.000 kolde leads laver en agent hver dag en prioriteret ringeliste
               og en forberedelse før møderne. Effekten er ikke målt endnu.
             </li>
-            <li className="py-4 border-b border-rule font-sans text-[16px] leading-[1.65] text-ink-soft">
+            <li className="py-4 border-b border-ink/15 font-sans text-[16px] leading-[1.65] text-ink-soft">
               <span className="font-semibold text-ink">Mit eget salg.</span> Før hvert møde ligger der en
               forberedelse klar, og efter mødet ligger opfølgningen klar, uden at jeg har bedt om det. Mit
               arbejde er gået fra at lave det til at godkende det.
@@ -202,17 +202,17 @@ export default function TrappenPage() {
           </ol>
 
           <h2 className={h2}>Spørgsmål og svar</h2>
-          <dl className="mt-6 border-t border-ink">
+          <dl className="mt-6 border-t-2 border-ink">
             {faq.map((f) => (
-              <div key={f.sp} className="py-4 border-b border-rule">
-                <dt className="font-serif text-[18px] font-semibold text-ink">{f.sp}</dt>
+              <div key={f.sp} className="py-4 border-b border-ink/15">
+                <dt className="font-display text-[18px] font-semibold text-ink">{f.sp}</dt>
                 <dd className="m-0 mt-1.5 font-sans text-[16px] leading-[1.65] text-ink-soft">{f.svar}</dd>
               </div>
             ))}
           </dl>
 
-          <div className="mt-14 pt-10 border-t border-ink">
-            <p className="font-serif text-[1.6rem] md:text-[1.9rem] font-semibold leading-[1.2] text-ink">
+          <div className="mt-14 pt-10 border-t-2 border-ink">
+            <p className="font-display text-[1.6rem] md:text-[1.9rem] font-semibold leading-[1.2] text-ink">
               Find jeres eget trin
             </p>
             <p className={broed}>
@@ -223,7 +223,7 @@ export default function TrappenPage() {
               <a
                 href="/tjek"
                 data-track-event="snapshot_trappen_click"
-                className="bg-ink text-cream px-6 py-4 font-sans text-[16px] font-medium rounded-sm hover:bg-ink/85 transition-colors"
+                className="bg-ink text-white px-6 py-4 font-sans text-[17px] font-semibold hover:bg-ink-soft transition-colors"
               >
                 Find jeres trin på 2 minutter
               </a>

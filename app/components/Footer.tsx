@@ -1,39 +1,35 @@
-import { DoubleRule, SpaikeWordmark } from "./EditorialUI";
+import { SpaikeWordmark } from "./EditorialUI";
 
 export default function Footer() {
+  const link = "underline decoration-transparent underline-offset-4 hover:decoration-white transition-colors";
   return (
-    <footer className="bg-cream-deep">
-      <DoubleRule />
-      <div className="max-w-editorial mx-auto w-full px-6 md:px-14 pt-10 pb-7">
+    <footer className="bg-ink text-white">
+      <div className="px-6 md:px-14 pt-16 pb-8">
         <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1fr] gap-12">
           <div>
-            <SpaikeWordmark size="lg" />
-            <p className="font-serif text-base text-ink-soft leading-snug mt-4 max-w-sm">
+            <SpaikeWordmark size="lg" inverted />
+            <p className="font-sans text-[16px] text-white/75 leading-[1.55] mt-5 max-w-sm">
               Jeg får de opgaver, der tager mest af jeres tid, til at køre af sig selv. Fast pris, i jeres egne
               systemer.
             </p>
           </div>
           <div>
-            <p className="font-sans text-[13px] font-semibold text-ink mb-3">Sider</p>
-            <ul className="font-serif text-base space-y-2">
+            <p className="font-sans text-[14px] text-white/60 mb-3">Sider</p>
+            <ul className="list-none m-0 p-0 font-sans text-[16px] space-y-2">
               {/* Rod-relative: Footer genbruges på undersider. */}
-              <li><a href="/trappen" data-track-event="trappen_footer_click" className="hover:text-amber-dark transition-colors">Trappen</a></li>
-              <li><a href="/tjek" data-track-event="snapshot_footer_click" className="hover:text-amber-dark transition-colors">Find jeres trin</a></li>
-              <li><a href="/ydelser" data-track-event="ydelser_footer_click" className="hover:text-amber-dark transition-colors">Ydelser</a></li>
-              <li><a href="/tilskud" data-track-event="tilskud_footer_click" className="hover:text-amber-dark transition-colors">Tilskudstjek</a></li>
-              <li><a href="/ai-tjek" data-track-event="ai_synlighed_footer_click" className="hover:text-amber-dark transition-colors">AI-synlighed</a></li>
-              <li><a href="/#kontakt" className="hover:text-amber-dark transition-colors">Kontakt</a></li>
+              <li><a href="/trappen" data-track-event="trappen_footer_click" className={link}>Trappen</a></li>
+              <li><a href="/tjek" data-track-event="snapshot_footer_click" className={link}>Find jeres trin</a></li>
+              <li><a href="/ydelser" data-track-event="ydelser_footer_click" className={link}>Ydelser</a></li>
+              <li><a href="/tilskud" data-track-event="tilskud_footer_click" className={link}>Tilskudstjek</a></li>
+              <li><a href="/ai-tjek" data-track-event="ai_synlighed_footer_click" className={link}>AI-synlighed</a></li>
+              <li><a href="/#kontakt" className={link}>Kontakt</a></li>
             </ul>
           </div>
           <div>
-            <p className="font-sans text-[13px] font-semibold text-ink mb-3">Kontakt</p>
-            <ul className="font-serif text-base space-y-2">
+            <p className="font-sans text-[14px] text-white/60 mb-3">Kontakt</p>
+            <ul className="list-none m-0 p-0 font-sans text-[16px] space-y-2">
               <li>
-                <a
-                  href="mailto:michael@spaike.dk"
-                  data-track-event="email_click"
-                  className="hover:text-amber-dark transition-colors"
-                >
+                <a href="mailto:michael@spaike.dk" data-track-event="email_click" className={link}>
                   michael@spaike.dk
                 </a>
               </li>
@@ -43,7 +39,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-umami-event="linkedin_click"
-                  className="hover:text-amber-dark transition-colors"
+                  className={link}
                 >
                   LinkedIn
                 </a>
@@ -51,14 +47,13 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <div className="mt-9 pt-4 border-t border-rule flex flex-col gap-3 md:flex-row md:items-center md:justify-between font-sans text-[13px] text-muted">
+        <div className="mt-14 pt-5 border-t border-white/15 flex flex-col gap-3 md:flex-row md:items-center md:justify-between font-sans text-[14px] text-white/60">
           <span>© {new Date().getFullYear()} SpAIke ApS</span>
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
-            <a href="/privatlivspolitik" className="hover:text-amber-dark transition-colors">Privatlivspolitik</a>
-            <a href="/databehandleraftale" className="hover:text-amber-dark transition-colors">Databehandleraftale</a>
-            <a href="/slutbrugervilkaar" className="hover:text-amber-dark transition-colors">Vilkår</a>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <a href="/privatlivspolitik" className={link}>Privatlivspolitik</a>
+            <a href="/databehandleraftale" className={link}>Databehandleraftale</a>
+            <a href="/slutbrugervilkaar" className={link}>Vilkår</a>
           </div>
-          <span>spaike.dk</span>
         </div>
       </div>
     </footer>

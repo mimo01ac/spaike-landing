@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { DoubleRule } from "./EditorialUI";
 
 export default function Kontakt() {
   const [navn, setNavn] = useState("");
@@ -39,23 +38,22 @@ export default function Kontakt() {
 
   return (
     <section id="kontakt">
-      <DoubleRule />
-      <div className="max-w-editorial mx-auto w-full grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-12 px-6 md:px-14 pt-16 pb-16">
+      <div className="w-full grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-12 px-6 md:px-14 pt-20 pb-20 md:pt-24 md:pb-24">
         <div>
-          <h2 className="font-serif text-3xl md:text-[2.5rem] font-semibold leading-[1.12] tracking-tight">
+          <h2 className="font-display font-semibold tracking-[-0.02em] text-[2rem] md:text-[2.75rem] leading-[1.05]">
             Skriv, hvad I går og bøvler med.
           </h2>
-          <p className="font-serif text-base md:text-lg text-ink-soft mt-5 leading-relaxed max-w-md">
+          <p className="font-sans text-[17px] text-ink-soft mt-5 leading-[1.6] max-w-md">
             Ikke klar til et møde endnu? Helt fint. Send et par linjer om jeres
             situation, så svarer jeg personligt inden for en hverdag.
           </p>
-          <p className="font-sans text-[13px] text-muted mt-6">
+          <p className="font-sans text-[15px] text-ink-soft mt-6">
             Foretrækker du mail eller kalender direkte:{" "}
             <a
               href="mailto:michael@spaike.dk"
               data-track-event="email_click"
               data-track-location="kontakt-sektion"
-              className="text-amber-dark underline"
+              className="text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
             >
               michael@spaike.dk
             </a>{" "}
@@ -66,7 +64,7 @@ export default function Kontakt() {
               rel="noopener noreferrer"
               data-umami-event="book_moede_click"
               data-umami-event-location="kontakt-sektion"
-              className="text-amber-dark underline"
+              className="text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
             >
               book 20 minutter
             </a>
@@ -91,7 +89,7 @@ export default function Kontakt() {
                   value={navn}
                   onChange={(e) => setNavn(e.target.value)}
                   placeholder="Navn"
-                  className="bg-cream border border-rule rounded px-3.5 py-2.5 text-ink focus:border-amber-dark focus:outline-none"
+                  className="bg-white border border-ink/25 px-3.5 py-3 text-ink text-[16px] focus:border-ink focus:outline focus:outline-2 focus:outline-amber"
                 />
                 <input
                   type="email"
@@ -100,7 +98,7 @@ export default function Kontakt() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="E-mail"
-                  className="bg-cream border border-rule rounded px-3.5 py-2.5 text-ink focus:border-amber-dark focus:outline-none"
+                  className="bg-white border border-ink/25 px-3.5 py-3 text-ink text-[16px] focus:border-ink focus:outline focus:outline-2 focus:outline-amber"
                 />
               </div>
               <textarea
@@ -110,7 +108,7 @@ export default function Kontakt() {
                 value={besked}
                 onChange={(e) => setBesked(e.target.value)}
                 placeholder="Hej Michael, jeg er interesseret i at høre mere om …"
-                className="bg-cream border border-rule rounded px-3.5 py-2.5 text-ink focus:border-amber-dark focus:outline-none resize-y"
+                className="bg-white border border-ink/25 px-3.5 py-3 text-ink text-[16px] focus:border-ink focus:outline focus:outline-2 focus:outline-amber resize-y"
               />
               {/* Honeypot: skjult for mennesker, bots udfylder den */}
               <input
@@ -123,7 +121,7 @@ export default function Kontakt() {
                 className="hidden"
                 name="firma_web"
               />
-              <label className="flex items-start gap-3 text-[13px] text-ink-soft leading-relaxed">
+              <label className="flex items-start gap-3 text-[14.5px] text-ink-soft leading-relaxed">
                 <input
                   type="checkbox"
                   checked={consent}
@@ -139,9 +137,9 @@ export default function Kontakt() {
                 type="submit"
                 disabled={busy || !consent}
                 data-track-event="kontakt_besked_sendt"
-                className="self-start bg-ink text-cream px-7 py-3.5 font-sans text-[13px] font-medium tracking-wider uppercase hover:bg-ink/85 transition-colors disabled:opacity-50"
+                className="self-start bg-ink text-white px-6 py-3.5 font-sans text-[16px] font-semibold hover:bg-ink-soft transition-colors disabled:opacity-50"
               >
-                {busy ? "Sender …" : "Send besked →"}
+                {busy ? "Sender …" : "Send besked"}
               </button>
             </form>
           )}

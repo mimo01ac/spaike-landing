@@ -100,3 +100,12 @@ Format: hvad blev fravalgt · hvorfor · det rigtige · effort (S/M/L).
 - De danske tal (DST 59 %, DI 42/24/11 %) står som tekst med kontroldato 20-12-2026 i `lib/trappen.ts` og komponenterne · fart · det rigtige: tjek kilderne igen, når DST og DI opdaterer · S
 - Krediteringen af Marketingpod nederst på /trappen kunne ikke findes online · scope · det rigtige: Michael bekræfter kilden, ellers fjernes linjen · S
 
+## 2026-12-21 · Ny designretning (prototype oven på trappe-forsiden)
+- Forsiden, /trappen, header, footer og kontakt er tegnet om; /ydelser, /tilskud, /ai-tjek, /ai-innovationsdag og field notes har kun fået nye farver og skrifter via tokens og har stadig de gamle kendetegn (01-04, mono-versaler, pile, kort i gitter, kursivt farvet ord) · fart: retningen skal godkendes først · det rigtige: tegn siderne om én ad gangen efter `docs/design-retning-2026-12.md` · L
+- Token-navnene `cream`, `cream-deep` og `font-serif` er beholdt med nye værdier · fart: ét sted at skifte · det rigtige: omdøb til `grund`, `grund-dyb`, `font-display`, når retningen er godkendt · M
+- Ingen fotos: "Hvem står bag" er ren tekst, og "Opgaver, der kører i dag" har ingen skærmbilleder · mangler materiale · det rigtige: portræt + arbejdsfoto af Michael og anonymiserede skærmbilleder · S, når billederne findes
+- Delebilleder (`public/og/*`), favicon og field note-illustrationer er stadig i creme-looket · scope · det rigtige: tegn dem om i de nye farver · M
+- LinkedIn-karrusellen er i creme-looket · scope · det rigtige: ny skabelon, når retningen er godkendt · S
+- `Dateline` i `EditorialUI.tsx` og de gamle forsidekomponenter bruges ikke længere · fart · det rigtige: slet · S
+- Den globale designbrief `~/.claude/design/boardroom.md` og vaultens Brand System beskriver stadig creme + serif · beslutning: brandet er låst af Michael · det rigtige: opdatér begge, hvis retningen godkendes · S
+

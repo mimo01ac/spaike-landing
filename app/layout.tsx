@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
-import { Source_Serif_4, Inter, JetBrains_Mono } from "next/font/google";
+import { Familjen_Grotesk, Schibsted_Grotesk, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import Analytics from "./components/Analytics";
 import "./globals.css";
 
-const serif = Source_Serif_4({
+// Display: Familjen Grotesk (Familjen STHLM, OFL). Brødtekst: Schibsted Grotesk
+// (Bakken & Bæck, OFL). Begge er nordiske, har æ/ø/å og ægte kursiv.
+const display = Familjen_Grotesk({
   subsets: ["latin"],
-  variable: "--font-serif",
-  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-display",
   style: ["normal", "italic"],
   display: "swap",
 });
 
-const sans = Inter({
+const sans = Schibsted_Grotesk({
   subsets: ["latin"],
   variable: "--font-sans",
-  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -83,7 +84,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="da" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="da" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body className="font-sans bg-cream text-ink antialiased">
         <script
           type="application/ld+json"

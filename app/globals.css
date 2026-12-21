@@ -12,6 +12,38 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Typografiske detaljer: afbalancerede overskrifter, ingen enlige ord i sidste
+   linje, tal i tabeller på linje, og markering i brandets amber. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+::selection {
+  background: #d4a857;
+  color: #0f1a2e;
+}
+
+/* Trappen på forsiden: trinene rejser sig én gang, når siden åbner. */
+@keyframes trin-op {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trin-op {
+    animation: trin-op 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
 /* Print/PDF af case-briefen: vis kun .brief-print, skjul resten.
    Data-drevet print (ingen html2canvas/oklch-crash). */
 @media print {
