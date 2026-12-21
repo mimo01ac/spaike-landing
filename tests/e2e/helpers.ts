@@ -17,6 +17,7 @@ export const PUBLIC_PAGES = [
   "/brancher/landinspektorer",
   "/brancher/raadgivende-ingenioerer",
   "/tjek",
+  "/holiday-ai",
   "/ai-tjek",
   "/tilskud",
   "/privatlivspolitik",

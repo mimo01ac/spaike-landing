@@ -91,3 +91,9 @@ Format: hvad blev fravalgt · hvorfor · det rigtige · effort (S/M/L).
 - Samme konkrete eksempel pr. trin (opfølgning efter kundemøde), team-vinkel ("send til 2-3 ledere"), trappe-grafik og GEO-FAQ på /tjek-introen er ikke bygget (punkt 4-7 i teardown-noten) · scope: Michael godkendte punkt 1-3 · det rigtige: tages i næste runde, når kampagnen har kørt en uge · M
 - Gamle svar (cachet side med `modenhed`/`timeloen`) mappes i `validerSvar`; der er ingen udløbsdato på mappingen · fart · det rigtige: fjern mappingen efter 2026-12-31 · S
 
+## 2026-12-21 · /holiday-ai (LinkedIn-serien Holiday AI Upskill)
+
+- Engelsk udgave af siden fravalgt · fart; opslagene er på engelsk, siden på dansk (sprogregime 27/7) · det rigtige: en engelsk udgave eller sprogvælger, hvis serien får læsere uden for Danmark · S
+- Prompterne er kun prøvekørt i en simuleret samtale, ikke i Copilot, ChatGPT og Gemini · fart · det rigtige: kør alle otte prompts én gang i hvert værktøj og ret ordlyden · S
+- Alle fem trin vises fra dag 1 i stedet for at blive åbnet i takt med opslagene · undgår fem deploys hen over julen · det rigtige, hvis serien gentages: datostyret visning pr. trin · S
+
