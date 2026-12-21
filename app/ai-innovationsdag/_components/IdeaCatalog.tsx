@@ -5,6 +5,9 @@ import { IDEAS, IDEA_CATEGORIES, type IdeaCategory } from "../_data/ideas";
 
 type Filter = "Alle" | IdeaCategory;
 
+const chip =
+  "px-3.5 py-2 font-sans text-[15.5px] border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+
 export default function IdeaCatalog() {
   const [filter, setFilter] = useState<Filter>("Alle");
   const chips: Filter[] = ["Alle", ...IDEA_CATEGORIES];
@@ -12,8 +15,8 @@ export default function IdeaCatalog() {
 
   return (
     <div>
-      {/* Kategori-selector */}
-      <div className="flex flex-wrap gap-2 mb-8">
+      {/* Kategori-vælger: et rigtigt filter, derfor knapper. */}
+      <div className="flex flex-wrap gap-2">
         {chips.map((c) => {
           const active = c === filter;
           return (
@@ -21,10 +24,11 @@ export default function IdeaCatalog() {
               key={c}
               type="button"
               onClick={() => setFilter(c)}
-              className={`px-3.5 py-1.5 rounded-full font-mono text-[11px] tracking-wider uppercase border transition-colors ${
+              aria-pressed={active}
+              className={`${chip} ${
                 active
-                  ? "bg-ink text-cream border-ink"
-                  : "bg-cream text-ink-soft border-rule hover:border-amber-dark hover:text-amber-dark"
+                  ? "bg-ink text-white border-ink font-semibold"
+                  : "bg-transparent text-ink border-ink/30 hover:border-ink"
               }`}
             >
               {c}
@@ -33,32 +37,28 @@ export default function IdeaCatalog() {
         })}
       </div>
 
-      {/* Kort */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {/* Idéerne som rækker: titel, hvad det er, og hvad man får ud af det. */}
+      <ul className="list-none m-0 p-0 mt-8 md:mt-10 border-t-2 border-ink">
         {items.map((idea) => (
-          <div
+          <li
             key={idea.titel}
-            className="border border-rule rounded bg-cream p-5 flex flex-col"
+            className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.5fr)_minmax(0,1fr)] gap-x-12 gap-y-3 py-7 lg:py-8 border-b border-ink/15 items-baseline"
           >
-            <div className="flex items-center justify-between gap-3 mb-2">
-              <span className="font-mono text-[10px] tracking-widest uppercase text-amber-dark">
-                {idea.kategori}
-              </span>
-              <span className="font-mono text-[10px] tracking-wider uppercase text-muted shrink-0">
-                {idea.byggetid}
-              </span>
+            <div>
+              <h3 className="font-display font-semibold tracking-[-0.01em] text-ink text-[1.35rem] md:text-[1.5rem] leading-[1.2]">
+                {idea.titel}
+              </h3>
+              <p className="font-sans text-[14.5px] leading-[1.5] text-muted mt-1.5">
+                {idea.kategori}, {idea.byggetid}
+              </p>
             </div>
-            <h3 className="font-serif text-lg text-ink leading-snug mb-2">{idea.titel}</h3>
-            <p className="text-[14px] text-ink-soft leading-relaxed flex-1">{idea.beskrivelse}</p>
-            <p className="text-[13px] text-ink mt-3 pt-3 border-t border-rule">
-              <span className="font-mono text-[10px] tracking-wider uppercase text-muted">
-                Udbytte:{" "}
-              </span>
-              {idea.udbytte}
+            <p className="font-sans text-[16.5px] leading-[1.6] text-ink-soft max-w-[38rem]">{idea.beskrivelse}</p>
+            <p className="font-sans text-[16px] leading-[1.55] text-ink max-w-[38rem]">
+              <span className="font-semibold">Udbytte:</span> {idea.udbytte}
             </p>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

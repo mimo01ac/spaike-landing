@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { trackEvent } from "../../components/track";
+import { stil } from "@/app/components/stil";
 import type { CaseBriefData, ChatMsg } from "../_types";
 
 interface Props {
@@ -69,7 +70,7 @@ export default function EndStep({ token, brief, transcript, website, onDone }: P
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Navn"
-          className="bg-cream border border-rule rounded px-3.5 py-2.5 text-ink focus:border-amber-dark focus:outline-none"
+          className={stil.felt}
         />
         <input
           type="email"
@@ -78,7 +79,7 @@ export default function EndStep({ token, brief, transcript, website, onDone }: P
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="E-mail"
-          className="bg-cream border border-rule rounded px-3.5 py-2.5 text-ink focus:border-amber-dark focus:outline-none"
+          className={stil.felt}
         />
       </div>
       <input
@@ -87,47 +88,46 @@ export default function EndStep({ token, brief, transcript, website, onDone }: P
         value={company}
         onChange={(e) => setCompany(e.target.value)}
         placeholder="Virksomhed (valgfrit)"
-        className="w-full bg-cream border border-rule rounded px-3.5 py-2.5 text-ink focus:border-amber-dark focus:outline-none"
+        className={stil.felt}
       />
 
-      <label className="flex items-start gap-3 text-[14px] text-ink leading-relaxed">
+      <label className="flex items-start gap-3 font-sans text-[16px] text-ink leading-[1.55] pt-2">
         <input
           type="checkbox"
           checked={wantHelp}
           onChange={(e) => setWantHelp(e.target.checked)}
-          className="mt-1 accent-amber-dark"
+          className="mt-1 h-4 w-4 shrink-0 accent-ink"
         />
         <span>
-          Jeg vil gerne høre om hjælp til at køre en innovationsdag (jeg søger 1-2
-          pilotvirksomheder).
+          Jeg vil gerne høre om hjælp til at køre en innovationsdag.
         </span>
       </label>
 
-      <label className="flex items-start gap-3 text-[13px] text-ink-soft leading-relaxed">
+      <label className="flex items-start gap-3 font-sans text-[14.5px] text-ink-soft leading-[1.55]">
         <input
           type="checkbox"
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
-          className="mt-1 accent-amber-dark"
+          className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
         />
         <span>
-          Jeg accepterer, at SpAIke gemmer mine oplysninger, samtalen og case-briefen for at sende
-          mig materialet og hjælpe mig videre. Se{" "}
-          <a href="#privatliv" className="text-amber-dark underline">
+          {/* Egen span om første sætning, så et klik på teksten aldrig rammer linket. */}
+          <span>
+            Jeg accepterer, at SpAIke gemmer mine oplysninger, samtalen og case-briefen for at sende
+            mig materialet og hjælpe mig videre.
+          </span>{" "}
+          Se{" "}
+          <a href="#privatliv" className={stil.link}>
             privatlivsnoten
           </a>
           .
         </span>
       </label>
 
-      {error && <p className="text-[13px] text-red-700">{error}</p>}
+      {error && <p className="font-sans text-[15px] text-red-700">{error}</p>}
 
-      <button
-        type="submit"
-        disabled={busy}
-        className="bg-ink text-cream px-6 py-3 font-sans text-[13px] font-medium tracking-wider uppercase hover:bg-ink/85 transition-colors disabled:opacity-60"
-      >
-        {busy ? "Sender …" : "Send mig brief + guide →"}
+      <button type="submit" disabled={busy} className={stil.knapLille}>
+        {busy ? "Sender …" : "Send mig brief + guide"}
       </button>
     </form>
   );

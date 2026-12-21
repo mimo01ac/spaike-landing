@@ -12,6 +12,38 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Typografiske detaljer: afbalancerede overskrifter, ingen enlige ord i sidste
+   linje, tal i tabeller på linje, og markering i brandets amber. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+::selection {
+  background: #d4a857;
+  color: #0f1a2e;
+}
+
+/* Trappen på forsiden: trinene rejser sig én gang, når siden åbner. */
+@keyframes trin-op {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trin-op {
+    animation: trin-op 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
 /* Print/PDF af case-briefen: vis kun .brief-print, skjul resten.
    Data-drevet print (ingen html2canvas/oklch-crash). */
 @media print {
@@ -79,19 +111,17 @@ body {
     text-decoration: none;
   }
 
-  /* Layout: fuld bredde, tæt luft */
-  .katalog main .max-w-editorial {
-    max-width: none;
-    padding-left: 0;
-    padding-right: 0;
-  }
+  /* Layout: fuld bredde, tæt luft. Afsnittenes egen luft (px/py) nulstilles,
+     og hvert afsnit får sin afstand nedenfor. */
   .katalog main section {
     break-inside: avoid;
+    padding: 0;
   }
   .katalog main p,
   .katalog main li {
     font-size: 8.5pt;
     line-height: 1.4;
+    max-width: none;
   }
   .katalog main h3 {
     font-size: 11.5pt;
@@ -120,132 +150,186 @@ body {
 
   /* Hero */
   .katalog #hero {
-    padding: 10pt 0 8pt;
+    padding: 10pt 0 2pt;
   }
   .katalog #hero h1 {
     font-size: 23pt;
-    margin-top: 0;
+    margin-top: 2pt;
     max-width: none;
   }
   .katalog #hero h1 + p {
     font-size: 10pt;
     margin-top: 6pt;
-    max-width: none;
   }
 
-  /* Overskriftsblokke */
+  /* Overskriftsblokke: lille etiket, h2 og en kort tekst */
+  .katalog #trin,
+  .katalog #moduler,
+  .katalog #indbygget,
+  .katalog #modenhed {
+    padding-top: 11pt;
+  }
   .katalog .katalog-hoved {
-    padding: 8pt 0 6pt;
-  }
-  .katalog .katalog-hoved > p:first-child {
-    margin-bottom: 4pt;
-  }
-  .katalog .katalog-hoved > p:last-child {
-    margin-top: 3pt;
+    display: block;
     max-width: none;
   }
-
-  /* Fire trin: 4 kolonner */
-  .katalog #trin ol {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .katalog .katalog-hoved > div {
+    padding-top: 0;
   }
-  .katalog #trin li {
-    padding: 8pt 8pt;
-    gap: 4pt;
-    border-top: 0;
-    border-left: 1px solid #d8d3c7;
+  .katalog .katalog-hoved h2 {
+    margin-top: 1pt;
+  }
+  .katalog .katalog-hoved p + p,
+  .katalog .katalog-hoved h2 + p,
+  .katalog .katalog-hoved > div + div > p {
+    margin-top: 3pt;
+  }
+
+  /* Fire trin: rækker med navn, tekst og pris */
+  .katalog .katalog-trin {
+    margin-top: 6pt;
+    border-top-width: 1px;
+  }
+  .katalog .katalog-trin li {
+    grid-template-columns: 25mm minmax(0, 1fr) 52mm;
+    column-gap: 5mm;
+    row-gap: 0;
+    padding: 6pt 0;
     break-inside: avoid;
   }
-  .katalog #trin li:first-child {
-    border-left: 0;
-    padding-left: 0;
+  .katalog .katalog-trin li h3 {
+    font-size: 14pt;
+    line-height: 1.1;
   }
-  .katalog #trin li h3 {
-    font-size: 15pt;
-    line-height: 1;
+  .katalog .katalog-trin li p {
+    margin-top: 2pt;
   }
-  .katalog #trin li > div {
-    padding-top: 5pt;
+  .katalog .katalog-trin li > div > p:first-child {
+    font-size: 10pt;
+    line-height: 1.25;
+    margin-top: 0;
   }
-  .katalog #trin li > div p:first-child {
+  .katalog .katalog-trin .katalog-pris {
+    grid-column: auto;
+    text-align: right;
+  }
+  .katalog .katalog-trin .katalog-pris p:first-child {
     font-size: 9.5pt;
   }
-  .katalog #trin > p {
-    padding: 4pt 0 0;
+  .katalog .katalog-moms {
+    margin-top: 4pt;
     font-size: 7.5pt;
   }
 
   /* Seks moduler: 3 x 2 */
-  .katalog #moduler .grid {
+  .katalog .katalog-moduler {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10pt 14pt;
+    margin-top: 8pt;
+    padding-left: 0;
   }
-  .katalog #moduler article {
-    padding: 7pt 9pt;
-    gap: 4pt;
+  .katalog .katalog-moduler article {
     break-inside: avoid;
   }
-  .katalog #moduler article > p:first-child {
-    font-size: 10pt;
-    line-height: 1.3;
+  .katalog .katalog-moduler article h3 {
+    font-size: 10.5pt;
+    line-height: 1.25;
   }
-  .katalog #moduler article > div {
+  .katalog .katalog-moduler article p,
+  .katalog .katalog-moduler .katalog-bevis {
+    margin-top: 2pt;
+  }
+  .katalog .katalog-moduler .katalog-bevis li {
     margin-top: 0;
   }
 
-  /* Side 2 starter med vækst-sporet */
+  /* Side 2 starter med vækst-sporet. Navy på skærmen, lys på papir. */
   .katalog #vaekst {
     break-before: page;
+    background: transparent;
+    color: #0f1a2e;
   }
-  .katalog #vaekst > div {
-    padding: 0;
-  }
-  .katalog #vaekst > div > div {
-    padding: 12pt 14pt;
+  .katalog #vaekst p {
+    color: #33405a;
   }
   .katalog #vaekst h2 {
-    margin-top: 0;
+    margin-top: 1pt;
   }
-  .katalog #vaekst .grid {
+  .katalog #vaekst h2 + p {
+    font-size: 10pt;
+    line-height: 1.3;
+    margin-top: 4pt;
+    color: #0f1a2e;
+  }
+  .katalog .katalog-vaekst {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12pt;
+    gap: 14pt;
     margin-top: 8pt;
+    padding-left: 0;
   }
-  .katalog #vaekst .mb-4 {
-    margin-bottom: 6pt;
+  .katalog .katalog-vaekst p {
+    margin-top: 2pt;
   }
 
-  /* Indbygget: 3 x 2 */
-  .katalog #indbygget .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Indbygget: rækker med titel og tekst */
+  .katalog #indbygget > div {
+    display: block;
   }
-  .katalog #indbygget .grid > div {
-    padding: 7pt 9pt;
+  .katalog .katalog-indbygget {
+    margin-top: 6pt;
+    border-top-width: 1px;
+  }
+  .katalog .katalog-indbygget li {
+    grid-template-columns: 48mm minmax(0, 1fr);
+    column-gap: 5mm;
+    padding: 4pt 0;
     break-inside: avoid;
   }
+  .katalog .katalog-indbygget li h3 {
+    font-size: 9.5pt;
+    line-height: 1.4;
+  }
 
-  /* Trappen: 5 kolonner (trin 0-4) */
-  .katalog #modenhed ol {
+  /* Trappen: 5 kolonner (trin 0-4) med lave trin over teksten */
+  .katalog .katalog-trappe {
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    padding: 0 0 6pt;
-    gap: 9pt;
+    margin-top: 8pt;
+    border-top: 0;
   }
-  .katalog #modenhed li {
+  .katalog .katalog-trappe li {
+    padding: 0;
+    border-bottom: 0;
     break-inside: avoid;
+  }
+  .katalog .katalog-trappe .katalog-trappe-trin {
+    display: flex;
+    height: 12mm;
+  }
+  .katalog .katalog-trappe li > div + div {
+    display: block;
+    padding: 4pt 8pt 0 0;
+  }
+  .katalog .katalog-trappe li p {
+    margin-top: 1pt;
+  }
+  .katalog .katalog-trappe li p + p {
+    font-size: 10pt;
+  }
+  .katalog .katalog-trappe li p + p + p {
+    font-size: 8.5pt;
   }
 
   /* Næste skridt + kontaktlinje */
-  .katalog #naeste > div {
-    padding: 10pt 0 0;
-  }
-  .katalog #naeste > div > div {
+  .katalog #naeste {
+    margin-top: 12pt;
     padding: 14pt 16pt;
+  }
+  .katalog #naeste > div {
+    display: block;
   }
   .katalog #naeste h2 {
     font-size: 15pt;
     margin-bottom: 5pt;
-  }
-  .katalog #naeste p.mb-7 {
-    margin-bottom: 0;
   }
   .katalog .katalog-kontakt {
     margin-top: 10pt;
@@ -254,7 +338,7 @@ body {
     font-family: var(--font-sans), sans-serif;
     font-size: 9.5pt;
     font-weight: 600;
-    color: #f3eee2;
+    color: #ffffff;
   }
 }
 

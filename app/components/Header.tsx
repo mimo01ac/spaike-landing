@@ -1,4 +1,5 @@
 import Logo from "./Logo";
+import MobilMenu from "./MobilMenu";
 import { BOOKING_URL } from "@/lib/trappen";
 
 /*
@@ -7,15 +8,15 @@ import { BOOKING_URL } from "@/lib/trappen";
  * tekstlink ved siden af.
  */
 export default function Header() {
-  const link = "hover:text-amber-dark transition-colors";
+  const link = "underline decoration-transparent underline-offset-[6px] hover:decoration-ink transition-colors";
   return (
-    <header className="sticky top-0 z-50 bg-cream border-b border-rule">
-      <div className="max-w-editorial mx-auto px-6 md:px-14 py-4 flex items-center justify-between gap-6">
+    <header className="sticky top-0 z-50 bg-cream">
+      <div className="px-6 md:px-14 h-[4.5rem] flex items-center justify-between gap-6">
         {/* Rod-relative links: Header genbruges på undersider, hvor rene #ankre ville være døde. */}
         <a href="/" aria-label="SpAIke" className="flex items-baseline">
           <Logo size="md" />
         </a>
-        <nav className="hidden lg:flex items-center gap-8 font-sans text-[14px] text-ink">
+        <nav className="hidden lg:flex items-center gap-9 font-sans text-[16px] text-ink">
           <a href="/trappen" data-track-event="trappen_menu_click" className={link}>
             Trappen
           </a>
@@ -32,23 +33,24 @@ export default function Header() {
             Kontakt
           </a>
         </nav>
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-4 sm:gap-6">
+          <MobilMenu />
           <a
             href={BOOKING_URL}
             target="_blank"
             rel="noopener noreferrer"
             data-umami-event="book_moede_click"
             data-umami-event-location="header"
-            className="hidden sm:inline font-sans text-[14px] text-ink underline decoration-rule underline-offset-4 hover:decoration-amber"
+            className={`hidden sm:inline font-sans text-[16px] text-ink ${link}`}
           >
             Book møde
           </a>
           <a
             href="/tjek"
             data-track-event="snapshot_menu_click"
-            className="bg-ink text-cream px-4 py-2.5 font-sans text-[14px] font-medium rounded-sm hover:bg-ink/85 transition-colors"
+            className="bg-ink text-white px-4 py-2.5 font-sans text-[15px] font-semibold hover:bg-ink-soft active:scale-[0.97] transition-[background-color,transform] duration-150"
           >
-            Find jeres trin
+            Find jeres tidsrøvere
           </a>
         </div>
       </div>

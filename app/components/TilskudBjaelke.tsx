@@ -1,4 +1,5 @@
 import { formaterDato, naesteRaadgivningspulje, puljeStatus } from "@/lib/tilskud/puljer";
+import { stil } from "./stil";
 
 /**
  * Smal bjælke øverst på forsiden, der peger på /tilskud, mens en
@@ -16,11 +17,15 @@ export default function TilskudBjaelke() {
     <a
       href="/tilskud"
       data-track-event="tilskud_bjaelke_click"
-      className="block bg-ink text-cream hover:bg-ink/90 transition-colors"
+      className="group block bg-ink text-white focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-amber"
     >
-      <div className="max-w-editorial mx-auto px-6 md:px-14 py-2.5 font-sans text-[13px] flex flex-wrap items-center justify-center gap-x-2 text-center">
-        <span>{tekst}</span>
-        <span className="text-amber underline underline-offset-2">Tjek gratis, om I kan søge →</span>
+      <div
+        className={`${stil.kant} pt-2.5 pb-3 font-sans text-[15px] leading-[1.45] flex flex-wrap items-baseline gap-x-3 gap-y-0.5`}
+      >
+        <span className="text-white/80">{tekst}</span>
+        <span className="underline decoration-amber decoration-2 underline-offset-4 group-hover:decoration-white">
+          Tjek gratis, om I kan søge
+        </span>
       </div>
     </a>
   );

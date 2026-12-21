@@ -1,125 +1,63 @@
-import Trappe from "./Trappe";
-import { TRAPPE_TRIN, BOOKING_URL, KILDER } from "@/lib/trappen";
+import { BOOKING_URL, KILDER } from "@/lib/trappen";
 import { METODE_TRIN } from "@/lib/ydelser";
 
 /*
- * Forsidens afsnit i den rækkefølge, historien fortælles: hvad jeg laver og
- * for hvem (toppen), skiftet og trappen, derfor går det i stå, vejen ét trin
- * op, bevis, kom selv i gang, hvem står bag. Ét afsnit = én komponent.
+ * Forsidens afsnit efter første skærm (TrappeHero), i den rækkefølge historien
+ * fortælles: derfor går det i stå, vejen ét trin op, opgaver der kører i dag,
+ * kom selv i gang, hvem står bag. Afsnittene har bevidst forskellig opbygning
+ * og grund (mineral, hvid, navy), så siden ikke får samme rytme hele vejen ned.
  */
 
-const ydre = "max-w-editorial mx-auto w-full px-6 md:px-14";
-const toKolonner = `${ydre} grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] gap-x-16 gap-y-6 py-16 md:py-20 border-t border-rule`;
-const h2 = "font-serif text-3xl md:text-[2.5rem] font-semibold leading-[1.12] tracking-tight text-ink";
-const broed = "font-sans text-[16px] md:text-[17px] leading-[1.65] text-ink-soft max-w-[40rem]";
-const tekstlink = "text-ink underline decoration-amber decoration-2 underline-offset-4 hover:bg-cream-deep";
-
-export function Top() {
-  return (
-    <section id="top" className={`${ydre} grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] gap-x-16 gap-y-12 pt-14 md:pt-20 pb-16 md:pb-20 items-end`}>
-      <div>
-        <h1 className="font-serif text-[2.5rem] md:text-6xl font-semibold leading-[1.05] tracking-tight text-ink">
-          Få de opgaver, der tager mest af jeres tid, til at køre af sig selv.
-        </h1>
-        <p className="font-sans text-[17px] md:text-[19px] leading-[1.6] text-ink-soft mt-6 max-w-[36rem]">
-          For ejerledede virksomheder med 10-250 ansatte, der ikke har en udviklingsafdeling. Jeg finder den
-          opgave, der koster jer mest tid, og bygger en AI-løsning, der klarer den i jeres egne systemer. Fast
-          pris, og en medarbejder godkender, før noget går ud.
-        </p>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mt-8">
-          <a
-            href="/tjek"
-            data-track-event="snapshot_forside_click"
-            data-track-placering="top"
-            className="bg-ink text-cream px-6 py-4 font-sans text-[16px] font-medium rounded-sm hover:bg-ink/85 transition-colors"
-          >
-            Find jeres trin på 2 minutter
-          </a>
-          <a
-            href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-umami-event="book_moede_click"
-            data-umami-event-location="hero"
-            className={`font-sans text-[16px] ${tekstlink}`}
-          >
-            Eller book et møde på 20 minutter
-          </a>
-        </div>
-        <p className="font-sans text-[14px] text-muted mt-4">
-          Højst 9 spørgsmål. I ser resultatet med det samme, uden at oplyse mail.
-        </p>
-      </div>
-      <div>
-        <Trappe />
-      </div>
-    </section>
-  );
-}
-
-export function SkiftetOgTrappen() {
-  return (
-    <section id="trappen" className={toKolonner}>
-      <h2 className={h2}>Fra AI, man chatter med, til AI, der løser opgaverne.</h2>
-      <div>
-        <p className={broed}>
-          De fleste virksomheder er i gang med AI. Få kan pege på, hvad det har givet. Det afhænger af, hvor
-          meget af arbejdet AI&apos;en selv klarer. Her er den samme opgave på fire trin: opfølgningen efter et
-          kundemøde.
-        </p>
-        <ol className="list-none m-0 p-0 mt-8 border-t border-ink max-w-[44rem]">
-          {TRAPPE_TRIN.map((t) => (
-            <li key={t.n} className="grid grid-cols-1 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] gap-x-8 gap-y-1 py-4 border-b border-rule">
-              <p className="font-serif text-[17px] font-semibold leading-snug text-ink">
-                {t.n}. {t.sagt}
-              </p>
-              <p className="font-sans text-[15.5px] leading-relaxed text-ink-soft">{t.eksempel}</p>
-            </li>
-          ))}
-        </ol>
-        <p className={`${broed} mt-8`}>
-          De fleste er på trin 1 eller 2. Tidsbesparelsen kommer først fra trin 3. Og trappen gælder for én
-          opgave ad gangen: der er som regel en opgave, der kan flyttes et trin op.
-        </p>
-        <p className="font-sans text-[16px] mt-5">
-          <a href="/trappen" data-track-event="trappen_forside_click" className={tekstlink}>
-            Læs mere om de fire trin
-          </a>
-        </p>
-      </div>
-    </section>
-  );
-}
+const kant = "px-6 md:px-14";
+const h2 = "font-display font-semibold tracking-[-0.02em] text-[2rem] md:text-[2.75rem] leading-[1.05]";
+const link = "underline decoration-ink/40 underline-offset-4 hover:decoration-ink";
 
 export function DerforGaarDetIStaa() {
   return (
-    <section id="derfor" className={toKolonner}>
-      <h2 className={h2}>Derfor går det i stå</h2>
-      <div>
-        <p className={broed}>
-          Licenserne er købt, og folk har været på kursus. Men arbejdet foregår på samme måde som før. Tallene
-          viser det samme billede:
-        </p>
-        <ul className="list-none m-0 p-0 mt-6 max-w-[40rem] border-t border-ink">
-          <li className="py-4 border-b border-rule font-sans text-[16px] leading-relaxed text-ink">
-            <span className="font-semibold">59 %</span> af danske virksomheder med mindst 10 ansatte bruger AI.{" "}
-            <a href={KILDER.dst.url} target="_blank" rel="noopener noreferrer" className="text-ink-soft underline decoration-rule underline-offset-4 hover:decoration-amber">
-              {KILDER.dst.navn}, 2026
+    <section id="derfor" className={`${kant} py-20 md:py-24`}>
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-x-16 gap-y-8">
+        <div>
+          <h2 className={`${h2} text-ink`}>Derfor går det i stå</h2>
+          <p className="font-sans text-[17px] leading-[1.6] text-ink-soft mt-5 max-w-[22rem]">
+            Licenserne er købt, og folk har været på kursus. Men arbejdet foregår på samme måde som før.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-8">
+          <div>
+            <p className="font-display font-semibold text-ink text-[3.5rem] md:text-[4.5rem] leading-[0.9] tracking-[-0.03em]">
+              59 %
+            </p>
+            <p className="font-sans text-[16.5px] leading-[1.55] text-ink mt-3 max-w-[19rem]">
+              af danske virksomheder med mindst 10 ansatte bruger AI. Danmark ligger øverst i EU.
+            </p>
+            <p className="font-sans text-[14.5px] text-muted mt-2">
+              <a href={KILDER.dst.url} target="_blank" rel="noopener noreferrer" className={link}>
+                {KILDER.dst.navn}, 2026
+              </a>
+            </p>
+          </div>
+          <div>
+            <p className="font-display font-semibold text-ink text-[3.5rem] md:text-[4.5rem] leading-[0.9] tracking-[-0.03em]">
+              42 %
+            </p>
+            <p className="font-sans text-[16.5px] leading-[1.55] text-ink mt-3 max-w-[19rem]">
+              af virksomhederne i DI&apos;s undersøgelse bruger kun AI ad hoc. 24 % bruger den systematisk i udvalgte
+              afdelinger.
+            </p>
+            <p className="font-sans text-[14.5px] text-muted mt-2">
+              <a href={KILDER.di.url} target="_blank" rel="noopener noreferrer" className={link}>
+                {KILDER.di.navn}, 2026
+              </a>
+            </p>
+          </div>
+          <p className="sm:col-span-2 font-sans text-[16.5px] leading-[1.6] text-ink-soft max-w-[40rem]">
+            Det, der mangler, er sjældent en bedre model. Det er, at AI&apos;en kender virksomheden, har adgang til
+            systemerne og får en fast opgave.{" "}
+            <a href="/trappen" data-track-event="trappen_forside_click" className={`text-ink ${link}`}>
+              Læs om de fire AI-trin
             </a>
-          </li>
-          <li className="py-4 border-b border-rule font-sans text-[16px] leading-relaxed text-ink">
-            Danmark ligger øverst i EU, men for <span className="font-semibold">42 %</span> af virksomhederne
-            er brugen stadig ad hoc. 24 % bruger AI systematisk i udvalgte afdelinger.{" "}
-            <a href={KILDER.di.url} target="_blank" rel="noopener noreferrer" className="text-ink-soft underline decoration-rule underline-offset-4 hover:decoration-amber">
-              {KILDER.di.navn}, 2026
-            </a>
-          </li>
-        </ul>
-        <p className={`${broed} mt-6`}>
-          Mange er altså i gang, men de fleste er blevet på de første trin. Det, der mangler, er sjældent en
-          bedre model. Det er, at AI&apos;en kender virksomheden, har adgang til systemerne og får en fast
-          opgave.
-        </p>
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -127,26 +65,35 @@ export function DerforGaarDetIStaa() {
 
 export function VejenOp() {
   return (
-    <section id="metode" className={toKolonner}>
-      <h2 className={h2}>Sådan kommer en opgave ét trin op</h2>
-      <div>
-        <p className={broed}>
-          Fire trin med fast pris. I kan stå af efter hvert af dem.
-        </p>
-        <ol className="list-none m-0 p-0 mt-8 border-t border-ink max-w-[44rem]">
-          {METODE_TRIN.map((t) => (
-            <li key={t.navn} className="grid grid-cols-[4.5rem_minmax(0,1fr)] sm:grid-cols-[5.5rem_minmax(0,1fr)_minmax(0,13rem)] gap-x-6 gap-y-1 py-4 border-b border-rule items-baseline">
-              <p className="font-serif text-[20px] font-semibold text-ink">{t.navn}</p>
-              <p className="font-sans text-[15.5px] leading-relaxed text-ink-soft">{t.trappe}</p>
-              <p className="col-start-2 sm:col-start-3 font-sans text-[15px] text-ink sm:text-right">{t.pris}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="font-sans text-[16px] mt-6">
-          <a href="/ydelser" data-track-event="ydelser_forside_click" className={tekstlink}>
-            Se ydelser, priser og de seks moduler
-          </a>
-        </p>
+    <section id="metode" className={`bg-papir ${kant} py-20 md:py-24`}>
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-x-16 gap-y-8">
+        <div>
+          <h2 className={`${h2} text-ink`}>Samarbejdet, fra første afklaring til drift</h2>
+          <p className="font-sans text-[17px] leading-[1.6] text-ink-soft mt-5 max-w-[22rem]">
+            Fire skridt med fast pris. I kan stå af efter hvert af dem.
+          </p>
+        </div>
+        <div>
+          <ol className="list-none m-0 p-0 border-t-2 border-ink">
+            {METODE_TRIN.map((t) => (
+              <li
+                key={t.navn}
+                className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[9rem_minmax(0,1fr)_auto] gap-x-8 gap-y-1 py-5 border-b border-ink/15 items-baseline"
+              >
+                <p className="font-display font-semibold text-[1.75rem] md:text-[2rem] leading-none text-ink">{t.navn}</p>
+                <p className="font-sans text-[16.5px] leading-[1.5] text-ink-soft order-3 sm:order-none col-span-2 sm:col-span-1">
+                  {t.trappe}
+                </p>
+                <p className="font-sans text-[16px] text-ink text-right">{t.pris}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="font-sans text-[16.5px] mt-7">
+            <a href="/ydelser" data-track-event="ydelser_forside_click" className={`text-ink ${link}`}>
+              Se ydelser, priser og de seks moduler
+            </a>
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -154,17 +101,22 @@ export function VejenOp() {
 
 const bevis = [
   {
-    kunde: "JUC",
+    kunde: "Udbyder af juridisk efteruddannelse i seks lande",
+    modul: "/ydelser#henvendelser",
+    case: "/cases/kundeservice-syv-indbakker",
     overskrift: "Kundeservice i 7 landeindbakker",
     tekst: "Henvendelserne bliver sorteret, og svarene ligger klar som kladder. En medarbejder godkender svaret.",
   },
   {
-    kunde: "Audiovox",
-    overskrift: "Reklamation fra 8 trin til 2",
-    tekst: "En manuel arbejdsgang er blevet til scan og bekræft.",
+    kunde: "Dansk producent af høreværn",
+    modul: "/ydelser#henvendelser",
+    case: "/cases/bestilling-og-reklamation",
+    overskrift: "Bestilling fra 8 trin til 2",
+    tekst: "Reklamationer bliver oprettet som færdige sager i CRM, og bestillinger fra forhandlere går gennem 2 trin i stedet for 8.",
   },
   {
-    kunde: "WePlan",
+    kunde: "Rådgiver i byggeriet",
+    modul: "/ydelser#sager",
     overskrift: "Sagsoprettelse fra timer til sekunder",
     tekst: "En formular bliver til en færdig sag med dokumenter i deres egne systemer.",
   },
@@ -172,21 +124,44 @@ const bevis = [
 
 export function Bevis() {
   return (
-    <section id="bevis" className={toKolonner}>
-      <h2 className={h2}>Opgaver, der kører i dag</h2>
-      <div>
-        <ul className="list-none m-0 p-0 border-t border-ink max-w-[44rem]">
-          {bevis.map((b) => (
-            <li key={b.kunde} className="grid grid-cols-1 sm:grid-cols-[minmax(0,8rem)_minmax(0,1fr)] gap-x-8 gap-y-1 py-5 border-b border-rule">
-              <p className="font-sans text-[15px] font-semibold text-ink">{b.kunde}</p>
-              <div>
-                <p className="font-serif text-[19px] font-semibold leading-snug text-ink">{b.overskrift}</p>
-                <p className="font-sans text-[15.5px] leading-relaxed text-ink-soft mt-1">{b.tekst}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+    <section id="bevis" className={`${kant} pt-16 md:pt-20 pb-16 md:pb-20 scroll-mt-20`}>
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-x-16 gap-y-4 items-end">
+        <h2 className={`${h2} text-ink`}>Opgaver, der kører i dag</h2>
+        <p className="font-sans text-[17px] leading-[1.6] text-ink-soft max-w-[40rem]">
+          Bygget af mig, i kundernes egne systemer. Kunderne er anonyme her. Jeg har arbejdet med salg og salgsudvikling i over 15 år, og jeg
+          bygger selv det, jeg anbefaler.{" "}
+          <a href="#om-mig" className={`text-ink ${link}`}>
+            Om mig
+          </a>
+        </p>
       </div>
+      <ul className="list-none m-0 p-0 mt-10 md:mt-12">
+        {bevis.map((b, i) => (
+          <li
+            key={b.kunde}
+            className={`grid grid-cols-1 md:grid-cols-[minmax(0,13rem)_minmax(0,1.5fr)_minmax(0,1fr)] gap-x-10 gap-y-2 py-7 md:py-9 border-t border-ink/20 ${
+              i === bevis.length - 1 ? "border-b" : ""
+            } items-baseline`}
+          >
+            <p className="font-sans text-[15px] font-semibold leading-[1.4] text-ink">{b.kunde}</p>
+            <p className="font-display font-semibold text-ink text-[1.75rem] md:text-[2.5rem] leading-[1.08] tracking-[-0.02em]">
+              {b.overskrift}
+            </p>
+            <p className="font-sans text-[16.5px] leading-[1.55] text-ink-soft max-w-[24rem]">
+              {b.tekst}{" "}
+              {"case" in b && b.case ? (
+                <a href={b.case} data-track-event="case_forside_click" className={`text-ink ${link}`}>
+                  Læs casen
+                </a>
+              ) : (
+                <a href={b.modul} data-track-event="ydelser_forside_click" data-track-placering="bevis" className={`text-ink ${link}`}>
+                  Se modulet
+                </a>
+              )}
+            </p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -220,25 +195,28 @@ const selv = [
 
 export function KomSelvIGang() {
   return (
-    <section id="byg-selv" className={toKolonner}>
-      <h2 className={h2}>Vil I selv komme i gang?</h2>
+    <section id="byg-selv" className={`bg-papir ${kant} py-20 md:py-24`}>
       <div>
-        <p className={broed}>
-          De første trin kan I nå langt med selv. Her er det, jeg har samlet til det.
+        <h2 className="font-display font-semibold tracking-[-0.015em] text-[1.6rem] md:text-[2rem] leading-[1.1] text-ink">
+          Vil I selv komme i gang?
+        </h2>
+        <p className="font-sans text-[17px] leading-[1.6] text-ink-soft mt-3 max-w-[34rem]">
+          De første AI-trin kan I nå langt med selv. Her er det, jeg har samlet til det. Det er en god måde at
+          prøve ting af. At få en arbejdsgang til at køre stabilt i drift er det, jeg bygger.
         </p>
-        <ul className="list-none m-0 p-0 mt-6 border-t border-ink max-w-[44rem]">
+        <ul className="list-none m-0 p-0 mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-7 max-w-[56rem]">
           {selv.map((e) => (
-            <li key={e.href} className="border-b border-rule">
+            <li key={e.href}>
               <a
                 href={e.href}
                 data-track-event="byg_selv_click"
                 data-track-target={e.event}
-                className="grid grid-cols-1 sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] gap-x-8 gap-y-1 py-4 no-underline hover:bg-cream-deep transition-colors"
+                className="group block no-underline"
               >
-                <span className="font-serif text-[18px] font-semibold leading-snug text-ink underline decoration-amber decoration-2 underline-offset-4">
+                <span className="font-display font-semibold text-[1.25rem] leading-[1.2] text-ink underline decoration-ink/30 underline-offset-4 group-hover:decoration-ink">
                   {e.title}
                 </span>
-                <span className="font-sans text-[15.5px] leading-relaxed text-ink-soft">{e.body}</span>
+                <span className="block font-sans text-[16px] leading-[1.55] text-ink-soft mt-1.5">{e.body}</span>
               </a>
             </li>
           ))}
@@ -250,18 +228,32 @@ export function KomSelvIGang() {
 
 export function OmMig() {
   return (
-    <section id="om-mig" className={toKolonner}>
-      <h2 className={h2}>Hvem står bag</h2>
-      <div>
-        <p className={broed}>
-          Jeg hedder Michael Mortensen. Jeg har arbejdet med salg og salgsudvikling i over 15 år, som konsulent
-          hos McKinsey og i kommercielle roller hos Nilfisk, GetWhy og home. I dag bygger jeg selv de
-          løsninger, jeg anbefaler, så der er ingen mellemled.
-        </p>
-        <p className={`${broed} mt-5`}>
-          Tre ting holder jeg fast i. Jeg starter med opgaven, ikke med teknologien. I skal kunne drive
-          løsningen selv bagefter. Og I får det at vide, når noget ikke kan betale sig.
-        </p>
+    <section id="om-mig" className={`bg-ink text-white ${kant} py-20 md:py-28`}>
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-x-16 gap-y-8">
+        <h2 className={h2}>Hvem står bag</h2>
+        <div>
+          <p className="font-display font-medium text-[1.5rem] md:text-[2rem] leading-[1.22] tracking-[-0.01em] max-w-[24em]">
+            Jeg hedder Michael Mortensen. Jeg har arbejdet med salg og salgsudvikling i over 15 år, som konsulent hos
+            McKinsey og i kommercielle roller hos Nilfisk, GetWhy og home.
+          </p>
+          <p className="font-sans text-[17px] leading-[1.65] text-white/80 mt-7 max-w-[36rem]">
+            I dag bygger jeg selv de løsninger, jeg anbefaler, så der er ingen mellemled. Tre ting holder jeg fast i.
+            Jeg starter med opgaven, ikke med teknologien. I skal kunne drive løsningen selv bagefter. Og I får det at
+            vide, når noget ikke kan betale sig.
+          </p>
+          <p className="font-sans text-[17px] mt-8">
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-umami-event="book_moede_click"
+              data-umami-event-location="om-mig"
+              className="text-white underline decoration-amber decoration-2 underline-offset-4 hover:decoration-white"
+            >
+              Book et møde på 30 minutter
+            </a>
+          </p>
+        </div>
       </div>
     </section>
   );

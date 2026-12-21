@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { stil } from "../../../components/stil";
 
 export default function LeadForm({ scanId }: { scanId: string }) {
   const [email, setEmail] = useState("");
@@ -35,14 +36,14 @@ export default function LeadForm({ scanId }: { scanId: string }) {
 
   if (done) {
     return (
-      <p className="font-serif text-lg text-ink">
+      <p className="font-display font-medium text-[1.35rem] leading-[1.3] text-ink">
         Tak! Jeg kører panelet og sender din rapport pr. mail inden for 1-2 hverdage.
       </p>
     );
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-3 max-w-lg">
+    <form onSubmit={submit} className="flex flex-col gap-3.5 max-w-[34rem]">
       <div className="flex flex-col sm:flex-row gap-3">
         <input
           type="email"
@@ -51,30 +52,30 @@ export default function LeadForm({ scanId }: { scanId: string }) {
           onChange={(e) => setEmail(e.target.value)}
           disabled={busy}
           placeholder="din@arbejdsmail.dk"
-          className="flex-1 bg-cream border border-rule rounded px-4 py-3 text-ink focus:border-amber-dark focus:outline-none disabled:opacity-60"
+          className={`${stil.felt} sm:flex-1 sm:min-w-0 disabled:opacity-60`}
         />
         <button
           type="submit"
           disabled={busy || !consent}
           data-track-event="ai_tjek_panel_lead"
-          className="bg-amber text-ink px-6 py-3 font-sans text-[12px] font-medium tracking-wider uppercase hover:bg-amber-dark hover:text-cream transition-colors disabled:opacity-50 whitespace-nowrap"
+          className={`${stil.knapLille} whitespace-nowrap disabled:hover:bg-ink`}
         >
-          {busy ? "Sender …" : "Få det fulde panel →"}
+          {busy ? "Sender …" : "Få det fulde panel"}
         </button>
       </div>
-      <label className="flex items-start gap-2.5 text-[13px] text-ink-soft leading-relaxed">
+      <label className="flex items-start gap-3 font-sans text-[15px] leading-[1.5] text-ink-soft">
         <input
           type="checkbox"
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
-          className="mt-1 accent-amber-dark"
+          className="mt-1 h-4 w-4 shrink-0 accent-ink"
         />
         <span>
           Jeg accepterer, at SpAIke gemmer min e-mail og dette scan-resultat for at sende mig
           panel-rapporten og følge op på den.
         </span>
       </label>
-      {error && <p className="text-red-700 text-sm">{error}</p>}
+      {error && <p className="font-sans text-[15px] leading-[1.5] text-red-700">{error}</p>}
     </form>
   );
 }

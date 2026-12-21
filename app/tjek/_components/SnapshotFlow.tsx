@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Trappe from "@/app/components/forside/Trappe";
+import { stil } from "@/app/components/stil";
 import {
   BRANCHER,
   BRUG_SVAR,
@@ -39,11 +40,32 @@ function skridtListe(k: Kladde): string[] {
   return ["intro", "branche", "stoerrelse", "rolle", "processer", ...k.processer.map((p) => `timer:${p}`), "brug", ...kontrol, "resultat"];
 }
 
+/**
+ * Den største af de valgte opgaver ud fra svarene indtil nu (samme regel som
+ * i beregn: flest timer om ugen, ved lighed den først valgte). AI-spørgsmålet
+ * gælder denne opgave, så trin og anbefaling handler om samme opgave.
+ */
+function stoersteOpgave(k: Kladde): ProcesId | undefined {
+  let bedst: ProcesId | undefined;
+  let max = -1;
+  for (const p of k.processer) {
+    const mid = TIMER.find((t) => t.id === k.timer[p])?.mid ?? 0;
+    if (mid > max) {
+      max = mid;
+      bedst = p;
+    }
+  }
+  return bedst;
+}
+
 /** Fast plads til Umami (se tragt.ts). */
 function plads(skridt: string, k: Kladde): number {
   if (skridt.startsWith("timer:")) return 5 + k.processer.indexOf(skridt.slice(6) as ProcesId);
   return { branche: 1, stoerrelse: 2, rolle: 3, processer: 4, brug: 8, kontrol: 9 }[skridt] ?? 0;
 }
+
+/** Synligt tastaturfokus på valg, knapper og links i flowet. */
+const fokus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 
 function Valg({
   valgt,
@@ -64,35 +86,51 @@ function Valg({
       aria-pressed={valgt}
       disabled={disabled}
       onClick={onClick}
-      className={`w-full text-left flex items-center gap-3 px-4 py-3.5 border rounded-sm font-sans text-[15px] transition-colors ${
-        valgt ? "border-amber bg-[#fbf4e4] shadow-[inset_0_0_0_1px_#d4a857]" : "border-rule bg-white hover:border-amber"
-      } ${disabled ? "opacity-40 cursor-not-allowed" : "cursor-pointer"} text-ink`}
+      className={`${valgt ? stil.valgValgt : stil.valg} flex items-center gap-3 ${fokus} ${
+        disabled ? "opacity-40 pointer-events-none" : "cursor-pointer"
+      }`}
     >
-      <span
-        aria-hidden="true"
-        className={`flex-none w-5 h-5 border-[1.5px] flex items-center justify-center text-[12px] ${
-          multi ? "rounded-[4px]" : "rounded-full"
-        } ${valgt ? "bg-amber border-amber text-ink" : "border-rule"}`}
-      >
-        {valgt ? "✓" : ""}
-      </span>
+      {multi && (
+        <span
+          aria-hidden="true"
+          className={`flex-none w-[18px] h-[18px] border flex items-center justify-center ${
+            valgt ? "bg-amber border-amber text-ink" : "border-ink/40"
+          }`}
+        >
+          {valgt && (
+            <svg viewBox="0 0 12 12" className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M2 6.5 4.5 9 10 3.5" />
+            </svg>
+          )}
+        </span>
+      )}
       <span>{children}</span>
     </button>
   );
 }
 
+/** Trinenes højde i den lille trappe på resultatet (trin 0-4). */
+const SKALA_HOEJDE = ["h-[6%]", "h-1/4", "h-1/2", "h-3/4", "h-full"];
+
 function Skala({ niveau }: { niveau: number }) {
   return (
-    <ol className="grid grid-cols-5 gap-2 list-none p-0 m-0" aria-label="Trappen fra trin 0 til 4">
+    <ol className="grid grid-cols-5 list-none p-0 m-0" aria-label="Trappen fra trin 0 til 4">
       {MODENHED_NIVEAUER.map((m) => {
         const aktiv = m.n === niveau;
         return (
-          <li key={m.n} aria-current={aktiv ? "true" : undefined} className="flex flex-col">
-            <span className={`h-2 rounded-sm ${m.n <= niveau ? "bg-amber" : "bg-rule"}`} />
-            <span className={`font-mono text-[11px] tracking-wider mt-2 ${aktiv ? "text-ink font-semibold" : "text-muted"}`}>
+          <li key={m.n} aria-current={aktiv ? "true" : undefined} className="flex flex-col min-w-0">
+            <span className="flex items-end h-16" aria-hidden="true">
+              <span className={`w-full ${SKALA_HOEJDE[m.n]} ${aktiv ? "bg-amber" : m.n < niveau ? "bg-ink" : "bg-ink/15"}`} />
+            </span>
+            <span className={`font-sans text-[13px] mt-2 ${aktiv ? "text-ink font-semibold" : "text-muted"}`}>
               {m.n}
             </span>
-            <span className={`font-sans text-[12px] leading-tight ${aktiv ? "text-ink font-semibold" : "text-muted"}`}>
+            {/* På smalle skærme er der kun plads til navnet på det trin, man står på. */}
+            <span
+              className={`font-sans text-[13.5px] leading-tight pr-1 ${
+                aktiv ? "text-ink font-semibold whitespace-nowrap" : "text-muted hidden sm:block"
+              }`}
+            >
               {m.navn}
             </span>
           </li>
@@ -204,21 +242,25 @@ export default function SnapshotFlow() {
   }
 
   const etiket = (n: number) => (
-    <p className="font-mono text-[11px] tracking-widest uppercase text-muted mb-3">
+    <p className={`${stil.etiket} mb-3`}>
       Spørgsmål {n} af {antalSpm}
     </p>
   );
-  const h1 = "font-serif text-[26px] md:text-[32px] leading-[1.2] font-normal text-ink outline-none";
-  const knap =
-    "inline-flex items-center gap-2 px-6 py-3 bg-amber text-ink hover:bg-amber-dark font-sans font-semibold text-[15px] rounded-sm transition-colors disabled:bg-cream-deep disabled:text-muted disabled:cursor-not-allowed";
+  const h1 =
+    "font-display font-semibold tracking-[-0.02em] text-ink text-[1.75rem] md:text-[2.25rem] leading-[1.12] outline-none";
+  const h2 = "font-display font-semibold tracking-[-0.01em] text-ink text-[1.35rem] md:text-[1.5rem] leading-[1.2]";
+  const hjaelp = "font-sans text-[15px] leading-[1.5] text-muted mt-2.5";
+  const knap = `${stil.knapLille} ${fokus} disabled:cursor-not-allowed`;
+  const tabelRaekke = "grid grid-cols-[2fr_3fr] gap-x-3 sm:table-row";
+  const tekstknap = `font-sans text-[16px] cursor-pointer ${stil.link} ${fokus}`;
   const navRaekke = (ok: boolean, visVidere = true) => (
-    <div className="flex justify-between items-center mt-7">
-      <button type="button" onClick={tilbage} className="font-sans text-[14px] text-muted hover:text-ink">
-        ← Tilbage
+    <div className="flex justify-between items-center mt-8">
+      <button type="button" onClick={tilbage} className={tekstknap}>
+        Tilbage
       </button>
       {visVidere ? (
         <button type="button" onClick={videre} disabled={!ok} className={knap}>
-          Videre →
+          Videre
         </button>
       ) : (
         <span />
@@ -231,28 +273,30 @@ export default function SnapshotFlow() {
   if (skridt === "intro") {
     indhold = (
       <>
-        <p className="font-mono text-[11px] tracking-widest uppercase text-muted mb-3">SpAIke Snapshot · gratis</p>
-        <h1 className={h1}>Hvilket trin er I nået til med AI, og hvad koster jeres største tidsrøver?</h1>
-        <p className="font-sans text-[15.5px] text-ink-soft mt-4 leading-relaxed">
+        <p className={`${stil.etiket} mb-3`}>SpAIke Snapshot, gratis</p>
+        <h1 className="font-display font-semibold tracking-[-0.025em] text-ink text-[2.25rem] md:text-[3.25rem] leading-[1.04]">
+          Hvad koster jeres største tidsrøver, og hvor langt er I med AI?
+        </h1>
+        <p className={`${stil.lead} mt-6`}>
           Højst 9 korte spørgsmål, ca. 2 minutter. Du ser med det samme jeres største tidsrøver i timer om måneden
           og kroner om året, hvilket trin I står på med AI, hvad der mangler til det næste, og hvilket modul der passer. Du behøver ikke
           oplyse din mail for at se resultatet.
         </p>
-        <div className="mt-7">
+        <div className="mt-8">
           <button type="button" onClick={videre} className={knap}>
-            Start →
+            Start
           </button>
         </div>
-        <div className="mt-12 pt-8 border-t border-rule">
-          <p className="font-sans text-[15px] text-ink-soft mb-4">
+        <div className="mt-14 md:mt-16">
+          <p className={`${stil.broed} mb-4`}>
             De fire trin, testen placerer jer på:
           </p>
           <Trappe lille />
-          <p className="font-sans text-[15px] mt-5">
+          <p className="font-sans text-[16px] mt-5">
             <a
               href="/trappen"
               data-track-event="trappen_tjek_click"
-              className="text-ink underline decoration-amber decoration-2 underline-offset-4 hover:bg-cream-deep"
+              className={stil.link}
             >
               Læs om de fire trin
             </a>
@@ -283,7 +327,7 @@ export default function SnapshotFlow() {
             placeholder="Skriv jeres branche, fx restaurant eller landbrug"
             value={k.brancheAndet ?? ""}
             onChange={(e) => setK({ ...k, brancheAndet: e.target.value })}
-            className="mt-3 w-full px-4 py-3 border border-rule rounded-sm bg-white font-sans text-[15px] focus:outline-none focus:border-amber"
+            className={`mt-3 ${stil.felt}`}
           />
         )}
         {navRaekke(!!k.branche && (k.branche !== "Andet" || !!k.brancheAndet?.trim()), !!k.branche)}
@@ -335,7 +379,7 @@ export default function SnapshotFlow() {
       <>
         {etiket(idx)}
         <h1 ref={overskrift} tabIndex={-1} className={h1}>Hvilke opgaver fylder mest manuelt hos jer?</h1>
-        <p className="font-sans text-[13px] text-muted mt-2">Vælg op til tre.</p>
+        <p className={hjaelp}>Vælg op til tre.</p>
         <div className="flex flex-col gap-2 mt-5">
           {PROCES_RAEKKEFOELGE.map((p) => (
             <Valg
@@ -355,7 +399,7 @@ export default function SnapshotFlow() {
             placeholder="Skriv opgaven, fx tilbudsberegning eller vagtplan"
             value={k.procesAndet ?? ""}
             onChange={(e) => setK({ ...k, procesAndet: e.target.value })}
-            className="mt-3 w-full px-4 py-3 border border-rule rounded-sm bg-white font-sans text-[15px] focus:outline-none focus:border-amber"
+            className={`mt-3 ${stil.felt}`}
           />
         )}
         {navRaekke(k.processer.length > 0 && (!andetValgt || !!k.procesAndet?.trim()))}
@@ -368,9 +412,9 @@ export default function SnapshotFlow() {
         {etiket(idx)}
         <h1 ref={overskrift} tabIndex={-1} className={h1}>
           Hvor mange timer om ugen bruger I tilsammen på opgaven{" "}
-          <span className="text-amber-dark">&bdquo;{procesLabel(p, k.procesAndet)}&ldquo;</span>?
+          »{procesLabel(p, k.procesAndet)}«?
         </h1>
-        <p className="font-sans text-[13px] text-muted mt-2">Alle, der laver opgaven, tilsammen. Et skøn er fint.</p>
+        <p className={hjaelp}>Alle, der laver opgaven, tilsammen. Et skøn er fint.</p>
         <div className="flex flex-col gap-2 mt-5">
           {TIMER.map((t) => (
             <Valg key={t.id} valgt={k.timer[p] === t.id} onClick={() => vaelgOgVidere({ timer: { ...k.timer, [p]: t.id } })}>
@@ -385,8 +429,20 @@ export default function SnapshotFlow() {
     indhold = (
       <>
         {etiket(idx)}
-        <h1 ref={overskrift} tabIndex={-1} className={h1}>Hvor langt er I med AI i arbejdet i dag?</h1>
-        <p className="font-sans text-[13px] text-muted mt-2">Vælg det, der passer på det sted, hvor I er længst.</p>
+        <h1 ref={overskrift} tabIndex={-1} className={h1}>
+          {stoersteOpgave(k) ? (
+            <>
+              Hvor langt er I med AI i opgaven »{procesLabel(stoersteOpgave(k)!, k.procesAndet)}«?
+            </>
+          ) : (
+            "Hvor langt er I med AI i arbejdet i dag?"
+          )}
+        </h1>
+        <p className={hjaelp}>
+          {k.processer.length > 1
+            ? "Det er den af jeres opgaver, der tager flest timer. Tænk kun på den."
+            : "Tænk kun på den opgave."}
+        </p>
         <div className="flex flex-col gap-2 mt-5">
           {BRUG_SVAR.map((m) => (
             <Valg
@@ -420,106 +476,121 @@ export default function SnapshotFlow() {
     const a = res.antagelser;
     indhold = (
       <>
-        <p className="font-mono text-[11px] tracking-widest uppercase text-muted mb-3">Jeres Snapshot</p>
-        <div className="bg-ink text-cream rounded px-6 py-7" data-testid="snapshot-resultat">
-          <p className="font-mono text-[11px] tracking-widest uppercase text-[#9a9482]">Største tidsrøver</p>
-          <h1 ref={overskrift} tabIndex={-1} className="font-serif text-[24px] md:text-[28px] leading-snug text-cream mt-2 outline-none">
+        <p className={`${stil.etiket} mb-3`}>Jeres Snapshot</p>
+        <div className="bg-ink text-white px-6 py-8 md:px-9 md:py-10" data-testid="snapshot-resultat">
+          <p className="font-sans text-[15px] font-medium text-white/65">Største tidsrøver af de opgaver, I valgte</p>
+          <h1
+            ref={overskrift}
+            tabIndex={-1}
+            className="font-display font-semibold tracking-[-0.015em] text-[1.5rem] md:text-[1.75rem] leading-[1.2] text-white mt-2 outline-none"
+          >
             {res.top.label}
           </h1>
-          <p className="font-serif text-[26px] md:text-[32px] leading-tight mt-4">
-            <span className="text-amber">{formatInterval(res.top.timerMd, "timer")}</span>{" "}
-            <span className="text-cream/80 text-[18px] md:text-[20px]">om måneden</span>
+          <p className="font-display font-semibold tracking-[-0.02em] text-[1.6rem] sm:text-[2rem] md:text-[2.75rem] leading-[1.1] mt-6">
+            {formatInterval(res.top.timerMd, "timer")}{" "}
+            <span className="block sm:inline mt-1 sm:mt-0 font-sans font-normal tracking-normal text-white/75 text-[17px] md:text-[19px]">om måneden</span>
           </p>
-          <p className="font-serif text-[26px] md:text-[32px] leading-tight mt-1">
-            <span className="text-amber">{formatInterval(res.top.krAar, "kr.")}</span>{" "}
-            <span className="text-cream/80 text-[18px] md:text-[20px]">om året i løn</span>
+          <p className="font-display font-semibold tracking-[-0.02em] text-[1.6rem] sm:text-[2rem] md:text-[2.75rem] leading-[1.1] mt-4 sm:mt-2">
+            {formatInterval(res.top.krAar, "kr.")}{" "}
+            <span className="block sm:inline mt-1 sm:mt-0 font-sans font-normal tracking-normal text-white/75 text-[17px] md:text-[19px]">om året i løn</span>
           </p>
-          <p className="font-sans text-[13px] text-[#c9c2ad] mt-4">
-            Det er jeres eget skøn, ikke en måling.
+          <p className="font-sans text-[15px] text-white/70 mt-6">
+            Det er et overslag over lønomkostningen til opgaven ud fra jeres egne svar. Det er ikke en måling og
+            ikke det, I kan spare. Hvilke dele der kan automatiseres, og hvad det koster, skal afklares først.
           </p>
         </div>
 
-        <div className="mt-5 border border-rule bg-white rounded-sm px-5 py-5">
-          <p className="font-mono text-[11px] tracking-widest uppercase text-muted">Forudsætninger</p>
-          <ul className="list-none p-0 m-0 mt-3 space-y-2 font-sans text-[14px] text-ink-soft">
-            <li className="flex flex-wrap items-center gap-2">
-              <label htmlFor="timeloen" className="text-ink">Timeløn:</label>
+        <div className="mt-10">
+          <h2 className={h2}>Forudsætninger</h2>
+          <ul className="list-none p-0 m-0 mt-4 border-t-2 border-ink font-sans text-[16px] leading-[1.55] text-ink-soft">
+            <li className="flex flex-wrap items-center gap-x-2.5 gap-y-2 py-4 border-b border-ink/15">
+              <label htmlFor="timeloen" className="text-ink font-semibold">Timeløn:</label>
               <input
                 id="timeloen"
                 inputMode="numeric"
                 value={loenTekst}
                 onChange={(e) => setLoenTekst(e.target.value)}
-                className="w-24 px-2 py-1 border border-rule rounded-sm bg-cream/40 text-ink focus:outline-none focus:border-amber"
+                className="w-24 bg-white border border-ink/25 px-3 py-2 text-ink text-[16px] font-sans focus:border-ink focus:outline focus:outline-2 focus:outline-amber"
               />
               <span>kr. i timen</span>
-              <span className="text-muted text-[12.5px]">
+              <span className="text-muted text-[14.5px]">
                 {loenGyldig ? (a.timeloenErStandard ? "(et skøn, ret tallet til jeres egen timeløn)" : "(rettet af dig)") : `(skriv et tal mellem 50 og 3.000; jeg regner med ${formatTal(standardTimeloen(svar.timeloen))} kr.)`}
               </span>
             </li>
-            <li>
-              <span className="text-ink">Antal personer i virksomheden:</span> {STOERRELSER.find((s) => s.id === a.stoerrelse)?.tekst} (jeres svar). Timerne er jeres samlede skøn for alle, der laver opgaven.
+            <li className="py-4 border-b border-ink/15">
+              <span className="text-ink font-semibold">Antal personer i virksomheden:</span> {STOERRELSER.find((s) => s.id === a.stoerrelse)?.tekst} (jeres svar). Timerne er jeres samlede skøn for alle, der laver opgaven.
             </li>
-            <li>
-              <span className="text-ink">Lønomkostning:</span> timelønnen ganges med 1,25 til pension, ferie og andre lønudgifter, og jeg regner med 52 uger om året.
+            <li className="py-4 border-b border-ink/15">
+              <span className="text-ink font-semibold">Lønomkostning:</span> timelønnen ganges med 1,25 til pension, ferie og andre lønudgifter, og jeg regner med 52 uger om året.
             </li>
           </ul>
         </div>
 
-        <div className="mt-5 border border-rule bg-white rounded-sm px-5 py-5" data-testid="snapshot-modenhed">
-          <p className="font-mono text-[11px] tracking-widest uppercase text-muted">Hvor langt I er med AI</p>
-          <p className="font-serif text-[20px] text-ink mt-2">
+        <div className="mt-12 bg-papir px-6 py-8 md:px-9 md:py-10" data-testid="snapshot-modenhed">
+          <h2 className={`${stil.etiket} m-0`}>Hvor langt I er med AI i den opgave</h2>
+          <p className="font-display font-semibold tracking-[-0.02em] text-ink text-[1.75rem] md:text-[2.25rem] leading-[1.1] mt-2">
             Trin {res.niveau}: {res.niveauNavn}
           </p>
-          <p className="font-sans text-[14px] text-ink-soft mt-1">{res.niveauTekst}</p>
-          <p className="font-sans text-[14px] text-ink-soft mt-2 mb-4">
+          <p className={`${stil.broed} mt-3`}>{res.niveauTekst}</p>
+          <p className={`${stil.broed} mt-3`}>
             <span className="text-ink font-semibold">Det mangler I til næste trin:</span> {res.naesteSkridt}
           </p>
-          <Skala niveau={res.niveau} />
+          <div className="mt-7">
+            <Skala niveau={res.niveau} />
+          </div>
+          <p className="font-sans text-[16px] mt-5">
+            <a href="/trappen" data-track-event="trappen_resultat_click" className={`${stil.link} ${fokus}`}>
+              Læs om de fire trin
+            </a>
+          </p>
           {res.kvalitet && (
             <div
-              className={`mt-5 px-4 py-3 rounded-sm font-sans text-[14px] text-ink-soft ${res.kvalitet.mangler ? "bg-[#fbf4e4] border-l-[3px] border-amber" : "bg-cream/40"}`}
+              className="mt-7 pt-6 border-t border-ink/15 font-sans text-[16px] leading-[1.6] text-ink-soft"
               data-testid="snapshot-kvalitet"
             >
-              <p className="font-mono text-[11px] tracking-widest uppercase text-amber-dark mb-1">Kvaliteten, ved siden af alle trin</p>
+              <p className="font-semibold text-ink mb-1.5">Kvaliteten, ved siden af alle trin</p>
               <p>{res.kvalitet.status}</p>
-              {res.kvalitet.mangler && <p className="mt-2 text-ink">{res.kvalitet.mangler}</p>}
+              {res.kvalitet.mangler && <p className="mt-2 text-ink font-medium">{res.kvalitet.mangler}</p>}
             </div>
           )}
         </div>
 
-        <div className="mt-5 border border-amber bg-cream-deep rounded-sm px-5 py-5">
-          <p className="font-mono text-[11px] tracking-widest uppercase text-amber-dark">Det modul, der passer</p>
-          <p className="font-serif text-[20px] text-ink mt-2">{res.modul.navn}</p>
-          <p className="font-sans text-[14px] text-ink-soft mt-1">{res.modul.goer}</p>
-          <a
-            href={res.modul.href}
-            data-track-event="snapshot_modul_click"
-            data-track-modul={res.modul.id}
-            className="inline-block mt-3 font-mono text-[11px] tracking-wider uppercase text-ink hover:text-amber-dark no-underline"
-          >
-            Se modulet under ydelser →
-          </a>
+        <div className="mt-12">
+          <h2 className={`${stil.etiket} m-0`}>Det modul, der passer</h2>
+          <p className="font-display font-semibold tracking-[-0.02em] text-ink text-[1.75rem] md:text-[2.25rem] leading-[1.1] mt-2">
+            {res.modul.navn}
+          </p>
+          <p className={`${stil.broed} mt-3`}>{res.modul.goer}</p>
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-4 mt-7">
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => tragt.bookKlik("resultat")}
+              className={`${stil.knap} ${fokus}`}
+            >
+              Book 30 minutter om jeres største tidsrøver
+            </a>
+            <a
+              href={res.modul.href}
+              data-track-event="snapshot_modul_click"
+              data-track-modul={res.modul.id}
+              className={`font-sans text-[17px] ${stil.link} ${fokus}`}
+            >
+              Se modulet under ydelser
+            </a>
+          </div>
         </div>
 
-        <a
-          href={BOOKING_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => tragt.bookKlik("resultat")}
-          className="block text-center mt-6 px-6 py-4 bg-ink text-cream hover:bg-amber hover:text-ink no-underline font-sans font-semibold text-[15px] rounded-sm transition-colors"
-        >
-          Book 20 minutter om jeres største tidsrøver →
-        </a>
-
         {!laastOp ? (
-          <form onSubmit={sendLead} className="mt-8 border-t border-rule pt-7" noValidate>
-            <h2 className="font-serif text-[22px] text-ink">Vil du have detaljerne?</h2>
-            <p className="font-sans text-[14.5px] text-ink-soft mt-2">
+          <form onSubmit={sendLead} className="mt-14 pt-10 border-t-2 border-ink" noValidate>
+            <h2 className={h2}>Vil du have detaljerne?</h2>
+            <p className={`${stil.broed} mt-3`}>
               Du får alle opgaverne regnet igennem, regnestykket i klartekst og tre konkrete måder at fjerne
               jeres største tidsrøver. Dine svar går til mig, så jeg kan vende tilbage, hvis jeg ser noget
               konkret hos jer.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4 mt-6">
               {(
                 [
                   ["navn", "Navn", "text", "name"],
@@ -528,15 +599,15 @@ export default function SnapshotFlow() {
                   ["cvr", "CVR-nummer (valgfrit)", "text", "off"],
                 ] as const
               ).map(([felt, label, type, ac]) => (
-                <label key={felt} className="flex flex-col gap-1">
-                  <span className="font-mono text-[11px] tracking-wider uppercase text-muted">{label}</span>
+                <label key={felt} className="flex flex-col gap-1.5">
+                  <span className="font-sans text-[15px] font-medium text-ink">{label}</span>
                   <input
                     type={type}
                     autoComplete={ac}
                     inputMode={felt === "cvr" ? "numeric" : undefined}
                     value={kontakt[felt]}
                     onChange={(e) => setKontakt({ ...kontakt, [felt]: e.target.value })}
-                    className="px-4 py-3 border border-rule rounded-sm bg-white font-sans text-[15px] focus:outline-none focus:border-amber"
+                    className={stil.felt}
                   />
                 </label>
               ))}
@@ -550,68 +621,69 @@ export default function SnapshotFlow() {
                 className="hidden"
               />
             </div>
-            {fejl && <p className="font-sans text-[13.5px] text-[#a14b2f] mt-3" role="alert">{fejl}</p>}
-            <div className="flex flex-wrap items-center gap-4 mt-5">
-              <button type="submit" disabled={sender} className={knap}>
-                {sender ? "Sender..." : "Vis detaljerne →"}
+            {fejl && <p className="font-sans text-[15px] font-medium text-[#a3341f] mt-4" role="alert">{fejl}</p>}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mt-6">
+              <button type="submit" disabled={sender} className={`${stil.knapSekundaer} ${fokus} cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed`}>
+                {sender ? "Sender..." : "Vis detaljerne"}
               </button>
-              <p className="font-sans text-[12.5px] text-muted">
-                Intet nyhedsbrev. Læs <a href="/privatlivspolitik" className="underline">privatlivspolitikken</a>.
+              <p className={stil.lille}>
+                Intet nyhedsbrev. Læs <a href="/privatlivspolitik" className={stil.link}>privatlivspolitikken</a>.
               </p>
             </div>
           </form>
         ) : (
-          <section className="mt-8 border-t border-rule pt-7" data-testid="snapshot-detaljer">
-            <h2 className="font-serif text-[22px] text-ink">Detaljerne</h2>
-            <p className="font-sans text-[14px] text-ink-soft mt-2">
+          <section className="mt-14 pt-10 border-t-2 border-ink" data-testid="snapshot-detaljer">
+            <h2 className={h2}>Detaljerne</h2>
+            <p className={`${stil.broed} mt-3`}>
               Tak. Jeg har fået dine svar og skriver til dig, hvis jeg ser noget konkret for jer.
             </p>
-            <div className="overflow-x-auto mt-4">
-              <table className="w-full border-collapse font-sans text-[14px]">
-                <thead>
-                  <tr className="text-left font-mono text-[11px] tracking-wider uppercase text-muted">
-                    <th className="py-2 pr-3 border-b border-rule font-medium">Opgave</th>
-                    <th className="py-2 px-3 border-b border-rule font-medium whitespace-nowrap">Om måneden</th>
-                    <th className="py-2 pl-3 border-b border-rule font-medium whitespace-nowrap">Om året</th>
+            <div className="overflow-x-auto mt-6">
+              {/* Under sm ligger opgaven på sin egen linje over de to tal, så tabellen ikke skal rulles sidelæns. */}
+              <table className="block sm:table w-full border-collapse font-sans text-[14.5px] sm:text-[16px] leading-[1.5]">
+                <thead className="block sm:table-header-group">
+                  <tr className={`${tabelRaekke} pb-2 sm:pb-0 text-left text-[14.5px] text-muted border-b-2 border-ink`}>
+                    <th className="p-0 col-span-2 sm:py-2.5 sm:pr-3 font-medium">Opgave</th>
+                    <th className="p-0 sm:py-2.5 sm:px-3 font-medium whitespace-nowrap">Om måneden</th>
+                    <th className="p-0 sm:py-2.5 sm:pl-3 font-medium whitespace-nowrap">Om året</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="block sm:table-row-group">
                   {res.processer.map((p) => (
-                    <tr key={p.id} className="text-ink-soft">
-                      <td className="py-2 pr-3 border-b border-rule">{p.label}</td>
-                      <td className="py-2 px-3 border-b border-rule whitespace-nowrap">{formatInterval(p.timerMd, "timer")}</td>
-                      <td className="py-2 pl-3 border-b border-rule whitespace-nowrap">{formatInterval(p.krAar, "kr.")}</td>
+                    <tr key={p.id} className={`${tabelRaekke} py-3 sm:py-0 text-ink-soft border-b border-ink/15`}>
+                      <td className="p-0 col-span-2 sm:py-3 sm:pr-3 text-ink sm:text-ink-soft">{p.label}</td>
+                      <td className="p-0 sm:py-3 sm:px-3 whitespace-nowrap">{formatInterval(p.timerMd, "timer")}</td>
+                      <td className="p-0 sm:py-3 sm:pl-3 whitespace-nowrap">{formatInterval(p.krAar, "kr.")}</td>
                     </tr>
                   ))}
                   {res.processer.length > 1 && (
-                    <tr className="text-ink font-semibold">
-                      <td className="py-2 pr-3">I alt</td>
-                      <td className="py-2 px-3 whitespace-nowrap">{formatInterval(res.samlet.timerMd, "timer")}</td>
-                      <td className="py-2 pl-3 whitespace-nowrap">{formatInterval(res.samlet.krAar, "kr.")}</td>
+                    <tr className={`${tabelRaekke} py-3 sm:py-0 text-ink font-semibold`}>
+                      <td className="p-0 col-span-2 sm:py-3 sm:pr-3">I alt</td>
+                      <td className="p-0 sm:py-3 sm:px-3 whitespace-nowrap">{formatInterval(res.samlet.timerMd, "timer")}</td>
+                      <td className="p-0 sm:py-3 sm:pl-3 whitespace-nowrap">{formatInterval(res.samlet.krAar, "kr.")}</td>
                     </tr>
                   )}
                 </tbody>
               </table>
             </div>
-            <p className="font-mono text-[11px] tracking-widest uppercase text-muted mt-6">Regnestykket</p>
-            <ul className="list-none p-0 m-0 mt-2 space-y-1.5 font-sans text-[13.5px] text-ink-soft">
+            <h3 className="font-display font-semibold text-ink text-[1.2rem] leading-[1.3] mt-10">Regnestykket</h3>
+            <ul className="list-none p-0 m-0 mt-3 space-y-2 font-sans text-[15.5px] leading-[1.55] text-ink-soft">
               {res.processer.map((p) => (
                 <li key={p.id}>
-                  <span className="text-ink">{p.label}:</span> {regnestykke(p, a.timeloenKr)}
+                  <span className="text-ink font-semibold">{p.label}:</span> {regnestykke(p, a.timeloenKr)}
                 </li>
               ))}
             </ul>
-            <p className="font-mono text-[11px] tracking-widest uppercase text-muted mt-6">
+            <h3 className="font-display font-semibold text-ink text-[1.2rem] leading-[1.3] mt-10">
               Tre måder at fjerne jeres største tidsrøver
-            </p>
+            </h3>
             {res.forslag ? (
-              <ol className="mt-2 pl-5 space-y-2 font-sans text-[14.5px] text-ink-soft">
+              <ol className={`${stil.raekker} mt-4`}>
                 {res.forslag.map((f) => (
-                  <li key={f}>{f}</li>
+                  <li key={f} className={`${stil.raekke} ${stil.broed}`}>{f}</li>
                 ))}
               </ol>
             ) : (
-              <p className="mt-2 font-sans text-[14.5px] text-ink-soft">
+              <p className={`${stil.broed} mt-3`}>
                 Du har selv beskrevet opgaven, så jeg giver ikke standardsvar her. De fleste gentagne opgaver kan
                 enten køre helt af sig selv eller få et system, der laver det meste af arbejdet, mens en
                 medarbejder godkender. Det tager vi på et kort møde.
@@ -622,16 +694,16 @@ export default function SnapshotFlow() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => tragt.bookKlik("detaljer")}
-              className="block text-center mt-6 px-6 py-4 bg-amber text-ink hover:bg-amber-dark no-underline font-sans font-semibold text-[15px] rounded-sm transition-colors"
+              className={`${stil.knap} ${fokus} mt-8`}
             >
-              Book 20 minutter og se, hvordan opgaven kan køre af sig selv →
+              Book 30 minutter og se, hvordan opgaven kan køre af sig selv
             </a>
           </section>
         )}
 
-        <div className="mt-6">
-          <button type="button" onClick={tilbage} className="font-sans text-[14px] text-muted hover:text-ink">
-            ← Ret dine svar
+        <div className="mt-10">
+          <button type="button" onClick={tilbage} className={tekstknap}>
+            Ret dine svar
           </button>
         </div>
       </>
@@ -639,11 +711,11 @@ export default function SnapshotFlow() {
   }
 
   return (
-    <div id="snapshot" className="max-w-2xl mx-auto w-full">
-      <div className="h-1.5 bg-cream-deep rounded-sm overflow-hidden" aria-hidden="true">
-        <i className="block h-full bg-amber transition-[width] duration-300" style={{ width: `${fremdrift}%` }} />
+    <div id="snapshot" className={`${stil.laes} mx-auto w-full`}>
+      <div className="h-1.5 bg-ink/10 overflow-hidden" aria-hidden="true">
+        <i className="block h-full bg-ink transition-[width] duration-300" style={{ width: `${fremdrift}%` }} />
       </div>
-      <div className="pt-8 pb-4">{indhold}</div>
+      <div className="pt-9 pb-4">{indhold}</div>
     </div>
   );
 }

@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
-import { Source_Serif_4, Inter, JetBrains_Mono } from "next/font/google";
+import { Familjen_Grotesk, Schibsted_Grotesk, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import Analytics from "./components/Analytics";
 import "./globals.css";
 
-const serif = Source_Serif_4({
+// Display: Familjen Grotesk (Familjen STHLM, OFL). Brødtekst: Schibsted Grotesk
+// (Bakken & Bæck, OFL). Begge er nordiske, har æ/ø/å og ægte kursiv.
+const display = Familjen_Grotesk({
   subsets: ["latin"],
-  variable: "--font-serif",
-  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-display",
   style: ["normal", "italic"],
   display: "swap",
 });
 
-const sans = Inter({
+const sans = Schibsted_Grotesk({
   subsets: ["latin"],
   variable: "--font-sans",
-  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -28,16 +29,16 @@ const mono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.spaike.dk"),
-  title: "SpAIke | Commercial impact, drevet af AI",
+  title: "SpAIke | Få de opgaver, der tager mest tid, til at køre af sig selv",
   description:
-    "Jeg hjælper danske mid-market virksomheder med at aligne AI-automation med strategiske mål. SpAIke Discovery starter med jeres vigtigste mål og leverer en konkret handlingsplan på 48 timer.",
+    "Jeg finder den opgave, der koster jer mest tid, og bygger en AI-løsning til den i jeres egne systemer. Fast pris, og en medarbejder godkender, før noget går ud.",
   alternates: {
     canonical: "./",
   },
   openGraph: {
-    title: "SpAIke | Commercial impact, drevet af AI",
+    title: "SpAIke | Få de opgaver, der tager mest tid, til at køre af sig selv",
     description:
-      "AI-automation aligned med jeres strategiske mål. Discovery starter med jeres vigtigste mål.",
+      "Fra AI, man chatter med, til AI, der løser opgaverne. Få overblik over jeres tidsrøvere på 2 minutter.",
     type: "website",
     locale: "da_DK",
     url: "https://www.spaike.dk",
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
         url: "/og/spaike-default.png",
         width: 1200,
         height: 630,
-        alt: "SpAIke: Commercial impact, drevet af AI",
+        alt: "SpAIke",
       },
     ],
   },
@@ -74,7 +75,7 @@ const ORGANIZATION_JSONLD = {
     addressCountry: "DK",
   },
   description:
-    "AI advisory for danske virksomheder: discovery, rådgivning og konkrete AI-løsninger der skaber commercial impact.",
+    "SpAIke bygger AI-løsninger til danske virksomheder uden egen udviklingsafdeling: én opgave ad gangen, til fast pris, i virksomhedens egne systemer.",
 };
 
 export default function RootLayout({
@@ -83,7 +84,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="da" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="da" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body className="font-sans bg-cream text-ink antialiased">
         <script
           type="application/ld+json"

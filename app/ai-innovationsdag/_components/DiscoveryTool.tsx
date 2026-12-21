@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { trackEvent } from "../../components/track";
+import { stil } from "@/app/components/stil";
 import type { CaseBriefData, ChatMsg } from "../_types";
 import Chat from "./Chat";
 import EndStep from "./EndStep";
@@ -23,6 +24,10 @@ declare global {
 }
 
 type Stage = "loading" | "intro" | "chat" | "brief";
+
+/* Værktøjet ligger i én smal, centreret kolonne med venstrestillet tekst. */
+const kolonne = `${stil.laes} mx-auto w-full`;
+const lilleLink = `font-sans text-[15px] ${stil.link}`;
 
 // Gem igangværende samtale i browseren, så reload/refresh/genstart ikke taber
 // den. Det er brugerens egne data på egen maskine (ikke server-side), så ingen
@@ -203,29 +208,25 @@ export default function DiscoveryTool() {
   return (
     <div>
       {stage === "loading" && (
-        <div className="max-w-2xl mx-auto text-center py-10">
+        <div className={`${kolonne} py-10`}>
           {startError ? (
-            <p className="text-red-700 text-sm">{startError}</p>
+            <p className="font-sans text-[15px] text-red-700">{startError}</p>
           ) : (
-            <p className="text-muted text-sm italic">Starter Innovationsdag-guiden …</p>
+            <p className={stil.lille}>Starter Innovationsdag-guiden …</p>
           )}
-          {SITE_KEY && <div ref={widgetRef} className="mt-4 flex justify-center" />}
+          {SITE_KEY && <div ref={widgetRef} className="mt-4 flex" />}
         </div>
       )}
 
       {stage === "intro" && (
-        <div className="max-w-2xl mx-auto text-center">
-          <p className="font-mono text-[11px] tracking-widest uppercase text-amber-dark mb-2">
-            Innovationsdag-guiden
-          </p>
-          <h3 className="font-serif text-2xl md:text-3xl text-ink leading-tight mb-2">
-            Find jeres egen AI-case
-          </h3>
-          <p className="text-ink-soft leading-relaxed mb-6">
+        <div className={kolonne}>
+          <p className={stil.etiket}>Innovationsdag-guiden</p>
+          <h2 className={`${stil.h2} mt-3`}>Find jeres egen AI-case</h2>
+          <p className={`${stil.lead} mt-5`}>
             Inden vi går i gang: smid gerne jeres website ind, så sætter jeg mig hurtigt ind i jeres
             branche, før vi snakker. Det er helt valgfrit.
           </p>
-          <div className="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+          <div className="flex flex-col sm:flex-row gap-3 mt-8">
             <input
               type="url"
               inputMode="url"
@@ -238,36 +239,28 @@ export default function DiscoveryTool() {
                 }
               }}
               placeholder="jeres-website.dk"
-              className="flex-1 bg-cream border border-rule rounded px-3.5 py-2.5 text-ink focus:border-amber-dark focus:outline-none"
+              className={`${stil.felt} sm:flex-1`}
             />
             <button
               type="button"
               onClick={() => startChat(false)}
-              className="bg-ink text-cream px-6 py-2.5 font-sans text-[12px] font-medium tracking-wider uppercase hover:bg-ink/85 transition-colors whitespace-nowrap"
+              className={`${stil.knapLille} sm:min-w-[7.5rem] text-center whitespace-nowrap`}
             >
-              Start →
+              Start
             </button>
           </div>
-          <button
-            type="button"
-            onClick={() => startChat(true)}
-            className="mt-4 font-mono text-[11px] tracking-wider uppercase text-muted hover:text-amber-dark transition-colors"
-          >
+          <button type="button" onClick={() => startChat(true)} className={`mt-5 ${lilleLink}`}>
             Spring over og start
           </button>
         </div>
       )}
 
       {stage === "chat" && token && (
-        <div className="max-w-2xl mx-auto">
-          <div className="mb-6 text-center">
-            <p className="font-mono text-[11px] tracking-widest uppercase text-amber-dark mb-2">
-              Innovationsdag-guiden
-            </p>
-            <h3 className="font-serif text-2xl md:text-3xl text-ink leading-tight mb-2">
-              Find jeres egen AI-case
-            </h3>
-            <p className="text-ink-soft leading-relaxed">
+        <div className={kolonne}>
+          <div className="mb-7">
+            <p className={stil.etiket}>Innovationsdag-guiden</p>
+            <h2 className={`${stil.h2} mt-3`}>Find jeres egen AI-case</h2>
+            <p className={`${stil.lead} mt-5`}>
               {companyContext
                 ? "Jeg har kigget på jeres website. Lad os finde 1-3 konkrete cases. I går fra det med en færdig brief."
                 : "Svar på et par spørgsmål om jeres hverdag, så hjælper jeg jer med at finde 1-3 konkrete cases. I går fra det med en færdig brief."}
@@ -288,18 +281,11 @@ export default function DiscoveryTool() {
               setStage("brief");
             }}
           />
-          <div className="flex items-center justify-center gap-5 mt-4">
-            <a
-              href="/ai-innovationsdag/ideer"
-              className="font-mono text-[11px] tracking-wider uppercase text-muted hover:text-amber-dark transition-colors"
-            >
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 mt-4">
+            <a href="/ai-innovationsdag/ideer" className={lilleLink}>
               Mangler du inspiration? Se idékataloget
             </a>
-            <button
-              type="button"
-              onClick={resetAll}
-              className="font-mono text-[11px] tracking-wider uppercase text-muted hover:text-amber-dark transition-colors"
-            >
+            <button type="button" onClick={resetAll} className={lilleLink}>
               Start forfra
             </button>
           </div>
@@ -307,19 +293,17 @@ export default function DiscoveryTool() {
       )}
 
       {stage === "brief" && brief && token && (
-        <div className="max-w-2xl mx-auto">
+        <div className={kolonne}>
           {!done ? (
             <>
-              <div className="text-center mb-8">
-                <p className="font-mono text-[11px] tracking-widest uppercase text-amber-dark mb-2">
-                  Din case-brief er klar
-                </p>
-                <h3 className="font-serif text-2xl md:text-3xl text-ink leading-tight mb-3">
+              <div className="mb-8">
+                <p className={stil.etiket}>Din case-brief er klar</p>
+                <h2 className={`${stil.h2} mt-3`}>
                   {brief.cases.length}{" "}
                   {brief.cases.length === 1 ? "problemstilling" : "problemstillinger"}, der ville
                   være gode at bygge på
-                </h3>
-                <p className="text-ink-soft leading-relaxed">
+                </h2>
+                <p className={`${stil.lead} mt-5`}>
                   Skriv din mail, så sender jeg din brief med kandidaterne, plus min guide til selv
                   at køre en innovationsdag. Kryds af hvis du også vil høre om hjælp til at køre
                   dagen.
@@ -337,15 +321,15 @@ export default function DiscoveryTool() {
               />
             </>
           ) : (
-            <div className="border border-amber-dark rounded bg-cream-deep p-6 text-center">
-              <p className="font-serif text-2xl text-ink mb-1.5">Tak, din brief er på vej.</p>
-              <p className="text-ink-soft leading-relaxed">
+            <div className="bg-papir px-6 py-7 md:px-8 md:py-8">
+              <p className={stil.h3}>Tak, din brief er på vej.</p>
+              <p className={`${stil.broed} mt-3`}>
                 Du får din case-brief og min guide til at køre dagen selv på mail.
                 {done.wantHelp
                   ? " Jeg vender også tilbage om en mulig innovationsdag."
                   : ""}{" "}
                 Vil du allerede nu i gang, kan du{" "}
-                <a href={DIY_PLAYBOOK_URL} className="text-amber-dark underline">
+                <a href={DIY_PLAYBOOK_URL} className={stil.link}>
                   læse guiden her
                 </a>
                 .

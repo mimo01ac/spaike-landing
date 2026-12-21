@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { stil } from "../../components/stil";
 
 export default function TjekForm() {
   const [url, setUrl] = useState("");
@@ -34,7 +35,7 @@ export default function TjekForm() {
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col sm:flex-row gap-3 max-w-xl">
+    <form onSubmit={submit} className="flex flex-col sm:flex-row sm:flex-wrap gap-3 max-w-[36rem]">
       <input
         type="text"
         inputMode="url"
@@ -43,17 +44,17 @@ export default function TjekForm() {
         disabled={busy}
         placeholder="jeres-domæne.dk"
         aria-label="Jeres website-adresse"
-        className="flex-1 bg-cream border border-rule rounded px-4 py-3.5 text-ink text-base focus:border-amber-dark focus:outline-none disabled:opacity-60"
+        className={`${stil.felt} sm:flex-1 sm:min-w-0 disabled:opacity-60`}
       />
       <button
         type="submit"
         disabled={busy || !url.trim()}
         data-track-event="ai_tjek_scan_klik"
-        className="bg-ink text-cream px-7 py-3.5 font-sans text-[13px] font-medium tracking-wider uppercase hover:bg-ink/85 transition-colors disabled:opacity-60 whitespace-nowrap"
+        className={`${stil.knap} whitespace-nowrap disabled:hover:bg-ink`}
       >
-        {busy ? "Tjekker … (5-10 sek.)" : "Tjek mit site →"}
+        {busy ? "Tjekker … (5-10 sek.)" : "Tjek mit site"}
       </button>
-      {error && <p className="text-red-700 text-sm sm:col-span-2 self-center">{error}</p>}
+      {error && <p className="font-sans text-[15px] leading-[1.5] text-red-700 sm:basis-full">{error}</p>}
     </form>
   );
 }

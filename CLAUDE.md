@@ -17,6 +17,14 @@ Next.js 14 App Router + Tailwind + TS, hostet på Vercel. Brand og stack-referen
 - Omsætning spørges som ét ja/nej (under ca. 375 mio. kr.), aldrig det præcise tal; ejerskab over 25 % af en stor virksomhed er et eget spørgsmål. Det præcise tal skriver de selv i ansøgningen.
 - Ansøgeren bekræfter selv at have udarbejdet ansøgningen → vi leverer en **projektbeskrivelse som grundlag** (neutral tredje person, strukturet efter skabelonens felter, `docs/smv-digital-ansoegningsskabelon-2026-11.md`), aldrig ansøgningstekst.
 
+## Design og sammenhæng (fra 2026-12-21, branch `mimo01ac/trappen-design`)
+- Designretning: `docs/design-retning-2026-12.md` (mineralgrund, navy felt, amber kun som fyld, Familjen Grotesk + Schibsted Grotesk). Fælles klasser i `app/components/stil.ts`; brug dem i al ny UI.
+- Alle sider bruger fælles `Header` og `Footer`. Footeren er sitets kort (alle offentlige indgange). Alle undersider slutter med `<NaesteSkridt sted="…" />` (vej til /tjek og booking); undtagelser: /tjek, /ydelser (egen afslutning med PDF) og de juridiske sider.
+- Trappen har fire trin; kvaliteten er et spor ved siden af (ikke trin 5): linje under trappen på forsiden, afsnittet `/trappen#kvalitet`, spørgsmål 9 i testen.
+- `/ai-tjek` hedder "AI-synlighed" i al synlig tekst (URL uændret), så det ikke forveksles med testen på `/tjek`.
+- AI-innovationsdag, idékatalog og guide har en lokal undermenu (`_components/UnderMenu.tsx`) under den fælles header.
+- De skjulte branchesider (`/field-notes/ai-i-*`, `ai-paa-tegnestuen`, `/brancher/*`) må ikke linkes fra offentlige sider; `tests/e2e/navigation.spec.ts` ("sitet hænger sammen") vogter det.
+
 ## Arkitektur-regler (gælder her)
 - Alt eksternt bag `lib/`: `lib/pocketbase.ts`, `lib/email.ts` (Brevo), `lib/tilskud/cvr.ts` + `cvr-es.ts` (CVR: Erhvervsstyrelsens Elasticsearch primært med env `CVR_USER`/`CVR_PASS`, cvrapi.dk fallback), `lib/tilskud/chat.ts` (Anthropic), `lib/tilskud/voice.ts` (ElevenLabs Agents, env `ELEVENLABS_API_KEY`/`TILSKUD_VOICE_AGENT_ID`), `lib/tilskud/session.ts` (alle tjek gemmes i PB `tilskud_sessioner` + mail til Michael ved start). Komponenter og routes kalder aldrig en SDK/API direkte.
 - Hvert endpoint har en CLI-vej: `scripts/ai-tjek-cli.mjs`, `scripts/tilskud-cli.mjs`, `scripts/snapshot-cli.mjs` (`beregn --svar fixtures/snapshot-eksempel.json` offline, `lead --base <url>` med test-header).
@@ -25,11 +33,11 @@ Next.js 14 App Router + Tailwind + TS, hostet på Vercel. Brand og stack-referen
 - Fravalg logges i `DEFERRED.md`, eksterne adgange i `DEPENDENCIES.md`.
 
 ## Fejlsøgning & evidens
-Sidst verificeret: 2026-11-30 (Snapshot trin 0-4 + kvalitetsspor, tragt v=2)
+Sidst verificeret: 2026-12-22 (Snapshot: AI-brug spørges for den største valgte opgave, tragt v=3)
 
 **Logs/telemetri**
 - Serverless-logs: Vercel dashboard → projekt `spaike-landing` → Logs (filtrér på `/api/tilskud`, `/api/innovationsdag/*`, `/api/ai-tjek/*`). Routes logger med præfiks, fx `tilskud chat-fejl:`, `tilskud lead: PB-gem fejlede:`, `Brevo-fejl:`, `CVR-opslag fejlede:`.
-- Snapshot-tragt (/tjek, fra 2026-11-23; v=2 fra 2026-11-30): `snapshot_start` → `snapshot_spoergsmaal_<n>` (fast plads: 1 branche, 2 størrelse, 3 rolle, 4 opgaver, 5-7 timer pr. opgave, 8 AI-brug, 9 kontrol; 6-7 springes over ved færre opgaver, 9 ved "ikke i arbejdet"; før v=2 var 8 timeløn og 9 modenhed, så filtrér på `v`) → `snapshot_resultat` {niveau 0-4, top, kontrol, v} → `snapshot_mail_sendt`, plus `snapshot_book_click` {placering}, `snapshot_modul_click`, `snapshot_forside_click` og `snapshot_forladt` {trin, sekunder}. Lead-fejl logges som `snapshot lead: PB-gem fejlede:`.
+- Snapshot-tragt (/tjek, fra 2026-11-23; v=2 fra 2026-11-30): `snapshot_start` → `snapshot_spoergsmaal_<n>` (fast plads: 1 branche, 2 størrelse, 3 rolle, 4 opgaver, 5-7 timer pr. opgave, 8 AI-brug, 9 kontrol; 6-7 springes over ved færre opgaver, 9 ved "ikke i arbejdet"; før v=2 var 8 timeløn og 9 modenhed, så filtrér på `v`) → `snapshot_resultat` {niveau 0-4, top, kontrol, v} → `snapshot_mail_sendt`, plus `snapshot_book_click` {placering}, `snapshot_modul_click`, `snapshot_forside_click` og `snapshot_forladt` {trin, sekunder}. Lead-fejl logges som `snapshot lead: PB-gem fejlede:`. Fra 2026-12-22 er `v: 3`: plads 8 spørger til AI-brugen i den største af de valgte opgaver (før: der, hvor virksomheden er længst), så filtrér på `v` ved sammenligning.
 - Besøg/klik: Umami på `analytics.spaike.dk` (events: `tilskud_start`, `tilskud_chat_foerste_svar`, `tilskud_vurdering_klar`, `tilskud_lead_sendt`, `book_moede_click`).
 - Tragt på /tilskud (fra 2026-11-04): `app/tilskud/_components/tragt.ts` holder trin + sekunder siden formularen blev påbegyndt. Events: `tilskud_formular_begyndt` → `tilskud_start` → `tilskud_kanal_valgt` → `tilskud_samtale_begyndt` (fælles for chat og tale) → `tilskud_kvalificering_klar` → `tilskud_vurdering_klar` → `tilskud_lead_sendt`, alle med `sekunder`. `tilskud_forladt` {trin, sekunder} sendes ved pagehide midt i flowet (best effort, svag på mobil); `tilskud_voice_slut` {opkald_sekunder}. Rapport: `npm run tilskud:tragt [-- --fra 2026-11-04 --til ... --json]` samler Umami (stats, funnel-API `POST /api/reports/funnel`, event-data) og PB `tilskud_sessioner` (test udeladt, varighed = updated - created) og skriver `~/Desktop/tilskud-tragt.html`. Kræver `UMAMI_URL/UMAMI_USER/UMAMI_PASSWORD` i `.env.local` (kilde: `~/Dev/spaike-analytics/.env.local`).
 - Leads/data: PocketBase `spaike-crm.fly.dev` (collections `tilskud_leads`, `ai_tjek_leads`, `kontakt_beskeder`, `discovery_sessions`, `applications`). Creds i `.env.local` (hent med `vercel env pull .env.local --environment=production`; kræver `.vercel/project.json`, se hukommelsen "spaike-landing-vercel-deploy").

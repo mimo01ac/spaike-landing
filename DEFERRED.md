@@ -10,6 +10,11 @@ Format: hvad blev fravalgt · hvorfor · det rigtige · effort (S/M/L).
 - Globalt dagsloft er in-memory pr. serverless-instans (best effort) · fart: rigeligt ved lav trafik, og scan-trinnet er gratis (ingen LLM) · det rigtige: delt tæller i PocketBase/KV · effort S
 - Dynamisk OG-billede pr. rapport ("sell the screenshot") · fart · det rigtige: @vercel/og med score-kort · effort S
 
+## 2026-09-17 · Pris-synligheds-tjek
+
+- Pris-detektion er heuristisk (valuta+tal-regex på rå HTML) og prober kun forsiden, /priser, /pricing + ét prislink fundet i forsidens HTML · fart: rammer de fleste danske sites uden ekstra latenstid · det rigtige: følg prislink i sitemap/nav dybere + evt. price/Offer-schema-parse, så prissider på atypiske stier (fx /abonnement, /produkter) også fanges · effort S
+- Pris-tjekket er 0-point (spotlight), tæller ikke i scoren · bevidst: undgår at rebalancere 100-skalaen og bryde gemte scores/forventninger · det rigtige: overvej en vægtet pris-akse i en score-v2 · effort M
+
 ## 2026-11-01 · Tilskudstjek (/tilskud) v1
 
 - Puljealarm er kun et flag (`pulje_alarm`) på leadet; der sendes ingen automatisk påmindelse · fart: november-vinduet er om 8 dage, Michael sender manuelt fra PB-listen · det rigtige: cron/Brevo-liste der mailer tilmeldte X dage før `aabner` og når ansøgningssystemet åbner · effort S. **Tænd senest: 2027-02-15** (før cyber-puljen 1/3-2027); reminder lægges i kalenderen.
@@ -99,4 +104,62 @@ Format: hvad blev fravalgt · hvorfor · det rigtige · effort (S/M/L).
 - /trappen bruger standard-delebilledet · fart · det rigtige: eget OG-billede med trappen · S
 - De danske tal (DST 59 %, DI 42/24/11 %) står som tekst med kontroldato 20-12-2026 i `lib/trappen.ts` og komponenterne · fart · det rigtige: tjek kilderne igen, når DST og DI opdaterer · S
 - Krediteringen af Marketingpod nederst på /trappen kunne ikke findes online · scope · det rigtige: Michael bekræfter kilden, ellers fjernes linjen · S
+
+## 2026-12-21 · Ny designretning (prototype oven på trappe-forsiden)
+- Forsiden, /trappen, header, footer og kontakt er tegnet om; /ydelser, /tilskud, /ai-tjek, /ai-innovationsdag og field notes har kun fået nye farver og skrifter via tokens og har stadig de gamle kendetegn (01-04, mono-versaler, pile, kort i gitter, kursivt farvet ord) · fart: retningen skal godkendes først · det rigtige: tegn siderne om én ad gangen efter `docs/design-retning-2026-12.md` · L
+- Token-navnene `cream`, `cream-deep` og `font-serif` er beholdt med nye værdier · fart: ét sted at skifte · det rigtige: omdøb til `grund`, `grund-dyb`, `font-display`, når retningen er godkendt · M
+- Ingen fotos: "Hvem står bag" er ren tekst, og "Opgaver, der kører i dag" har ingen skærmbilleder · mangler materiale · det rigtige: portræt + arbejdsfoto af Michael og anonymiserede skærmbilleder · S, når billederne findes
+- Delebilleder (`public/og/*`), favicon og field note-illustrationer er stadig i creme-looket · scope · det rigtige: tegn dem om i de nye farver · M
+- LinkedIn-karrusellen er i creme-looket · scope · det rigtige: ny skabelon, når retningen er godkendt · S
+- `Dateline` i `EditorialUI.tsx` og de gamle forsidekomponenter bruges ikke længere · fart · det rigtige: slet · S
+- Den globale designbrief `~/.claude/design/boardroom.md` og vaultens Brand System beskriver stadig creme + serif · beslutning: brandet er låst af Michael · det rigtige: opdatér begge, hvis retningen godkendes · S
+
+## 2026-12-21 · Hele sitet i den nye designretning + sammenkobling (prototype)
+Afløser første punkt i afsnittet ovenfor: alle undersider er nu tegnet om (ydelser, tjek, tilskud, AI-synlighed, innovationsdag, artikler, branchesider, juridiske sider), og de gamle forsidekomponenter og `Dateline`/`DoubleRule`/`SectionLabel` er slettet.
+
+Ikke set i den rigtige rute (kun via efterligning lokalt, fordi nøgler og database ikke findes lokalt):
+- `/ai-tjek/rapport/[id]`: tegnet om og set med rigtige scan-resultater sat ind i komponenten, men ikke på en rigtig rapport · det rigtige: åbn én rigtig rapport på previewet · S
+- Tilskudsflowets trin efter CVR-opslag og stemmesamtalen i gang: set med efterlignet API, ikke mod de rigtige tjenester · det rigtige: kør `node scripts/tilskud-cli.mjs flow` og ét gennemløb i browseren på previewet · S
+- Tilskudsbjælken vises ikke i dag (ingen pulje med kendt lukkedato), så den er kun set som markup · S
+- `fra-prototype-til-drift` (upubliceret artikel) er tegnet om ud fra koden og ikke set · S
+
+Tekst, der bør rettes, men som kræver Michaels stillingtagen (ikke ændret):
+- `/tilskud` siger stadig "op til 150.000 kr." og "I den aktuelle pulje er tilskuddet 50.000 til 150.000 kr.", men den pulje lukkede 16/11-2026, og den næste (marts 2027) har loft på 50.000 kr. Datoerne er sidst kontrolleret 1/11-2026 · det rigtige: tjek smvdigital.dk og ret tekst + `lib/tilskud/puljer.ts` · S
+- Privatlivspolitikken bruger "vi/os" om SpAIke og siger både "behandlet i EU/USA" og "data forlader ikke EU" · det rigtige: gennemskrivning i jeg-form og én sand sætning om, hvor data behandles · M
+- Innovationsdag-guiden taler om "mentorer" i flertal; "62% … kritiske sårbarheder" står uden kilde ved tallet · S (pilotvirksomheder er taget ud 22/12 efter Michaels besked)
+- Idékataloget hedder "Se hvad andre har bygget", men indholdet er idéer fra markedsresearch · S
+- Den engelske artikel (Anthropic) slutter med den danske fælles afslutning; kopiér-knappen i `StarterPrompt` siger "Copy" på danske sider · S
+- Branchesiderne og de skjulte artikler slutter stadig med "Commercial impact, drevet af AI." · S
+- AI-synlighed-rapporten viser `scan.score` med fast "/100", mens kommentaren siger, at tallet beregnes af tjekkene · S
+- Navnet "AI-tjek" står stadig i privatlivspolitikken og i den interne lead-mail (`app/api/ai-tjek/lead/route.ts`) · S
+
+Teknisk:
+- Statusfarver (grøn/rød) er skrevet som faste værdier i tilskud og AI-synlighed; der er ingen statusfarve i tokens · det rigtige: `status-ok`/`status-fejl` i `tailwind.config.ts` · S
+- Artiklernes illustrationer er bygget om fra SVG til HTML (fælles dele i `illustrations/dele.tsx`), fordi SVG-teksten blev ca. 5 px på mobil · bevidst · S
+- `BOOKING_URL` er defineret tre steder (lib/trappen.ts, ydelser, SnapshotFlow) · det rigtige: én import · S
+- `.legal-prose` i `globals.css` og `METODE_TRIN[].n` bruges ikke længere · S
+
+## 2026-12-22 · Eksternt review 21/12 (vault: SpAIke hjemmesidereview), første runde
+Rettet: møde 30 min overalt (Calendly er 30 min), mobilmenu, feltnavne i kontaktformularen, trin 3-sætningen, godkendelse adskilt fra kvalitetstest, samarbejdsforløbet hedder ikke længere "fire trin", kundebevis lige efter toppen, kortere statistik, ressourcer længere nede, mindre trappe med "vælg et trin", Snapshot-beløbet forklaret som lønomkostning (ikke besparelse), AI-spørgsmålet gælder den største valgte opgave (tragt v=3).
+
+Åbent fra reviewet:
+- Calendly-typen hedder "SpAIke Call" og er på engelsk · det rigtige: Michael omdøber til fx "Afklaring af én arbejdsgang" og slår dansk til i Calendly · S
+- Ejerskab: ydelser siger "I ejer det bagefter", slutbrugervilkårene giver brugsret i aftaleperioden · beslutning hos Michael · S når besluttet
+- Pris: om Forstå er obligatorisk, hvor meget der krediteres, om Hold er valgfri og bindingen, licenser/forbrug oveni · beslutning hos Michael · M
+- Tilskud: beløb og puljestatus skal tjekkes hos SMV:Digital · S
+- Uddybede cases (før/efter, systemer, målegrundlag, godkendt skærmbillede) · kræver materiale og kundernes ok · M/L
+- Knapteksten "Find jeres trin" vs. "Få overblik over jeres tidsrøvere" · ikke besluttet · S
+- Michaels databeskrivelser (DPA, privatliv, ydelser) skal afstemmes med de faktiske leverancer · M
+- 22/12: kundenavne fjernet fra alle offentlige sider efter Michaels besked (kun anonyme beskrivelser: udbyder af juridisk efteruddannelse i seks lande, dansk producent af høreværn, rådgiver i byggeriet; korte former på /ydelser af hensyn til PDF'en). Virksomhedsstørrelsen (10-250 ansatte, ejerledede) står ikke længere i synlig tekst eller metadata; målgruppen beskrives som en situation (ingen udviklingsafdeling). Bemærk: live-sitet viser stadig JUC, Audiovox og WePlan med navn, og WePlan var i maj besluttet ikke at være offentlig case · S
+
+## 2026-12-22 · Købsvej, ejerskab, tilskud, knaptekst, cases (Michaels ja)
+- Købsvej på /ydelser (#koeb): Forstå ikke krav, fuld kreditering inden 4 uger (højst modulets pris), Hold valgfri med 12 mdr. binding og derefter 3 mdr. opsigelse, licenser/forbrug på kundens egen konto, regneeksempel 66.000 kr. første år. Sektionen er skjult i PDF'en for at holde 2 sider · det rigtige: tag købsvejen med i PDF'en, hvis den skal være leave-behind · S
+- Slutbrugervilkår omskrevet (ejerskab vs. brugsret, udlevering ved ophør). Skrevet af mig, ikke juridisk gennemgået · det rigtige: lad en advokat læse afsnittet, før konsulentaftalen henviser til det · S
+- Tilskud: puljekalender, side og agentens faktagrundlag følger nu puljerne verificeret 21/12 (cyber 1.-8. marts 2027 op til 50.000 kr., digitalisering 3.-10. maj 2027 op til 75.000 kr., robot 25/1-1/2 2027). Åbent:
+  - Stemmeagenten hos ElevenLabs har stadig det gamle faktagrundlag, indtil `npm run tilskud:voice -- sync` køres efter merge (produktion, kræver Michaels go) · S
+  - Krav og pointmodel i FAKTAGRUNDLAG er verificeret for novemberpuljen (infowebinar 2/11), ikke for maj-puljen · det rigtige: tjek maj-puljens skabelon og vilkår, når de udkommer · S
+  - Michaels prissætning (forløb 100.000-300.000 kr.) blev sat, da tilskuddet var op til 150.000 kr. Med loft 75.000 kr. af 150.000 kr. stiger egenbetalingen over 150.000 kr. · beslutning hos Michael · S
+  - Tilskudsbjælken vises nu over forsiden (cyberpuljen har kendt lukkedato) · bevidst efter designet · S
+- Cases: /cases/kundeservice-syv-indbakker og /cases/bestilling-og-reklamation, anonyme, kun fakta fra case-siderne i vaulten. Audiovox-fejl rettet: det er bestillingsflowet, der gik fra 8 til 2 trin, ikke reklamationen (live /ydelser siger stadig "Reklamation fra 8 trin til 2") · S
+- Knaptekst "Få overblik over jeres tidsrøvere" (menu: "Find jeres tidsrøvere"); LinkedIn-karrusellen siger stadig "Find your level" · S
 

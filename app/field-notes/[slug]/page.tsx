@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
+import NaesteSkridt from "@/app/components/NaesteSkridt";
 import { articles, slugs } from "../_articles";
 
 interface Params {
@@ -28,6 +29,7 @@ export default function FieldNotePage({ params }: Params) {
       <main>
         <ArticleBody />
       </main>
+      <NaesteSkridt sted={`field-note-${params.slug}`} />
       <Footer />
     </>
   );

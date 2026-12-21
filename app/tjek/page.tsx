@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { stil } from "../components/stil";
 import SnapshotFlow from "./_components/SnapshotFlow";
 
 /*
@@ -10,12 +11,12 @@ import SnapshotFlow from "./_components/SnapshotFlow";
  */
 
 export const metadata: Metadata = {
-  title: "SpAIke Snapshot · Hvilket trin er I nået til med AI?",
+  title: "SpAIke Snapshot · Hvad koster jeres største tidsrøver?",
   description:
     "Højst 9 korte spørgsmål på ca. 2 minutter. Se jeres største tidsrøver i timer om måneden og kroner om året, hvilket trin I står på med AI, hvad der mangler til det næste, og hvilket modul der passer. Gratis, uden mail.",
   alternates: { canonical: "/tjek" },
   openGraph: {
-    title: "SpAIke Snapshot · Hvilket trin er I nået til med AI?",
+    title: "SpAIke Snapshot · Hvad koster jeres største tidsrøver?",
     description:
       "Jeres trin med AI og jeres største tidsrøver i timer og kroner på ca. 2 minutter. Gratis, uden mail.",
     type: "website",
@@ -29,7 +30,7 @@ export default function TjekPage() {
   return (
     <>
       <Header />
-      <main className="px-6 md:px-14 pt-8 md:pt-12 pb-16 min-h-[70vh]">
+      <main className={`${stil.kant} pt-10 md:pt-14 pb-20 min-h-[70vh]`}>
         <SnapshotFlow />
       </main>
       <Footer />
